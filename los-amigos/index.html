@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Amigos Mexican Restaurant & Grocery | Platteville, WI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+.pld-ribbon {
+  background: #090b0d;
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 2px solid #fe5a03;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+.pld-ribbon strong { color: #fe5a03; font-weight: 700; }
+.pld-ribbon a { color: #ffffff; text-decoration: none; font-weight: 600; border-bottom: 1px solid #fe5a03; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fbf7f0; color: #1e2923; line-height: 1.6; }
+h1,h2,h3 { font-family: 'Fraunces', serif; line-height: 1.12; }
+header { background: #1e352f; color: #fbf7f0; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.brand { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 800; color: #e9a825; letter-spacing: -0.02em; }
+.brand span { color: #fbf7f0; font-weight: 600; font-size: 13px; display: block; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+nav a { color: #fbf7f0; text-decoration: none; font-size: 14px; font-weight: 600; }
+.btn { display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 14px; cursor: pointer; border: none; }
+.btn-primary { background: #c84b31; color: #fff; }
+.btn-gold { background: #e9a825; color: #1e352f; }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 52px 5% 60px; max-width: 1280px; margin: 0 auto; }
+.pill { display: inline-block; background: #f3e2c7; color: #9c341d; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(36px, 4.6vw, 56px); color: #1e352f; margin-bottom: 18px; }
+.hero p { font-size: 17px; color: #47554d; margin-bottom: 26px; max-width: 540px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+.hero-meta { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #1e352f; font-weight: 600; border-top: 1px solid #e5d9c5; padding-top: 18px; }
+.hero-img-wrap { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 50px rgba(30,53,47,0.18); aspect-ratio: 16/10; }
+.hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.badge-float { position: absolute; bottom: 16px; left: 16px; background: rgba(30,53,47,0.92); color: #fbf7f0; padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+.badge-float strong { color: #e9a825; }
+.section { padding: 64px 5%; max-width: 1280px; margin: 0 auto; }
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+.section-head h2 { font-size: clamp(28px, 3.4vw, 40px); color: #1e352f; margin-bottom: 10px; }
+.tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+.tab-btn { background: #efe6d5; color: #1e352f; border: none; padding: 10px 20px; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 14px; }
+.tab-btn.active { background: #1e352f; color: #e9a825; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+.card { background: #fff; border: 1px solid #eadfce; border-radius: 16px; padding: 22px; }
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.card h3 { font-size: 19px; color: #1e352f; }
+.price { color: #c84b31; font-weight: 800; font-size: 16px; }
+.card p { font-size: 14px; color: #56635c; }
+.split-band { background: #1e352f; color: #fbf7f0; padding: 60px 5%; }
+.split-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.form-card { background: #fbf7f0; color: #1e2923; padding: 28px; border-radius: 20px; }
+.form-card h3 { font-size: 24px; color: #1e352f; margin-bottom: 12px; }
+.form-card input, .form-card select, .form-card textarea { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid #d6c8b2; margin-bottom: 12px; font-family: inherit; font-size: 14px; }
+.form-status { display: none; margin-top: 10px; padding: 10px; background: #dcfce7; color: #166534; border-radius: 8px; font-size: 13px; font-weight: 600; }
+footer { background: #13231f; color: #cbd5d0; padding: 36px 5%; text-align: center; font-size: 14px; }
+footer strong { color: #e9a825; }
+@media (max-width: 860px) { .hero, .split-inner { grid-template-columns: 1fr; } .hero { padding-top: 32px; } }
+</style>
+</head>
+<body>
+<div class="pld-ribbon">
+  <span><strong>PREVIEW CONCEPT</strong> | Custom Website Redesign built by Passing-Lane Digital</span>
+  <span>Questions? Call Ryan Lane at <a href="tel:8155958420">(815) 595-8420</a></span>
+</div>
+<header>
+  <div class="brand">Los Amigos<span>Platteville, WI | Restaurant &amp; Grocery</span></div>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#grocery">Mexican Grocery</a>
+    <a href="#catering">Catering</a>
+    <a href="tel:6083486633" class="btn btn-gold">Call (608) 348-6633</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="pill">Downtown Platteville Favorite | 135 E. Main St</span>
+    <h1>Authentic Mexican Kitchen, Fresh Salsas, and Local Mercado.</h1>
+    <p>From sizzling cast-iron fajitas and handmade street tacos to our connected Mexican grocery store right on East Main Street, Los Amigos brings bold family recipes to Platteville every day.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">Explore Full Menu</a>
+      <a href="#catering" class="btn btn-gold">Order Carryout &amp; Catering</a>
+    </div>
+    <div class="hero-meta">
+      <span>📍 135 East Main Street, Platteville, WI</span>
+      <span>📞 (608) 348-6633</span>
+      <span>🕒 Dine-In, Carryout &amp; Market</span>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img src="./hero.jpg" alt="Los Amigos sizzling fajitas, street tacos, and fresh guacamole">
+    <div class="badge-float"><strong>Official Platteville Home</strong> | Clean Menu, Hours &amp; Direct Ordering</div>
+  </div>
+</section>
+
+<section class="section" id="menu" data-tab-group>
+  <div class="section-head">
+    <h2>House Favorites</h2>
+    <p>Made fresh to order with traditional spices, house-made chips, and warm hospitality for families, locals, and UW-Platteville students.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab-btn="favorites">Signature Plates</button>
+    <button class="tab-btn" data-tab-btn="tacos">Street Tacos</button>
+    <button class="tab-btn" data-tab-btn="grocery" id="grocery">Mexican Grocery</button>
+  </div>
+  <div class="menu-grid" data-tab-panel="favorites">
+    <div class="card"><div class="card-top"><h3>Sizzling Fajitas</h3><span class="price">$16.99</span></div><p>Steak, grilled chicken, or shrimp seared with bell peppers and onions. Served with rice, beans, guacamole, and warm tortillas.</p></div>
+    <div class="card"><div class="card-top"><h3>Pollo Loco</h3><span class="price">$15.49</span></div><p>Seasoned grilled chicken breast over Mexican rice topped with our warm house queso blanco and fresh pico de gallo.</p></div>
+    <div class="card"><div class="card-top"><h3>Burrito Los Amigos</h3><span class="price">$14.99</span></div><p>Oversized flour tortilla stuffed with carne asada or carnitas, refried beans, rice, lettuce, sour cream, and red or green salsa.</p></div>
+    <div class="card"><div class="card-top"><h3>Molcajete Tradicional</h3><span class="price">$23.99</span></div><p>Volcanic stone bowl loaded with grilled steak, chicken, chorizo, cactus, queso fresco, and roasted salsa for sharing.</p></div>
+  </div>
+  <div class="menu-grid" data-tab-panel="tacos" style="display:none;">
+    <div class="card"><div class="card-top"><h3>Carne Asada Tacos (3)</h3><span class="price">$12.99</span></div><p>Char-grilled steak on double corn tortillas with fresh cilantro, diced white onion, radish, and lime.</p></div>
+    <div class="card"><div class="card-top"><h3>Al Pastor Tacos (3)</h3><span class="price">$12.99</span></div><p>Marinated spit-roasted pork with charred pineapple, cilantro, and house salsa verde.</p></div>
+    <div class="card"><div class="card-top"><h3>Birria Quesatacos (3)</h3><span class="price">$14.49</span></div><p>Crispy griddled tortillas filled with slow-braised beef and melted Oaxaca cheese with rich consomme for dipping.</p></div>
+    <div class="card"><div class="card-top"><h3>Carnitas Plate</h3><span class="price">$14.99</span></div><p>Tender slow-cooked pork shoulder served with pickled jalapenos, guacamole, rice, beans, and tortillas.</p></div>
+  </div>
+  <div class="menu-grid" data-tab-panel="grocery" style="display:none;">
+    <div class="card"><div class="card-top"><h3>Fresh Tortillas &amp; Pan Dulce</h3><span class="price">In-Store</span></div><p>Authentic corn tortillas, sweet breads, and bakery favorites stocked fresh at our Main Street market.</p></div>
+    <div class="card"><div class="card-top"><h3>Dried Chiles &amp; Spices</h3><span class="price">In-Store</span></div><p>Guajillo, ancho, arbol chiles, Mexican oregano, and specialty pantry staples you cannot find in big-box aisles.</p></div>
+    <div class="card"><div class="card-top"><h3>Specialty Beverages</h3><span class="price">In-Store</span></div><p>Glass-bottle Jarritos, Mexican Coca-Cola, horchata mixes, and refreshing aguas frescas.</p></div>
+    <div class="card"><div class="card-top"><h3>Meats &amp; Quesos</h3><span class="price">In-Store</span></div><p>Fresh queso fresco, cotija, chorizo, and marinated cuts ready for your weekend cookout.</p></div>
+  </div>
+</section>
+
+<section class="split-band" id="catering">
+  <div class="split-inner">
+    <div>
+      <span class="pill" style="background:#e9a825;color:#1e352f;">Catering &amp; Large Orders</span>
+      <h2 style="font-size:36px;margin-bottom:14px;">Feeding a Crew, Graduation, or Campus Event?</h2>
+      <p style="color:#d5e0db;margin-bottom:20px;">Our taco bars, fajita trays, and fresh guacamole pans make hosting effortless across Platteville and Grant County. Call (608) 348-6633 or send your event date below.</p>
+      <p style="font-weight:700;color:#e9a825;">135 East Main Street, Platteville, WI 53818</p>
+    </div>
+    <div class="form-card">
+      <h3>Request Carryout or Catering</h3>
+      <form data-preview-form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <select><option>Taco Bar Catering (15-50+ Guests)</option><option>Large Carryout Order</option><option>Private Dining / Group Table</option></select>
+        <textarea rows="3" placeholder="Event date, headcount, or notes"></textarea>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Inquiry</button>
+        <div class="form-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Los Amigos Mexican Restaurant &amp; Grocery</strong> | 135 East Main Street, Platteville, WI 53818 | (608) 348-6633<br>
+  Concept Preview built by Passing-Lane Digital
+</footer>
+
+<script>
+document.querySelectorAll('form[data-preview-form]').forEach(form => {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const box = form.querySelector('.form-status');
+    if (box) {
+      box.style.display = 'block';
+      box.textContent = 'Request received! In your live site, this sends an instant alert straight to your team.';
+    }
+    form.reset();
+  });
+});
+document.querySelectorAll('[data-tab-group]').forEach(group => {
+  const buttons = group.querySelectorAll('[data-tab-btn]');
+  const panels = group.querySelectorAll('[data-tab-panel]');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.style.display = p.getAttribute('data-tab-panel') === target ? 'grid' : 'none');
+      btn.classList.add('active');
+    });
+  });
+});
+</script>
+</body></html>

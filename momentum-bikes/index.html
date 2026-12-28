@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momentum Bikes | Platteville's Local Bike Shop & Service Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+.pld-ribbon {
+  background: #090b0d;
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 2px solid #fe5a03;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+.pld-ribbon strong { color: #fe5a03; font-weight: 700; }
+.pld-ribbon a { color: #ffffff; text-decoration: none; font-weight: 600; border-bottom: 1px solid #fe5a03; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #ffffff; color: #18181b; line-height: 1.55; }
+h1,h2,h3 { font-family: 'Outfit', sans-serif; line-height: 1.1; }
+header { background: #14532d; color: #fff; padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.brand { font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.brand span { color: #fb923c; }
+.btn { display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 14px; border: none; cursor: pointer; }
+.btn-orange { background: #ea580c; color: #fff; }
+.btn-green { background: #14532d; color: #fff; }
+.hero { max-width: 1260px; margin: 0 auto; padding: 48px 5% 56px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 38px; align-items: center; }
+.hero h1 { font-size: clamp(36px, 4.6vw, 54px); color: #14532d; margin-bottom: 14px; }
+.hero p { font-size: 16px; color: #52525b; margin-bottom: 24px; }
+.hero-img { border-radius: 20px; overflow: hidden; box-shadow: 0 22px 48px rgba(20,83,45,0.16); aspect-ratio: 16/10; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tune-band { background: #f4f4f5; padding: 58px 5%; }
+.tune-inner { max-width: 1260px; margin: 0 auto; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin-top: 28px; }
+.tier { background: #fff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 26px; }
+.tier.featured { border: 2px solid #ea580c; }
+.tier .price { font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 800; color: #14532d; margin: 10px 0; }
+.tier ul { list-style: none; display: grid; gap: 6px; font-size: 14px; color: #52525b; margin-top: 10px; }
+.book-band { max-width: 1120px; margin: 0 auto; padding: 60px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+.book-form { background: #f4f4f5; padding: 28px; border-radius: 18px; }
+.book-form input, .book-form select, .book-form textarea { width: 100%; padding: 11px 14px; border: 1px solid #d4d4d8; border-radius: 10px; margin-bottom: 12px; font-family: inherit; background: #fff; }
+.form-status { display: none; margin-top: 10px; padding: 10px; background: #dcfce7; color: #166534; border-radius: 8px; font-size: 13px; font-weight: 600; }
+footer { background: #14532d; color: #bbf7d0; text-align: center; padding: 28px 5%; font-size: 14px; }
+@media (max-width: 860px) { .hero, .book-band { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="pld-ribbon">
+  <span><strong>PREVIEW CONCEPT</strong> | Custom Website Redesign built by Passing-Lane Digital</span>
+  <span>Questions? Call Ryan Lane at <a href="tel:8155958420">(815) 595-8420</a></span>
+</div>
+<header>
+  <div class="brand">Momentum <span>Bikes</span></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <span style="font-size:13px;color:#dcfce7;">25 West Main Street | Platteville, WI</span>
+    <a href="tel:6083486888" class="btn btn-orange">Call (608) 348-6888</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span style="display:inline-block;background:#dcfce7;color:#14532d;font-weight:700;font-size:12px;padding:6px 14px;border-radius:999px;margin-bottom:14px;">Driftless Region Cycling | Downtown Platteville</span>
+    <h1>Sales, Service &amp; Trail Gear Built for the Driftless.</h1>
+    <p>Whether you are hitting the Rountree Branch Trail, grinding Grant County gravel, or commuting to UW-Platteville, Momentum Bikes keeps you dialed in with expert bike fits, tune-ups, and trusted brands.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="#service" class="btn btn-orange">View Tune-Up Menu</a>
+      <a href="#book" class="btn btn-green">Book Service Drop-Off</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="./hero.jpg" alt="Momentum Bikes showroom with gravel bikes, mountain bikes, and repair stand">
+  </div>
+</section>
+
+<section class="tune-band" id="service">
+  <div class="tune-inner">
+    <h2 style="font-size:36px;color:#14532d;text-align:center;">Transparent Service &amp; Tune-Up Menu</h2>
+    <div class="grid-3">
+      <div class="tier">
+        <h3>Safety &amp; Commuter Check</h3>
+        <div class="price">$55</div>
+        <p style="font-size:14px;color:#52525b;">Fast turnaround for campus commuters and casual trail riders.</p>
+        <ul><li>✓ Brake &amp; shifting adjustment</li><li>✓ Tire pressure &amp; bolt torque check</li><li>✓ Chain lube &amp; safety inspection</li></ul>
+      </div>
+      <div class="tier featured">
+        <span style="color:#ea580c;font-weight:800;font-size:12px;text-transform:uppercase;">Most Popular</span>
+        <h3>Driftless Full Tune</h3>
+        <div class="price">$95</div>
+        <p style="font-size:14px;color:#52525b;">Everything needed to get gravel, road, and trail bikes feeling crisp.</p>
+        <ul><li>✓ Precision derailleur &amp; brake tune</li><li>✓ Wheel truing &amp; hub check</li><li>✓ Drivetrain degreaser &amp; full wipe-down</li></ul>
+      </div>
+      <div class="tier">
+        <h3>Complete Overhaul</h3>
+        <div class="price">$185</div>
+        <p style="font-size:14px;color:#52525b;">Deep tear-down service for high-mileage and winter riders.</p>
+        <ul><li>✓ Ultrasonic drivetrain bath</li><li>✓ New cables, housing &amp; bearing service</li><li>✓ Full frame inspection &amp; test ride</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book-band" id="book">
+  <div>
+    <h2 style="font-size:34px;color:#14532d;margin-bottom:12px;">Drop Your Bike Off on West Main.</h2>
+    <p style="color:#52525b;margin-bottom:18px;">Quick flat fixes, seasonal tune-ups, custom bike sizing, helmets, lights, and local trail advice right in downtown Platteville.</p>
+    <p style="font-weight:700;color:#14532d;">📍 25 West Main Street, Platteville, WI 53818<br>📞 (608) 348-6888</p>
+  </div>
+  <div class="book-form">
+    <h3 style="font-size:22px;color:#14532d;margin-bottom:12px;">Schedule a Service Drop-Off</h3>
+    <form data-preview-form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <input type="text" placeholder="Bike Brand &amp; Type (e.g. Trek Gravel / Commuter)" required>
+      <select><option>Driftless Full Tune</option><option>Flat Repair / Quick Fix</option><option>Safety &amp; Commuter Check</option><option>New Bike Inquiry / Fit</option></select>
+      <button type="submit" class="btn btn-orange" style="width:100%;">Reserve Drop-Off</button>
+      <div class="form-status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  Momentum Bikes | 25 West Main Street, Platteville, WI 53818 | (608) 348-6888<br>
+  Concept Preview built by Passing-Lane Digital
+</footer>
+
+<script>
+document.querySelectorAll('form[data-preview-form]').forEach(form => {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const box = form.querySelector('.form-status');
+    if (box) {
+      box.style.display = 'block';
+      box.textContent = 'Request received! In your live site, this sends an instant alert straight to your team.';
+    }
+    form.reset();
+  });
+});
+document.querySelectorAll('[data-tab-group]').forEach(group => {
+  const buttons = group.querySelectorAll('[data-tab-btn]');
+  const panels = group.querySelectorAll('[data-tab-panel]');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.style.display = p.getAttribute('data-tab-panel') === target ? 'grid' : 'none');
+      btn.classList.add('active');
+    });
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Underground Platteville | Smoke & Vape Shop on Main St</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+.pld-ribbon {
+  background: #090b0d;
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 2px solid #fe5a03;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+.pld-ribbon strong { color: #fe5a03; font-weight: 700; }
+.pld-ribbon a { color: #ffffff; text-decoration: none; font-weight: 600; border-bottom: 1px solid #fe5a03; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #0d1117; color: #e2e8f0; line-height: 1.6; }
+h1,h2,h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.1; }
+header { background: rgba(13,17,23,0.95); border-bottom: 1px solid #1e293b; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.brand { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #fff; letter-spacing: 0.04em; text-transform: uppercase; }
+.brand span { color: #14b8a6; }
+.age-pill { background: rgba(245,158,11,0.15); border: 1px solid #f59e0b; color: #fbbf24; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+.hero { max-width: 1280px; margin: 0 auto; padding: 48px 5% 56px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 38px; align-items: center; }
+.tag { color: #14b8a6; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 14px; display: block; }
+.hero h1 { font-size: clamp(36px, 4.5vw, 54px); color: #fff; margin-bottom: 16px; }
+.hero p { color: #94a3b8; font-size: 16px; margin-bottom: 24px; }
+.btn { display: inline-block; padding: 13px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 14px; border: none; cursor: pointer; }
+.btn-teal { background: #14b8a6; color: #042f2e; }
+.btn-outline { border: 1px solid #334155; color: #e2e8f0; background: transparent; }
+.hero-img { border-radius: 20px; overflow: hidden; border: 1px solid #1e293b; box-shadow: 0 24px 60px rgba(0,0,0,0.5); aspect-ratio: 16/10; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.grid-4 { max-width: 1280px; margin: 0 auto; padding: 20px 5% 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+.cat-card { background: #131922; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; transition: border-color .2s; }
+.cat-card:hover { border-color: #14b8a6; }
+.cat-card .num { color: #14b8a6; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 10px; display: block; }
+.cat-card h3 { font-size: 20px; color: #fff; margin-bottom: 8px; }
+.cat-card p { font-size: 14px; color: #94a3b8; }
+.info-strip { background: #131922; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b; padding: 54px 5%; }
+.info-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+.info-list { list-style: none; display: grid; gap: 12px; margin-top: 18px; }
+.info-list li { background: #0d1117; border: 1px solid #1e293b; padding: 14px 16px; border-radius: 12px; font-size: 14px; }
+.info-list strong { color: #f59e0b; }
+.form-box { background: #0d1117; border: 1px solid #1e293b; padding: 26px; border-radius: 16px; }
+.form-box input, .form-box textarea { width: 100%; background: #131922; border: 1px solid #334155; color: #fff; padding: 11px 14px; border-radius: 10px; margin-bottom: 12px; font-family: inherit; }
+.form-status { display: none; margin-top: 10px; padding: 10px; background: rgba(20,184,166,0.18); color: #5eead4; border-radius: 8px; font-size: 13px; }
+footer { text-align: center; padding: 32px 5%; font-size: 13px; color: #64748b; }
+@media (max-width: 860px) { .hero, .info-inner { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="pld-ribbon">
+  <span><strong>PREVIEW CONCEPT</strong> | Custom Website Redesign built by Passing-Lane Digital</span>
+  <span>Questions? Call Ryan Lane at <a href="tel:8155958420">(815) 595-8420</a></span>
+</div>
+<header>
+  <div class="brand">THE <span>UNDERGROUND</span> PLATTEVILLE</div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <span class="age-pill">21+ Adult Retail Shop</span>
+    <a href="tel:6083483412" class="btn btn-teal">Call (608) 348-3412</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="tag">115 East Main Street | Downtown Platteville</span>
+    <h1>Platteville's Premier Smoke, Vape &amp; Glass Shop.</h1>
+    <p>Curated hand-blown glass, top-tier vapes and e-liquids, rolling essentials, and knowledgeable local staff right in the heart of downtown Platteville. Stop in and see what is new on the shelves.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="#selection" class="btn btn-teal">Browse In-Store Selection</a>
+      <a href="#visit" class="btn btn-outline">Hours &amp; Directions</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="./hero.jpg" alt="The Underground Platteville smoke and vape shop display cases">
+  </div>
+</section>
+
+<section class="grid-4" id="selection">
+  <div class="cat-card"><span class="num">01 / GLASS</span><h3>Artisan Glassware</h3><p>Hand-blown water pipes, dab rigs, bowls, quartz bangers, and replacement accessories in every price tier.</p></div>
+  <div class="cat-card"><span class="num">02 / VAPE</span><h3>Vapes &amp; E-Liquids</h3><p>Top disposable flavors, refillable pod systems, coils, batteries, and trusted salt-nic and freebase brands.</p></div>
+  <div class="cat-card"><span class="num">03 / ESSENTIALS</span><h3>Papers, Wraps &amp; Gear</h3><p>Full selection of rolling papers, cones, grinders, trays, butane torches, and odor-proof storage.</p></div>
+  <div class="cat-card"><span class="num">04 / LOCAL</span><h3>Staff Picks &amp; Drops</h3><p>Friendly, no-pressure recommendations from locals who know the products and restock new releases weekly.</p></div>
+</section>
+
+<section class="info-strip" id="visit">
+  <div class="info-inner">
+    <div>
+      <span class="tag">Visit Us Downtown</span>
+      <h2 style="font-size:34px;color:#fff;">Easy to Find on East Main Street.</h2>
+      <ul class="info-list">
+        <li><strong>Address:</strong> 115 East Main Street, Platteville, WI 53818</li>
+        <li><strong>Phone:</strong> (608) 348-3412 (call ahead to check stock on a specific flavor or coil)</li>
+        <li><strong>ID Policy:</strong> Valid government-issued photo ID required. Strictly 21+ only.</li>
+      </ul>
+    </div>
+    <div class="form-box">
+      <h3 style="color:#fff;font-size:22px;margin-bottom:10px;">Check Stock or Request a Brand</h3>
+      <form data-preview-form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="Phone or Email" required>
+        <textarea rows="3" placeholder="What flavor, coil, or glass piece are you looking for?"></textarea>
+        <button type="submit" class="btn btn-teal" style="width:100%;">Ask the Shop</button>
+        <div class="form-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  The Underground Platteville | 115 East Main Street, Platteville, WI 53818 | (608) 348-3412 | 21+ Only<br>
+  Concept Preview built by Passing-Lane Digital
+</footer>
+
+<script>
+document.querySelectorAll('form[data-preview-form]').forEach(form => {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const box = form.querySelector('.form-status');
+    if (box) {
+      box.style.display = 'block';
+      box.textContent = 'Request received! In your live site, this sends an instant alert straight to your team.';
+    }
+    form.reset();
+  });
+});
+document.querySelectorAll('[data-tab-group]').forEach(group => {
+  const buttons = group.querySelectorAll('[data-tab-btn]');
+  const panels = group.querySelectorAll('[data-tab-panel]');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.style.display = p.getAttribute('data-tab-panel') === target ? 'grid' : 'none');
+      btn.classList.add('active');
+    });
+  });
+});
+</script>
+</body></html>
