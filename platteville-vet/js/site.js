@@ -12,45 +12,9 @@
     return (depth ? "../".repeat(depth) : "") + path;
   }
 
-  /* Door mode */
-  var door = "pet";
-  try { door = sessionStorage.getItem("pvc-door") || "pet"; } catch (e) {}
-  function setDoor(next) {
-    door = next === "farm" ? "farm" : "pet";
-    document.documentElement.setAttribute("data-door", door);
-    try { sessionStorage.setItem("pvc-door", door); } catch (e) {}
-    $all("[data-door-btn]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-door-btn") === door ? "true" : "false");
-    });
-  }
-  setDoor(door);
-  $all("[data-door-btn]").forEach(function (btn) {
-    btn.addEventListener("click", function () { setDoor(btn.getAttribute("data-door-btn")); });
-  });
+  /* Door mode is handled with the planner switcher below. */
 
-  /* Intro */
-  var intro = $("#intro");
-  function endIntro() {
-    if (!intro || intro.hidden) return;
-    intro.classList.add("is-out");
-    window.setTimeout(function () { intro.hidden = true; }, reduce ? 0 : 560);
-    try { sessionStorage.setItem("pvc-intro", "1"); } catch (e) {}
-  }
-  if (intro) {
-    var seen = false;
-    try { seen = sessionStorage.getItem("pvc-intro") === "1"; } catch (e) {}
-    if (seen || reduce) intro.hidden = true;
-    else {
-      window.setTimeout(endIntro, 1400);
-      intro.addEventListener("click", endIntro);
-      $("#intro-skip") && $("#intro-skip").addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        endIntro();
-      });
-      window.addEventListener("keydown", endIntro, { once: true });
-      window.addEventListener("scroll", endIntro, { once: true, passive: true });
-    }
-  }
+  /* No intro overlay in the v3 layout. */
 
   /* Header progress and sticky state */
   var header = $(".site-header");
@@ -191,67 +155,103 @@
     });
   }
 
-  /* Planner */
-  var planner = $("#planner");
-  if (planner) {
-    var state = { step: 1, patient: "", reason: "" };
-    var stepEls = $all("[data-step]", planner);
-    function showStep(n) {
-      state.step = n;
-      stepEls.forEach(function (el) {
-        el.hidden = Number(el.getAttribute("data-step")) !== n;
-      });
-      $all(".steps span", planner).forEach(function (el, i) {
-        el.classList.toggle("is-on", i === n - 1);
-      });
-    }
-    $all("[data-patient]", planner).forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.patient = btn.getAttribute("data-patient");
-        $all("[data-patient]", planner).forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-        btn.setAttribute("aria-pressed", "true");
-        showStep(2);
-      });
-    });
-    $all("[data-reason]", planner).forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.reason = btn.getAttribute("data-reason");
-        $all("[data-reason]", planner).forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-        btn.setAttribute("aria-pressed", "true");
-        renderResult();
-        showStep(3);
-      });
-    });
-    function plannerBack() {
-      showStep(state.step === 3 ? 2 : 1);
-    }
-    $("#planner-back") && $("#planner-back").addEventListener("click", plannerBack);
-    $("#planner-back-2") && $("#planner-back-2").addEventListener("click", plannerBack);
-    function renderResult() {
-      var farmish = /calf|cattle|large|horse|farm/i.test(state.patient) || /farm/i.test(state.reason);
-      var urgent = /sick|injured/i.test(state.reason);
-      var where = farmish
-        ? "Call us to arrange this visit. Large animal care is often done on the farm, and we will tell you whether to bring a young animal in."
-        : "Call us to arrange a visit at the clinic on East Mineral Street.";
-      var ready = "Have the animal type, name, age if you know it, and a short description of why you are calling.";
-      var html = "<div class='chart-card'><p class='eyebrow'>Visit card</p><h3>" + escapeText(state.patient) + "</h3><p>" + escapeText(state.reason) + "</p></div>" +
-        "<div class='chart-card'><h3>What to do next</h3>" +
-        "<p>" + where + "</p>" +
-        "<p>" + ready + "</p>" +
-        "<p>We are open Monday through Friday, 8 AM to 5 PM. We are closed on weekends.</p>" +
-        (urgent ? "<p>This planner cannot assess symptoms. Call us. If you cannot reach us and the animal is in distress, contact the nearest emergency veterinary service.</p>" : "") +
-        "<p>This is general guidance only. It is not a diagnosis.</p></div>";
-      $("#planner-result").innerHTML = html;
-      $("#planner-result").classList.add("is-on");
-      try {
-        sessionStorage.setItem("pvc-prefill", JSON.stringify({
-          animalType: state.patient,
-          reason: state.reason
-        }));
-      } catch (e) {}
-    }
-    showStep(1);
+  /* Two-door planner and showcase */
+  var doorState = { door: "pet", reason: "Routine Checkup" };
+  try {
+    var savedDoor = sessionStorage.getItem("pvc-door");
+    if (savedDoor === "farm" || savedDoor === "pet") doorState.door = savedDoor;
+  } catch (e) {}
+
+  function checklistFor(door, reason) {
+    var items = door === "farm"
+      ? ["Have the farm address and gate notes ready.", "Know the animal count.", "Leave the best callback number for our country vets."]
+      : ["Bring a leash or carrier.", "Jot down recent appetite or behavior changes.", "Use the free lot at 945 East Mineral Street."];
+    if (/urgent/i.test(reason)) items = items.concat(["Call (608) 349-6726 so we can hear what you are seeing."]);
+    if (/new client/i.test(reason)) items = items.concat(["Tell us you are a new client when you call."]);
+    return items;
   }
+
+  function applyDoor(door) {
+    doorState.door = door === "farm" ? "farm" : "pet";
+    document.documentElement.setAttribute("data-door", doorState.door);
+    try { sessionStorage.setItem("pvc-door", doorState.door); } catch (e) {}
+    $all("[data-door-btn]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-door-btn") === doorState.door ? "true" : "false");
+    });
+    function swapImage(img, src, alt) {
+      if (!img) return;
+      if (img.getAttribute("src") === src) {
+        img.alt = alt;
+        return;
+      }
+      if (reduce) {
+        img.src = src;
+        img.alt = alt;
+        return;
+      }
+      img.classList.add("is-swap");
+      window.setTimeout(function () {
+        img.src = src;
+        img.alt = alt;
+        img.classList.remove("is-swap");
+      }, 180);
+    }
+    var pre = depth ? "../" : "";
+    swapImage($("#tool-portrait"), pre + (doorState.door === "farm" ? "images/tool-farm-care.webp" : "images/tool-pet-care.webp"), doorState.door === "farm" ? "A calf and a horse" : "A golden retriever and a tabby cat");
+    swapImage($("#showcase-image"), pre + (doorState.door === "farm" ? "images/service-dairy-calf.webp" : "images/service-cat-exam.webp"), doorState.door === "farm" ? "A dairy calf in a barn" : "An orange tabby cat on an exam table");
+    var showTitle = $("#showcase-title");
+    var showCopy = $("#showcase-copy");
+    if (showTitle && showCopy) {
+      if (doorState.door === "farm") {
+        showTitle.textContent = "Out in the country where your animals live.";
+        showCopy.textContent = "Large animal care across southwest Wisconsin happens out on the farm, with very young animals also welcome at the clinic when needed. Call (608) 349-6726 during weekday hours to coordinate with our large animal team.";
+      } else {
+        showTitle.textContent = "Patient care and clear explanations at 945 East Mineral Street.";
+        showCopy.textContent = "From routine visits to urgent concerns, our veterinarians take time to explain what is happening so you leave feeling comfortable and informed. Clients praise our clean clinic, kind receptionists, and vets who remember their pets year after year.";
+      }
+    }
+    renderChecklist();
+    $all("select[name='animalType']").forEach(function (sel) {
+      var current = sel.value;
+      var petDefault = !current || current === "Dog" || current === "Cat" || current === "Other small pet";
+      var farmDefault = !current || current === "Calf or young farm animal" || current === "Cattle or other large animal";
+      if (doorState.door === "farm" && petDefault) sel.value = "Cattle or other large animal";
+      if (doorState.door === "pet" && farmDefault) sel.value = "Dog";
+    });
+  }
+
+  function renderChecklist() {
+    var list = $("#prep-list");
+    if (!list) return;
+    list.innerHTML = checklistFor(doorState.door, doorState.reason).map(function (item) {
+      return "<li>" + escapeText(item) + "</li>";
+    }).join("");
+    try {
+      sessionStorage.setItem("pvc-prefill", JSON.stringify({
+        animalType: doorState.door === "farm" ? "Cattle or other large animal" : "Dog",
+        reason: doorState.reason,
+        door: doorState.door
+      }));
+    } catch (e) {}
+  }
+
+  $all("[data-door-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () { applyDoor(btn.getAttribute("data-door-btn")); });
+  });
+  $all("[data-door-link]").forEach(function (link) {
+    link.addEventListener("click", function () { applyDoor(link.getAttribute("data-door-link")); });
+  });
+  $all("[data-reason]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      doorState.reason = btn.getAttribute("data-reason");
+      $all("[data-reason]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      renderChecklist();
+    });
+  });
+  applyDoor(doorState.door);
+  var firstReason = $("[data-reason]");
+  if (firstReason) firstReason.setAttribute("aria-pressed", "true");
 
   function escapeText(str) {
     return String(str || "").replace(/[&<>"']/g, function (c) {
@@ -336,8 +336,8 @@
         var hint = form.querySelector("[data-email-hint]");
         if (hint) hint.textContent = sug ? "Did you mean " + sug + "?" : "";
       }
-      if (!(form.animalType.value || "").trim()) fail("animalType", "Choose the animal type.");
-      if (!(form.reason.value || "").trim()) fail("reason", "Choose a reason for the visit.");
+      if (form.animalType && form.animalType.required && !(form.animalType.value || "").trim()) fail("animalType", "Choose the animal type.");
+      if (form.reason && !(form.reason.value || "").trim()) fail("reason", "Add a reason or a short note.");
       if (!ok) {
         if (status) {
           status.classList.add("is-on");
@@ -347,7 +347,7 @@
       }
       if (status) {
         status.classList.add("is-on");
-        status.textContent = "This is a preview. Nothing was sent. To request a real visit, call (608) 349-6726.";
+        status.textContent = "This is a preview. Nothing was sent. To reach reception, call (608) 349-6726.";
       }
       try { sessionStorage.removeItem(draftKey); } catch (e) {}
     });

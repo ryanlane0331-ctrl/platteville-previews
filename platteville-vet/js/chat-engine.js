@@ -122,13 +122,13 @@
   function diagnoseBlock() {
     return {
       intent: "no-diagnose",
-      text: "I cannot diagnose, guess what is wrong, or recommend medicine. Please call us at " + PHONE + " and tell us what you are seeing. If an animal is in sudden distress and you cannot reach us, contact the nearest emergency veterinary service.",
+      text: "A veterinarian needs to look at this with you. Please call us at " + PHONE + " and tell us what you are seeing. If an animal is in sudden distress and you cannot reach us, contact the nearest emergency veterinary service.",
       actions: actions(A.call, A.contact)
     };
   }
 
   var INTENTS = [
-    { id: "hours", keys: ["hours", "open", "close", "when are you"], reply: "We are open Monday through Friday, 8 AM to 5 PM. We are closed Saturday and Sunday. Call us if you want to confirm today's schedule.", acts: [A.call, A.visit] },
+    { id: "hours", keys: ["hours", "open", "close", "when are you", "hours & free parking", "hours and free parking"], reply: "We are open Monday through Friday, 8 AM to 5 PM. We are closed Saturday and Sunday. There is a free parking lot at 945 East Mineral Street.", acts: [A.call, A.visit] },
     { id: "weekend", keys: ["weekend", "saturday", "sunday"], reply: "We are closed Saturday and Sunday. Call " + PHONE + " if you need to ask about care then.", acts: [A.call] },
     { id: "open-now", keys: ["open now", "are you open", "still open"], reply: "Our hours are Monday through Friday, 8 AM to 5 PM. Call " + PHONE + " to see if we can see you now.", acts: [A.call] },
     { id: "location", keys: ["address", "located", "where", "location"], reply: "You will find us at " + ADDRESS + ".", acts: [A.visit, A.contact] },
@@ -136,19 +136,19 @@
     { id: "email", keys: ["email", "gmail", "write"], reply: "You can email us at " + EMAIL + ". If an animal is sick, please call.", acts: [A.call, A.contact] },
     { id: "dogs", keys: ["dog", "puppy", "canine"], reply: "Yes, we see dogs. Call us to set up a visit and we will tell you what to bring.", acts: [A.pets, A.call] },
     { id: "cats", keys: ["cat", "kitten", "feline"], reply: "Yes, we see cats. Call us to set up a visit. A carrier helps if you have one.", acts: [A.pets, A.call] },
-    { id: "pets-general", keys: ["pet", "companion", "small animal"], reply: "The pet entrance is for dogs, cats, and other companion animals. Call us and tell us who is coming in.", acts: [A.pets, A.planner] },
+    { id: "pets-general", keys: ["pet", "companion", "small animal", "companion pet visit"], reply: "Companion pets are seen in the clinic at 945 East Mineral Street. Call us and tell us who is coming in.", acts: [A.pets, A.planner, A.call] },
     { id: "farm", keys: ["farm", "large animal", "livestock", "cattle", "cow"], reply: "Yes, we are a large and small animal clinic. Call us to arrange care for cattle and other farm animals.", acts: [A.farm, A.call] },
-    { id: "farm-calls", keys: ["farm call", "come out", "come to the farm", "house call", "on the farm"], reply: "Much of our large animal work happens on the farm. Call " + PHONE + " and we will arrange the visit.", acts: [A.call, A.farm] },
+    { id: "farm-calls", keys: ["farm call", "large animal farm call", "come out", "come to the farm", "house call", "on the farm"], reply: "Much of our large animal work happens on the farm. Call " + PHONE + " and we will arrange the visit.", acts: [A.call, A.farm] },
     { id: "calves", keys: ["calf", "calves", "baby calf"], reply: "Call us before you load a calf. We will tell you whether to bring the calf in or have us come out.", acts: [A.farm, A.planner, A.call] },
     { id: "horses", keys: ["horse", "horses", "equine"], reply: "Call us and tell us about the horse. We will let you know how we can help and where the visit should happen.", acts: [A.farm, A.call] },
     { id: "sheep", keys: ["sheep", "goat", "lamb"], reply: "Call us about sheep or goats. We will tell you whether to bring the animal in or have us come to the farm.", acts: [A.call, A.farm] },
     { id: "smallpets", keys: ["rabbit", "ferret", "bird", "reptile", "iguana", "4-h", "4h"], reply: "Call us if you have a rabbit, ferret, bird, or reptile, including a 4-H animal. We will tell you if we can see that patient.", acts: [A.call, A.pets] },
     { id: "appointment", keys: ["appointment", "book", "schedule", "request a visit"], reply: "Call " + PHONE + " to request a visit. You can also use the request form on this site, then call us to confirm.", acts: [A.call, A.request, A.planner] },
     { id: "new-patient", keys: ["new patient", "first visit", "new client"], reply: "If you are new, call us and say so. Have the animal type, name, age if you know it, and the reason for the visit ready.", acts: [A.newp, A.call] },
-    { id: "sick", keys: ["sick", "injured", "hurt", "emergency", "urgent", "vomit", "limp", "bleeding"], reply: "I cannot assess symptoms. Please call " + PHONE + " and tell us what you are seeing. If the animal is in sudden distress and you cannot reach us, contact the nearest emergency veterinary service. We are open weekdays, 8 AM to 5 PM.", acts: [A.call] },
+    { id: "sick", keys: ["sick", "injured", "hurt", "emergency", "urgent", "vomit", "limp", "bleeding"], reply: "Please call us at " + PHONE + " and tell us what you are seeing. A veterinarian should hear this directly. If the animal is in sudden distress and you cannot reach us, contact the nearest emergency veterinary service. We are open weekdays, 8 AM to 5 PM.", acts: [A.call] },
     { id: "parking", keys: ["parking", "park", "lot"], reply: "There is a free parking lot at the clinic.", acts: [A.visit] },
     { id: "facebook", keys: ["facebook", "website", "online"], reply: "You can find us on Facebook. For a visit, calling is the surest way to reach the front desk.", acts: [{ type: "ext", label: "Open Facebook", href: "https://www.facebook.com/p/Platteville-Veterinary-Clinic-100063487394511/" }, A.contact] },
-    { id: "price", keys: ["price", "cost", "how much", "fee"], reply: "I cannot quote prices. Call " + PHONE + " and ask the front desk about the visit you have in mind.", acts: [A.call] },
+    { id: "price", keys: ["price", "cost", "how much", "fee"], reply: "The front desk can tell you what a visit costs. Call " + PHONE + " and ask about the visit you have in mind.", acts: [A.call] },
     { id: "payment", keys: ["payment", "pay", "card", "insurance"], reply: "Call us to ask what payment methods we accept.", acts: [A.call] },
     { id: "longevity", keys: ["how long", "years", "since when", "established"], reply: "We have cared for animals in Platteville for many years. Call us if you want to talk with the front desk.", acts: [A.about] },
     { id: "reviews", keys: ["review", "rating", "stars", "clients say"], reply: "Clients often tell us they leave understanding the visit, and that the clinic feels clean and the staff kind.", acts: [A.reviews] },
@@ -159,23 +159,23 @@
     { id: "dental", keys: ["dental", "teeth", "cleaning"], reply: "Call us to ask about dental care for your animal.", acts: [A.call] },
     { id: "boarding", keys: ["board", "boarding", "kennel"], reply: "Call us to ask whether boarding is available.", acts: [A.call] },
     { id: "grooming", keys: ["groom", "grooming", "bath"], reply: "Call us to ask whether grooming is available.", acts: [A.call] },
-    { id: "vaccines", keys: ["vaccine", "vaccination", "shots", "rabies"], reply: "I cannot advise on vaccines. Call us and we will talk through what your animal may need.", acts: [A.call] },
-    { id: "diagnostics", keys: ["xray", "x-ray", "bloodwork", "lab", "ultrasound", "diagnos"], reply: "Call us with that question. I cannot interpret results or diagnose.", acts: [A.call] },
-    { id: "euthanasia", keys: ["euthanasia", "put down", "put to sleep", "end of life"], reply: "Please call us so you can talk with the staff. I cannot advise on that decision.", acts: [A.call] },
+    { id: "vaccines", keys: ["vaccine", "vaccination", "shots", "rabies"], reply: "Call us and we will talk through what your animal may need.", acts: [A.call] },
+    { id: "diagnostics", keys: ["xray", "x-ray", "bloodwork", "lab", "ultrasound", "diagnos"], reply: "Please call us with that question so a veterinarian can help.", acts: [A.call] },
+    { id: "euthanasia", keys: ["euthanasia", "put down", "put to sleep", "end of life"], reply: "Please call us so you can talk with the staff about this.", acts: [A.call] },
     { id: "walk-in", keys: ["walk in", "walk-in", "without appointment"], reply: "Please call before you come so we can tell you the best time.", acts: [A.call] },
-    { id: "wait", keys: ["wait", "how soon", "same day"], reply: "Call us to ask about today. I cannot promise a time from here.", acts: [A.call] },
+    { id: "wait", keys: ["wait", "how soon", "same day"], reply: "Call us to ask about today. The front desk can tell you what is open.", acts: [A.call] },
     { id: "cancel", keys: ["cancel", "reschedule", "change appointment"], reply: "Call " + PHONE + " to cancel or change a visit.", acts: [A.call] },
     { id: "records", keys: ["transfer records", "previous vet", "records from"], reply: "Call us and ask how to send prior records. Bring what you already have if you are coming in.", acts: [A.call, A.newp] },
-    { id: "refill", keys: ["refill", "prescription", "rx"], reply: "I cannot handle medication questions. Please call us about a refill or prescription.", acts: [A.call] },
-    { id: "planner", keys: ["planner", "who's coming", "whos coming", "which door"], reply: "The visit planner asks who is coming in and why, then tells you what to have ready when you call. It does not give medical advice.", acts: [A.planner] },
+    { id: "refill", keys: ["refill", "prescription", "rx"], reply: "Please call us about a refill or prescription. The clinic team can help with that.", acts: [A.call] },
+    { id: "planner", keys: ["planner", "who's coming", "whos coming", "which door"], reply: "The visit planner asks who is coming in and why, then tells you what to have ready when you call.", acts: [A.planner] },
     { id: "pets-page", keys: ["pets page", "companion page"], reply: "The pets page is for dogs, cats, and other companion animals.", acts: [A.pets] },
     { id: "farm-page", keys: ["farm page", "large animal page"], reply: "The farm page is for cattle, calves, and other large animals. Call us to arrange care.", acts: [A.farm] },
     { id: "visit-page", keys: ["visiting", "what to expect", "parking page"], reply: "The visit page has our hours, parking, address, and a few notes for the trip.", acts: [A.visit] },
     { id: "about-page", keys: ["about", "who are the vets", "staff"], reply: "We are a large and small animal clinic in Platteville. Call us if you want to speak with the front desk.", acts: [A.about] },
     { id: "contact-page", keys: ["contact", "reach you"], reply: "Call " + PHONE + " or email " + EMAIL + ". The contact page has the same details.", acts: [A.contact, A.call] },
-    { id: "busy", keys: ["busy", "no answer", "can't get through", "cannot get through"], reply: "If the line is busy, please try again. If the animal is in urgent distress and you cannot reach us, contact the nearest emergency veterinary service.", acts: [A.call] },
+    { id: "busy", keys: ["busy", "no answer", "can't get through", "cannot get through", "request callback", "callback"], reply: "If the line is busy, you can leave a callback note here. Calling " + PHONE + " is still the way to reach the clinic. If the animal is in urgent distress and you cannot reach us, contact the nearest emergency veterinary service.", acts: [A.call, A.request] },
     { id: "after-hours", keys: ["after hours", "night", "tonight", "closed now"], reply: "We close at 5 PM on weekdays, and we are closed on weekends. Call " + PHONE + ". If you cannot reach us and the animal is in distress, contact the nearest emergency veterinary service.", acts: [A.call] },
-    { id: "hello", keys: ["hello", "hi", "hey", "good morning", "good afternoon"], reply: "Hello, this is the front desk. I can help with hours, directions, pets or farm animals, and how to request a visit. I cannot diagnose.", acts: [A.call, A.planner] },
+    { id: "hello", keys: ["hello", "hi", "hey", "good morning", "good afternoon"], reply: "Hello, this is the reception desk. I can help with hours, directions, a pet visit, or a farm call.", acts: [A.call, A.planner] },
     { id: "thanks", keys: ["thanks", "thank you", "appreciate"], reply: "You are welcome. Call " + PHONE + " if you still need us.", acts: [A.call] },
     { id: "bye", keys: ["bye", "goodbye", "that's all"], reply: "Take care. Our number is " + PHONE + ".", acts: [A.call] },
     { id: "who", keys: ["who are you", "are you a vet", "robot", "bot"], reply: "I am the front desk helper. I am not a veterinarian, and I do not diagnose.", acts: [A.about] },
@@ -187,7 +187,7 @@
     { id: "saturday-follow", keys: ["what about saturday", "and saturday"], reply: "We are closed Saturday. Call us if you need to ask about care then.", acts: [A.call] },
     { id: "sunday-follow", keys: ["what about sunday", "and sunday"], reply: "We are closed Sunday. Call us if you need to ask about care then.", acts: [A.call] },
     { id: "intake-start", keys: ["help me request", "guide me", "intake"], reply: "I can collect a few details for a request. First, who is the patient: dog, cat, other small pet, calf, or large animal?", acts: [], intake: "patient" },
-    { id: "emergency-farm", keys: ["cow down", "horse down", "farm emergency", "calf emergency"], reply: "I cannot assess a farm emergency. Call " + PHONE + " now and tell us the animal and location. If you cannot reach us, contact the nearest emergency veterinary service.", acts: [A.call, A.farm] }
+    { id: "emergency-farm", keys: ["cow down", "horse down", "farm emergency", "calf emergency"], reply: "Please call " + PHONE + " now and tell us the animal and location. If you cannot reach us, contact the nearest emergency veterinary service.", acts: [A.call, A.farm] }
   ];
 
   function scoreIntent(text, intent) {
@@ -217,7 +217,7 @@
     if (step === "patient") {
       state.patient = text;
       state.intake = "reason";
-      return { intent: "intake-reason", text: "Got it. What is the reason for the visit: wellness, sick or injured, a surgery question, new patient, or a farm call? I still cannot diagnose.", actions: applyDepth([A.call], depth), state: state };
+      return { intent: "intake-reason", text: "Got it. What is the reason for the visit: a checkup, a sick or injured animal, a new patient, or a farm call?", actions: applyDepth([A.call], depth), state: state };
     }
     if (step === "reason") {
       state.reason = text;
@@ -278,6 +278,7 @@
     for (var i = 0; i < INTENTS.length; i++) {
       var s = scoreIntent(text, INTENTS[i]);
       if (urgent && (INTENTS[i].id === "sick" || INTENTS[i].id === "emergency-farm")) s += 6;
+      if (text.indexOf("hours") !== -1 && INTENTS[i].id === "hours") s += 6;
       if (s > bestScore) {
         second = bestScore;
         bestScore = s;
@@ -290,7 +291,7 @@
     if (!best || bestScore < 2) {
       return {
         intent: "fallback",
-        text: "I am not sure I caught that. I can help with hours, directions, pets, farm calls, and visit requests. I cannot diagnose. For anything about an animal's health, call " + PHONE + ".",
+        text: "I am not sure I caught that. I can help with hours, directions, pets, farm calls, and visit requests. For anything about an animal's health, please call " + PHONE + ".",
         actions: applyDepth([A.call, A.contact, A.planner], depth),
         state: state
       };
@@ -319,16 +320,15 @@
     greeting: function (depth) {
       return {
         intent: "greeting",
-        text: "Hello, this is the front desk at Platteville Veterinary Clinic. I can help with hours, directions, pets or farm animals, and how to request a visit. I cannot diagnose or recommend treatment. For a health concern, please call " + PHONE + ".",
+        text: "Hello, this is the reception desk at Platteville Veterinary Clinic. I can help with hours, directions, a companion pet visit, or a large animal farm call. How can I help?",
         actions: applyDepth([A.call, A.planner, A.request], depth || 0)
       };
     },
     suggestions: [
-      "What are your hours?",
-      "Do you see farm animals?",
-      "Where are you located?",
-      "My pet is sick",
-      "How do I request a visit?"
+      "Companion pet visit",
+      "Large animal farm call",
+      "Hours & free parking",
+      "Phone busy, request callback"
     ]
   };
 })(window);
