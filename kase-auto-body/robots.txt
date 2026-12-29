@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://platteville-previews.onrender.com/kase-auto-body/sitemap.xml

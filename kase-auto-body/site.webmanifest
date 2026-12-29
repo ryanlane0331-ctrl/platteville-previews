@@ -1,0 +1,12 @@
+{
+  "name": "Kase Auto Body concept preview",
+  "short_name": "Kase Auto Body",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10141A",
+  "theme_color": "#10141A",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
