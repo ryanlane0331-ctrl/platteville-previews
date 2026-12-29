@@ -29,7 +29,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href=".././">
-        <span class="brand-name">Platteville Veterinary Clinic <span>LLP</span></span>
+        <span class="brand-name">Platteville Veterinary Clinic</span>
         <span class="brand-sub">945 East Mineral Street, Platteville, WI</span>
       </a>
       <nav class="nav-desktop" aria-label="Primary"><a href="../pets/">Companion Pets</a><a href="../farm/">Large Animal & Farm</a><a href="../planner/" aria-current="page">Visit Planner</a><a href="../visit/">Hours & Parking</a></nav>
@@ -50,11 +50,11 @@
     <div class="section-head">
       <p class="eyebrow">Visit &amp; call prep planner</p>
       <h2>Get ready for your visit or request a callback.</h2>
-      <p>Choose Companion Pet or Large Animal below for a clear preparation checklist, or send a quick note to reception if the phone lines are busy.</p>
+      <p>Choose companion pet or large animal for a short preparation checklist, or send a note and reception can call you back.</p>
     </div>
     <div class="door-toggle" role="group" aria-label="Choose a door">
-      <button type="button" data-door-btn="pet" aria-pressed="true">Companion Pet (In-Clinic at 945 E Mineral St)</button>
-      <button type="button" data-door-btn="farm" aria-pressed="false">Large Animal (On-Farm Call)</button>
+      <button type="button" data-door-btn="pet" aria-pressed="true">Companion pet</button>
+      <button type="button" data-door-btn="farm" aria-pressed="false">Large animal</button>
     </div>
     <div class="planner-grid" id="planner">
       <div class="planner-main">
@@ -62,29 +62,31 @@
           <div class="tool-portrait">
             <img id="tool-portrait" src="../images/tool-pet-care.webp" alt="A golden retriever and a tabby cat" width="640" height="480">
           </div>
-          <div class="check-card">
-            <h3>Preparation checklist</h3>
-            <ul id="prep-list">
-              <li>Bring a leash or carrier.</li>
-              <li>Jot down recent appetite or behavior changes.</li>
-              <li>Use the free lot at 945 East Mineral Street.</li>
-            </ul>
+          <div class="planner-side">
+            <div class="reason-pills" role="group" aria-label="Visit reason">
+              <button type="button" data-reason="Routine Checkup" aria-pressed="true">Routine Checkup</button>
+              <button type="button" data-reason="Same-Day Urgent Concern" aria-pressed="false">Same-Day Urgent Concern</button>
+              <button type="button" data-reason="New Client" aria-pressed="false">New Client</button>
+              <button type="button" data-reason="Question for Reception" aria-pressed="false">Question for Reception</button>
+            </div>
+            <div class="check-card">
+              <h3>Preparation checklist</h3>
+              <ul id="prep-list">
+                <li>Bring a leash or carrier.</li>
+                <li>Jot down recent appetite or behavior changes.</li>
+                <li>Use the free lot at 945 East Mineral Street.</li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <div class="reason-pills" role="group" aria-label="Visit reason">
-          <button type="button" data-reason="Routine Checkup" aria-pressed="true">Routine Checkup</button>
-          <button type="button" data-reason="Same-Day Urgent Concern" aria-pressed="false">Same-Day Urgent Concern</button>
-          <button type="button" data-reason="New Client" aria-pressed="false">New Client</button>
-          <button type="button" data-reason="Question for Reception" aria-pressed="false">Question for Reception</button>
         </div>
       </div>
       <aside class="callback-card">
-        <span class="badge">Phone lines can ring busy</span>
-        <h3>Request a callback or call (608) 349-6726</h3>
-        <p>If the line is busy, leave a note for reception. This preview form does not send. Calling is the way to reach the clinic.</p>
+        <span class="badge">Callback request</span>
+        <h3>Request a callback</h3>
+        <p>Leave your name and number, and reception can call you back. You can also call (608) 349-6726.</p>
         <div class="planner-actions">
           <a class="btn" href="tel:6083496726">Call (608) 349-6726</a>
-          <button class="btn btn-terra" type="button" data-open-request>Phone busy? Request callback</button>
+          <button class="btn btn-terra" type="button" data-open-request>Request a callback</button>
         </div>
       </aside>
     </div>
@@ -135,7 +137,7 @@
   </section>
   <div class="dialog-backdrop" id="request-dialog" aria-hidden="true">
     <div class="dialog" role="dialog" aria-labelledby="dialog-title">
-      <div class="dialog-head"><h2 id="dialog-title">Message reception</h2><button class="btn btn-ghost" id="dialog-close" type="button">Close</button></div>
+      <div class="dialog-head"><h2 id="dialog-title">Request a callback</h2><button class="btn btn-ghost" id="dialog-close" type="button">Close</button></div>
       
 <form class="form" data-request-form data-form-id="dlg" novalidate>
   <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>

@@ -29,7 +29,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">
-        <span class="brand-name">Platteville Veterinary Clinic <span>LLP</span></span>
+        <span class="brand-name">Platteville Veterinary Clinic</span>
         <span class="brand-sub">945 East Mineral Street, Platteville, WI</span>
       </a>
       <nav class="nav-desktop" aria-label="Primary"><a href="pets/">Companion Pets</a><a href="farm/">Large Animal & Farm</a><a href="planner/">Visit Planner</a><a href="visit/">Hours & Parking</a></nav>
@@ -53,6 +53,10 @@
       <div class="hero-copy">
         <p>Large and small animal veterinary care for Platteville families and Grant County farms for over 20 years.</p>
         <p class="hours-pill">Mon to Fri, 8:00 AM to 5:00 PM · Free Parking Lot · 945 E Mineral St</p>
+        <div class="hero-actions">
+          <a class="btn" href="tel:6083496726">Call (608) 349-6726</a>
+          <a class="btn btn-ghost" href="#visit-planner">Plan your visit</a>
+        </div>
       </div>
     </div>
     <div class="hero-mobile-actions">
@@ -64,13 +68,13 @@
         <div class="portal-frame portal-pets">
           <img src="images/hero-pets-door.webp" alt="A veterinarian with a golden retriever in a bright exam room" width="720" height="900" fetchpriority="high">
         </div>
-        <div class="portal-label"><strong>01 · Companion Pets (In-Clinic)</strong><span>Switch to Pet Visit Planner →</span></div>
+        <div class="portal-label"><strong>Companion pets</strong><span>Plan a pet visit →</span></div>
       </a>
       <a class="portal" href="#visit-planner" data-door-link="farm">
         <div class="portal-frame portal-farm">
           <img src="images/hero-farm-door.webp" alt="A cow and a horse in a green pasture" width="720" height="900">
         </div>
-        <div class="portal-label"><strong>02 · Large Animal &amp; Farm Calls</strong><span>Switch to Farm Call Planner →</span></div>
+        <div class="portal-label"><strong>Farm calls</strong><span>Plan a farm call →</span></div>
       </a>
     </div>
   </div>
@@ -81,11 +85,11 @@
     <div class="section-head">
       <p class="eyebrow">Visit &amp; call prep planner</p>
       <h2>Get ready for your visit or request a callback.</h2>
-      <p>Choose Companion Pet or Large Animal below for a clear preparation checklist, or send a quick note to reception if the phone lines are busy.</p>
+      <p>Choose companion pet or large animal for a short preparation checklist, or send a note and reception can call you back.</p>
     </div>
     <div class="door-toggle" role="group" aria-label="Choose a door">
-      <button type="button" data-door-btn="pet" aria-pressed="true">Companion Pet (In-Clinic at 945 E Mineral St)</button>
-      <button type="button" data-door-btn="farm" aria-pressed="false">Large Animal (On-Farm Call)</button>
+      <button type="button" data-door-btn="pet" aria-pressed="true">Companion pet</button>
+      <button type="button" data-door-btn="farm" aria-pressed="false">Large animal</button>
     </div>
     <div class="planner-grid" id="planner">
       <div class="planner-main">
@@ -93,29 +97,31 @@
           <div class="tool-portrait">
             <img id="tool-portrait" src="images/tool-pet-care.webp" alt="A golden retriever and a tabby cat" width="640" height="480">
           </div>
-          <div class="check-card">
-            <h3>Preparation checklist</h3>
-            <ul id="prep-list">
-              <li>Bring a leash or carrier.</li>
-              <li>Jot down recent appetite or behavior changes.</li>
-              <li>Use the free lot at 945 East Mineral Street.</li>
-            </ul>
+          <div class="planner-side">
+            <div class="reason-pills" role="group" aria-label="Visit reason">
+              <button type="button" data-reason="Routine Checkup" aria-pressed="true">Routine Checkup</button>
+              <button type="button" data-reason="Same-Day Urgent Concern" aria-pressed="false">Same-Day Urgent Concern</button>
+              <button type="button" data-reason="New Client" aria-pressed="false">New Client</button>
+              <button type="button" data-reason="Question for Reception" aria-pressed="false">Question for Reception</button>
+            </div>
+            <div class="check-card">
+              <h3>Preparation checklist</h3>
+              <ul id="prep-list">
+                <li>Bring a leash or carrier.</li>
+                <li>Jot down recent appetite or behavior changes.</li>
+                <li>Use the free lot at 945 East Mineral Street.</li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <div class="reason-pills" role="group" aria-label="Visit reason">
-          <button type="button" data-reason="Routine Checkup" aria-pressed="true">Routine Checkup</button>
-          <button type="button" data-reason="Same-Day Urgent Concern" aria-pressed="false">Same-Day Urgent Concern</button>
-          <button type="button" data-reason="New Client" aria-pressed="false">New Client</button>
-          <button type="button" data-reason="Question for Reception" aria-pressed="false">Question for Reception</button>
         </div>
       </div>
       <aside class="callback-card">
-        <span class="badge">Phone lines can ring busy</span>
-        <h3>Request a callback or call (608) 349-6726</h3>
-        <p>If the line is busy, leave a note for reception. This preview form does not send. Calling is the way to reach the clinic.</p>
+        <span class="badge">Callback request</span>
+        <h3>Request a callback</h3>
+        <p>Leave your name and number, and reception can call you back. You can also call (608) 349-6726.</p>
         <div class="planner-actions">
           <a class="btn" href="tel:6083496726">Call (608) 349-6726</a>
-          <button class="btn btn-terra" type="button" data-open-request>Phone busy? Request callback</button>
+          <button class="btn btn-terra" type="button" data-open-request>Request a callback</button>
         </div>
       </aside>
     </div>
@@ -124,8 +130,8 @@
 <section class="showcase">
   <div class="wrap">
     <div class="door-toggle" role="group" aria-label="Compare both sides of the practice">
-      <button type="button" data-door-btn="pet" aria-pressed="true">01 · Companion Pets (In-Clinic)</button>
-      <button type="button" data-door-btn="farm" aria-pressed="false">02 · Large Animal &amp; Farm Calls</button>
+      <button type="button" data-door-btn="pet" aria-pressed="true">Companion pets</button>
+      <button type="button" data-door-btn="farm" aria-pressed="false">Farm calls</button>
     </div>
     <div class="showcase-grid">
       <div class="arch-photo"><img id="showcase-image" src="images/service-cat-exam.webp" alt="An orange tabby cat on an exam table" width="800" height="1000"></div>
@@ -149,23 +155,26 @@
 <section class="trust">
   <div class="wrap trust-grid">
     <div><strong>20+ Years</strong><p>Serving Platteville families and Grant County farms for generations.</p></div>
-    <div><strong>4.3 Stars · 71 Reviews</strong><p>Known for kind staff, clear explanations, and prompt urgent appointments.</p></div>
+    <div><strong>Monday to Friday</strong><p>Open 8:00 AM to 5:00 PM. Closed Saturday and Sunday.</p></div>
     <div><strong>Large &amp; Small Animal</strong><p>One local clinic caring for both household pets and working farms.</p></div>
   </div>
 </section>
 <section class="visit-band" id="callback">
   <div class="wrap visit-grid">
-    <div class="panel">
-      <h2>Visit the clinic</h2>
-      <p>Platteville Veterinary Clinic LLP</p>
-      <p>945 East Mineral Street, Platteville, WI 53818</p>
-      <p>Phone <a href="tel:6083496726">(608) 349-6726</a></p>
-      <p>Email <a href="mailto:Plattevillevet@gmail.com">Plattevillevet@gmail.com</a></p>
-      <p>Monday to Friday, 8:00 AM to 5:00 PM (Closed Saturday &amp; Sunday)</p>
-      <p>Free Parking Lot on Site</p>
+    <div class="visit-card">
+      <img src="images/service-lobby.webp" alt="The clinic reception area" width="900" height="640">
+      <div class="visit-card-copy">
+        <h2>Visit the clinic</h2>
+        <p>Platteville Veterinary Clinic LLP</p>
+        <p>945 East Mineral Street, Platteville, WI 53818</p>
+        <p>Phone <a href="tel:6083496726">(608) 349-6726</a></p>
+        <p>Email <a href="mailto:Plattevillevet@gmail.com">Plattevillevet@gmail.com</a></p>
+        <p>Monday to Friday, 8:00 AM to 5:00 PM. Closed Saturday and Sunday.</p>
+        <p>Free parking lot on site</p>
+      </div>
     </div>
     <div class="panel">
-      <h2>Message reception / request callback</h2>
+      <h2>Request a callback</h2>
       
 <form class="form" data-request-form data-form-id="home" novalidate>
   <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
@@ -241,7 +250,7 @@
   </section>
   <div class="dialog-backdrop" id="request-dialog" aria-hidden="true">
     <div class="dialog" role="dialog" aria-labelledby="dialog-title">
-      <div class="dialog-head"><h2 id="dialog-title">Message reception</h2><button class="btn btn-ghost" id="dialog-close" type="button">Close</button></div>
+      <div class="dialog-head"><h2 id="dialog-title">Request a callback</h2><button class="btn btn-ghost" id="dialog-close" type="button">Close</button></div>
       
 <form class="form" data-request-form data-form-id="dlg" novalidate>
   <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>

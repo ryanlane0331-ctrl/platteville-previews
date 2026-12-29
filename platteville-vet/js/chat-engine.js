@@ -132,7 +132,7 @@
     { id: "weekend", keys: ["weekend", "saturday", "sunday"], reply: "We are closed Saturday and Sunday. Call " + PHONE + " if you need to ask about care then.", acts: [A.call] },
     { id: "open-now", keys: ["open now", "are you open", "still open"], reply: "Our hours are Monday through Friday, 8 AM to 5 PM. Call " + PHONE + " to see if we can see you now.", acts: [A.call] },
     { id: "location", keys: ["address", "located", "where", "location"], reply: "You will find us at " + ADDRESS + ".", acts: [A.visit, A.contact] },
-    { id: "phone", keys: ["phone", "number", "call you"], reply: "Call us at " + PHONE + ". If the line is busy, please try again.", acts: [A.call, A.request] },
+    { id: "phone", keys: ["phone", "number", "call you"], reply: "Call us at " + PHONE + ". You can also request a callback and reception will call you.", acts: [A.call, A.request] },
     { id: "email", keys: ["email", "gmail", "write"], reply: "You can email us at " + EMAIL + ". If an animal is sick, please call.", acts: [A.call, A.contact] },
     { id: "dogs", keys: ["dog", "puppy", "canine"], reply: "Yes, we see dogs. Call us to set up a visit and we will tell you what to bring.", acts: [A.pets, A.call] },
     { id: "cats", keys: ["cat", "kitten", "feline"], reply: "Yes, we see cats. Call us to set up a visit. A carrier helps if you have one.", acts: [A.pets, A.call] },
@@ -173,7 +173,7 @@
     { id: "visit-page", keys: ["visiting", "what to expect", "parking page"], reply: "The visit page has our hours, parking, address, and a few notes for the trip.", acts: [A.visit] },
     { id: "about-page", keys: ["about", "who are the vets", "staff"], reply: "We are a large and small animal clinic in Platteville. Call us if you want to speak with the front desk.", acts: [A.about] },
     { id: "contact-page", keys: ["contact", "reach you"], reply: "Call " + PHONE + " or email " + EMAIL + ". The contact page has the same details.", acts: [A.contact, A.call] },
-    { id: "busy", keys: ["busy", "no answer", "can't get through", "cannot get through", "request callback", "callback"], reply: "If the line is busy, you can leave a callback note here. Calling " + PHONE + " is still the way to reach the clinic. If the animal is in urgent distress and you cannot reach us, contact the nearest emergency veterinary service.", acts: [A.call, A.request] },
+    { id: "callback", keys: ["busy", "no answer", "can't get through", "cannot get through", "request callback", "callback"], reply: "Leave your name and number and reception can call you back. You can also call " + PHONE + ". If an animal is in sudden distress, contact the nearest emergency veterinary service.", acts: [A.call, A.request] },
     { id: "after-hours", keys: ["after hours", "night", "tonight", "closed now"], reply: "We close at 5 PM on weekdays, and we are closed on weekends. Call " + PHONE + ". If you cannot reach us and the animal is in distress, contact the nearest emergency veterinary service.", acts: [A.call] },
     { id: "hello", keys: ["hello", "hi", "hey", "good morning", "good afternoon"], reply: "Hello, this is the reception desk. I can help with hours, directions, a pet visit, or a farm call.", acts: [A.call, A.planner] },
     { id: "thanks", keys: ["thanks", "thank you", "appreciate"], reply: "You are welcome. Call " + PHONE + " if you still need us.", acts: [A.call] },
@@ -279,6 +279,7 @@
       var s = scoreIntent(text, INTENTS[i]);
       if (urgent && (INTENTS[i].id === "sick" || INTENTS[i].id === "emergency-farm")) s += 6;
       if (text.indexOf("hours") !== -1 && INTENTS[i].id === "hours") s += 6;
+      if (text.indexOf("callback") !== -1 && INTENTS[i].id === "callback") s += 6;
       if (s > bestScore) {
         second = bestScore;
         bestScore = s;
@@ -328,7 +329,7 @@
       "Companion pet visit",
       "Large animal farm call",
       "Hours & free parking",
-      "Phone busy, request callback"
+      "Request a callback"
     ]
   };
 })(window);
