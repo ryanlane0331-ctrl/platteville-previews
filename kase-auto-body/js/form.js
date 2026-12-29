@@ -135,7 +135,7 @@
       form.reset();
       if (status) {
         status.classList.add("show");
-        status.textContent = "This is a preview, so nothing was sent. Call (608) 778-7926 to reach the shop.";
+        status.textContent = "This is a preview, so nothing was sent. Call (608) 778-7926 to reach us.";
       }
     });
   }

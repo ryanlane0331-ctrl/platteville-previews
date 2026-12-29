@@ -21,7 +21,7 @@
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hero-desktop.webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/site.css?v=8">
+  <link rel="stylesheet" href="css/site.css?v=10">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoBodyShop","name":"Kase Auto Body","alternateName":"Kase Autobody","url":"https://platteville-previews.onrender.com/kase-auto-body/","telephone":"+16087787926","email":"ryan@kaseautobody.com","address":{"@type":"PostalAddress","streetAddress":"162 College Farm Road","addressLocality":"Platteville","addressRegion":"WI","postalCode":"53818","addressCountry":"US"},"image":"https://platteville-previews.onrender.com/kase-auto-body/images/og-share.jpg"}</script>
 </head>
 <body>
@@ -35,11 +35,11 @@
       <a class="wordmark" href="./">Kase Auto Body</a>
       <nav class="nav-desktop" aria-label="Primary"><a href="#map">Panel Map</a><a href="#lights">Under the Lights</a><a href="#specs">Shop Spec Sheet</a><a href="insurance/">Insurance</a><a href="#estimate">Free Estimate</a></nav>
       <a class="btn btn-outline header-call" href="tel:6087787926">Call (608) 778-7926</a>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><i></i><i></i><span class="dot"></span></button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><i></i><i></i><i></i></button>
     </div>
   </header>
   <div class="menu-panel" id="menu-panel" hidden>
-    <a href="#map">Panel Map</a><a href="#lights">Under the Lights</a><a href="#specs">Shop Spec Sheet</a><a href="insurance/">Insurance</a><a href="#estimate">Free Estimate</a><a href="hail/">Hail repair</a><a href="collision/">Collision</a><a href="paint/">Paint</a><a href="shop/">The shop</a><a href="contact/">Contact</a>
+    <a href="#map">Panel Map</a><a href="#lights">Under the Lights</a><a href="#specs">Shop Spec Sheet</a><a href="insurance/">Insurance</a><a href="#estimate">Free Estimate</a><a href="hail/">Hail repair</a><a href="collision/">Collision</a><a href="paint/">Paint</a><a href="shop/">Visit us</a><a href="contact/">Contact</a>
     <a class="btn btn-sapphire" href="tel:6087787926">Call (608) 778-7926</a>
   </div>
   
@@ -53,12 +53,12 @@
       <div class="hero-copy">
         <p class="eyebrow">162 College Farm Rd · Platteville · 4.9 stars</p>
         <h1>Precision Body, Paint &amp; Hail Repair.</h1>
-        <p class="sub">Paint finishes done in the shop, paintless dent repair, insurance company assistance, and a lifetime warranty on College Farm Road.</p>
+        <p class="sub">We repair hail, collision, and paint damage in Platteville, and we can help with the insurance paperwork.</p>
         <div class="hero-actions">
           <a class="btn btn-sapphire" href="#map">Start Panel Damage Map</a>
           <a class="btn btn-outline" href="tel:6087787926">Call (608) 778-7926</a>
         </div>
-        <p class="hero-meta">Free Estimates · Lifetime Warranty · Monday to Friday</p>
+        <p class="hero-meta">Free Estimates · Monday to Friday</p>
       </div>
     </section>
 
@@ -66,7 +66,7 @@
       <div class="wrap">
         <p class="eyebrow">Interactive panel damage map</p>
         <h2>Mark the panels that took the hit.</h2>
-        <p style="color:var(--ink-light-muted);max-width:40rem">Click any panel on the truck below to send the shop a clear free-estimate note before you call or stop by.</p>
+        <p style="color:var(--ink-light-muted);max-width:40rem">Click any panel on the truck below to send us a clear free-estimate note before you call or stop by.</p>
         
         <div class="tool-layout" id="hail-map">
           <div>
@@ -87,7 +87,6 @@
               <button class="choice" type="button" data-damage="Collision / Body" aria-pressed="false">Collision / Body</button>
               <button class="choice" type="button" data-damage="Paintless Dent (PDR)" aria-pressed="false">Paintless Dent (PDR)</button>
               <button class="choice" type="button" data-damage="Automotive Glass" aria-pressed="false">Automotive Glass</button>
-              <button class="choice" type="button" data-damage="Motorcycle Repair" aria-pressed="false">Motorcycle Repair</button>
             </div>
             <p class="label">Insurance</p>
             <div class="choice-row">
@@ -106,33 +105,36 @@
       <div class="wrap">
         <p class="eyebrow blue">Under the inspection lights</p>
         <h2>From hail inspection to mirror clear coat.</h2>
-        <p>Drag the inspection light across this hood. The paint-booth photo below is a separate moment, not a before and after of the same vehicle.</p>
-        <div class="sweep" id="inspection-sweep" style="--sweep:42%">
-          <img src="assets/service-pdr.webp" width="1400" height="1050" alt="Silver hood with inspection-light reflections across the paint">
-          <div class="sweep-light" aria-hidden="true"></div>
-          <button class="sweep-handle" type="button" aria-label="Drag the inspection light across the hood"><span class="sweep-knob">Light</span></button>
+        <p>Drag the inspection light across the hood.</p>
+        <div class="lights-pair">
+          <div>
+            <div class="sweep" id="inspection-sweep" style="--sweep:42%">
+              <img src="assets/service-pdr.webp" width="1400" height="1050" alt="Silver hood with inspection-light reflections across the paint">
+              <div class="sweep-light" aria-hidden="true"></div>
+              <button class="sweep-handle" type="button" aria-label="Drag the inspection light across the hood"><span class="sweep-knob">Light</span></button>
+            </div>
+            <div class="sweep-caption"><span>Reflection board inspection</span><span>Drag the light</span></div>
+          </div>
+          <figure class="paint-band">
+            <img src="assets/service-paint-booth.webp" width="1400" height="1050" alt="Blue classic coupe in a bright paint booth">
+            <figcaption>Paint booth finish</figcaption>
+          </figure>
         </div>
-        <div class="sweep-caption"><span>PDR reflection board inspection</span><span>Drag the light</span></div>
       </div>
-    </section>
-
-    <section class="paint-band">
-      <img src="assets/service-paint-booth.webp" width="1400" height="1050" alt="Blue classic coupe in a bright paint booth">
     </section>
 
     <section class="section section-optical" id="specs">
       <div class="wrap">
         <p class="eyebrow blue">Shop spec sheet</p>
-        <h2>What the shop takes on.</h2>
+        <h2>What we take on.</h2>
         <div class="spec-layout">
           <div class="spec-table">
             <div class="spec-row"><code>SPEC 01</code><div><strong>Free Estimates</strong><span>Thorough walk-arounds with clear repair options.</span></div></div>
             <div class="spec-row"><code>SPEC 02</code><div><strong>Paintless Dent Repair &amp; Hail</strong><span>Dent repair for hail-damaged trucks, cars, and SUVs.</span></div></div>
-            <div class="spec-row"><code>SPEC 03</code><div><strong>Collision &amp; Body Work</strong><span>Panel repair, prep, and paint finishes done in the shop.</span></div></div>
-            <div class="spec-row"><code>SPEC 04</code><div><strong>Insurance Company Assistance</strong><span>Help working with your insurer on the repair paperwork.</span></div></div>
-            <div class="spec-row"><code>SPEC 05</code><div><strong>Lifetime Warranty</strong><span>Ask the shop what the listed lifetime warranty covers.</span></div></div>
-            <div class="spec-row"><code>SPEC 06</code><div><strong>Automotive Glass Replacement</strong><span>Windshield and auto glass replacement.</span></div></div>
-            <div class="spec-row"><code>SPEC 07</code><div><strong>Towing &amp; Motorcycle Repair</strong><span>Towing assistance, plus motorcycle body and paint repair.</span></div></div>
+            <div class="spec-row"><code>SPEC 03</code><div><strong>Collision &amp; Body Work</strong><span>We repair, prep, and paint the panels.</span></div></div>
+            <div class="spec-row"><code>SPEC 04</code><div><strong>Insurance Company Assistance</strong><span>We help with your insurer on the repair paperwork.</span></div></div>
+            <div class="spec-row"><code>SPEC 05</code><div><strong>Automotive Glass Replacement</strong><span>Windshield and auto glass replacement.</span></div></div>
+            <div class="spec-row"><code>SPEC 06</code><div><strong>Towing &amp; Motorcycle Repair</strong><span>Towing assistance, plus motorcycle body and paint repair.</span></div></div>
           </div>
           <div class="spec-photos">
             <img src="assets/service-collision.webp" width="1400" height="1050" alt="Gasoline SUV masked and primed for body work">
@@ -146,11 +148,11 @@
       <div class="wrap proof">
         <div>
           <p class="proof-score">4.9 stars</p>
-          <h2>Platteville's hands-on body and paint shop.</h2>
+          <h2>Hands-on body and paint work in Platteville.</h2>
         </div>
         <div class="proof-list">
-          <article><h3>Straight shooter</h3><p>Customers describe the shop as honest, thorough, and clear about repair options during the estimate.</p></article>
-          <article><h3>Paint done in the shop</h3><p>The shop does the painting, rather than passing the vehicle down an assembly line.</p></article>
+          <article><h3>Straight shooter</h3><p>Customers describe us as honest, thorough, and clear about repair options during the estimate.</p></article>
+          <article><h3>We do the painting</h3><p>We paint the vehicle ourselves, rather than passing it down an assembly line.</p></article>
           <article><h3>Hail and insurance</h3><p>Drivers who brought in more than one vehicle after the 2025 hail storm described careful work and help with insurance.</p></article>
         </div>
       </div>
@@ -159,8 +161,8 @@
     <section class="section section-smoked">
       <div class="wrap steps">
         <div class="step"><code>01 / Free estimate</code><p>Call (608) 778-7926 or send your panel map for a thorough look and honest options.</p></div>
-        <div class="step"><code>02 / Insurance &amp; towing</code><p>The shop can assist with your insurance company and help arrange towing if needed.</p></div>
-        <div class="step"><code>03 / Paint, inspect &amp; warranty</code><p>Finished under the lights. Ask what the lifetime warranty covers.</p></div>
+        <div class="step"><code>02 / Insurance &amp; towing</code><p>We can assist with your insurance company and help arrange towing if needed.</p></div>
+        <div class="step"><code>03 / Paint and inspect</code><p>We finish the repair under the lights.</p></div>
       </div>
     </section>
 
@@ -221,7 +223,7 @@
         <p>162 College Farm Road, Platteville, WI 53818</p>
         <a href="tel:6087787926">(608) 778-7926</a>
         <a href="mailto:ryan@kaseautobody.com">ryan@kaseautobody.com</a>
-        <p>Free Estimates · Lifetime Warranty</p>
+        <p>Free Estimates · Monday to Friday</p>
       </div>
       <div>
         <h2>Repair</h2>
@@ -235,7 +237,7 @@
         <a href="insurance/">Insurance and estimates</a>
         <a href="services/">Glass, motorcycles, towing</a>
         <a href="reviews/">What customers mention</a>
-        <a href="shop/">The shop</a>
+        <a href="shop/">Visit us</a>
         <a href="contact/">Contact</a>
       </div>
       <div>
@@ -313,10 +315,10 @@
 </div>
   </dialog>
   <script>window.KASE_BASE = "";</script>
-  <script src="js/chat-engine.js?v=8"></script>
-  <script src="js/hail-map.js?v=8"></script>
-  <script src="js/form.js?v=8"></script>
-  <script src="js/chat-ui.js?v=8"></script>
-  <script src="js/site.js?v=8"></script>
+  <script src="js/chat-engine.js?v=10"></script>
+  <script src="js/hail-map.js?v=10"></script>
+  <script src="js/form.js?v=10"></script>
+  <script src="js/chat-ui.js?v=10"></script>
+  <script src="js/site.js?v=10"></script>
 </body>
 </html>
