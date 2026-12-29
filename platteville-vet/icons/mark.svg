@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Platteville Veterinary Clinic mark">
+  <rect width="72" height="72" rx="16" fill="#0C1C24"/>
+  <path d="M14 52V30.5C14 22.5 20.2 16 28 16h2.2C38 16 44 22.2 44 30.2V52" fill="none" stroke="#7EB7CC" stroke-width="2.4"/>
+  <path d="M30 52V34h28v18" fill="none" stroke="#7DCAA8" stroke-width="2.4"/>
+  <path d="M30 34h28" stroke="#7DCAA8" stroke-width="2.4"/>
+  <path d="M36 22.5v9M31.5 27h9" stroke="#F4F7F8" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="26.5" cy="40" r="1.7" fill="#F4F7F8"/>
+  <circle cx="50" cy="43" r="1.7" fill="#F4F7F8"/>
+</svg>
