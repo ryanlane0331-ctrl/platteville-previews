@@ -2,37 +2,12 @@
   "use strict";
   var KEY = "kieler-request-draft";
 
-  function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
-  function suggestEmail(value) {
-    var parts = value.split("@");
-    if (parts.length !== 2) return "";
-    var domain = parts[1].toLowerCase();
-    var known = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com"];
-    var best = "", dist = 99;
-    known.forEach(function (d) {
-      var n = levenshtein(domain, d);
-      if (n > 0 && n < dist && n <= 2) { dist = n; best = d; }
-    });
-    return best ? parts[0] + "@" + best : "";
-  }
-  function levenshtein(a, b) {
-    var m = [], i, j;
-    for (i = 0; i <= b.length; i++) m[i] = [i];
-    for (j = 0; j <= a.length; j++) m[0][j] = j;
-    for (i = 1; i <= b.length; i++) {
-      for (j = 1; j <= a.length; j++) {
-        m[i][j] = b[i - 1] === a[j - 1] ? m[i - 1][j - 1] : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
-      }
-    }
-    return m[b.length][a.length];
-  }
-
   function setError(field, msg) {
+    if (!field) return;
     var err = document.getElementById(field.id + "-error");
-    if (!err) return;
-    err.textContent = msg || "";
+    if (err) err.textContent = msg || "";
     field.setAttribute("aria-invalid", msg ? "true" : "false");
   }
 
@@ -40,27 +15,36 @@
     var data = {};
     $all("input, select, textarea", form).forEach(function (el) {
       if (!el.name || el.name === "company_website") return;
-      if (el.type === "checkbox") {
-        if (el.name === "service") {
-          data.service = data.service || [];
-          if (el.checked) data.service.push(el.value);
-        } else data[el.name] = el.checked;
-      } else data[el.name] = el.value;
+      data[el.name] = el.value;
     });
     return data;
   }
 
   function fillForm(form, data) {
-    if (!data) return;
+    if (!form || !data) return;
     Object.keys(data).forEach(function (k) {
-      var els = $all("[name='" + k + "']", form);
-      els.forEach(function (el) {
-        if (el.type === "checkbox") {
-          if (k === "service" && Array.isArray(data.service)) el.checked = data.service.indexOf(el.value) !== -1;
-          else el.checked = !!data[k];
-        } else if (data[k] != null) el.value = data[k];
-      });
+      var el = form.elements[k];
+      if (!el || data[k] == null) return;
+      if (k === "service") {
+        var value = Array.isArray(data.service) ? data.service[0] : data.service;
+        var mapped = mapService(value);
+        if (mapped) el.value = mapped;
+        else if (value) el.value = value;
+      } else {
+        el.value = data[k];
+      }
     });
+  }
+
+  function mapService(value) {
+    var n = String(value || "").toLowerCase();
+    if (!n) return "";
+    if (n.indexOf("new plumbing") !== -1) return "New Plumbing";
+    if (n.indexOf("plumb") !== -1 || n.indexOf("leak") !== -1) return "Plumbing Repair";
+    if (n.indexOf("new hvac") !== -1 || n.indexOf("new heat") !== -1 || n.indexOf("new cool") !== -1 || n.indexOf("install") !== -1) return "New HVAC System";
+    if (n.indexOf("heat") !== -1 || n.indexOf("cool") !== -1 || n.indexOf("furnace") !== -1 || n.indexOf("ac") !== -1) return "Heating or Cooling Repair";
+    var options = ["New Plumbing", "Plumbing Repair", "New HVAC System", "Heating or Cooling Repair"];
+    return options.indexOf(value) !== -1 ? value : "";
   }
 
   function saveDraft(form) {
@@ -71,25 +55,16 @@
     var ok = true;
     var name = form.elements.name;
     var phone = form.elements.phone;
-    var email = form.elements.email;
     var town = form.elements.town;
     var message = form.elements.message;
-    setError(name, ""); setError(phone, ""); setError(email, ""); setError(town, ""); setError(message, "");
+    var service = form.elements.service;
+    setError(name, ""); setError(phone, ""); setError(town, ""); setError(message, ""); setError(service, "");
     if (!name.value.trim()) { setError(name, "Please add your name."); ok = false; }
     var digits = phone.value.replace(/\D/g, "");
     if (digits.length < 10) { setError(phone, "Please add a phone number with area code."); ok = false; }
-    if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { setError(email, "That email does not look complete."); ok = false; }
-    if (!town.value.trim()) { setError(town, "Please add a town or area."); ok = false; }
+    if (!town.value.trim()) { setError(town, "Please add a town in Grant County."); ok = false; }
+    if (!service || !service.value) { setError(service, "Please choose the kind of work."); ok = false; }
     if (!message.value.trim() || message.value.trim().length < 8) { setError(message, "Please add a short note about the work."); ok = false; }
-    var services = $all("input[name=service]:checked", form);
-    if (!services.length) {
-      var box = form.querySelector("[data-service-error]");
-      if (box) box.textContent = "Pick at least one kind of work, or Not sure yet.";
-      ok = false;
-    } else {
-      var box2 = form.querySelector("[data-service-error]");
-      if (box2) box2.textContent = "";
-    }
     return ok;
   }
 
@@ -106,14 +81,7 @@
       sessionStorage.removeItem("kieler-prefill");
     }
     form.addEventListener("input", function () { saveDraft(form); });
-    var email = form.elements.email;
-    if (email) {
-      email.addEventListener("blur", function () {
-        var hint = form.querySelector("[data-email-hint]");
-        var sug = suggestEmail(email.value.trim());
-        if (hint) hint.textContent = sug ? "Did you mean " + sug + "?" : "";
-      });
-    }
+    form.addEventListener("change", function () { saveDraft(form); });
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var honey = form.elements.company_website;
@@ -137,6 +105,16 @@
   }
 
   function openRequest(prefill) {
+    var home = document.querySelector("form[data-home-request]");
+    if (home && prefill) {
+      fillForm(home, prefill);
+      saveDraft(home);
+      var card = document.getElementById("request") || home;
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      var first = home.elements.name;
+      if (first) first.focus();
+      return;
+    }
     var dlg = document.getElementById("request-dialog");
     if (!dlg) {
       if (prefill) sessionStorage.setItem("kieler-prefill", JSON.stringify(prefill));
@@ -148,14 +126,18 @@
     if (prefill && form) fillForm(form, prefill);
     if (typeof dlg.showModal === "function") dlg.showModal();
     else dlg.setAttribute("open", "");
-    var first = dlg.querySelector("input, select, textarea");
-    if (first) first.focus();
+    var focusEl = dlg.querySelector("input, select, textarea");
+    if (focusEl) focusEl.focus();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     $all("form[data-request-form]").forEach(bindForm);
     $all("[data-open-request]").forEach(function (btn) {
-      btn.addEventListener("click", function () { openRequest(); });
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var service = btn.getAttribute("data-service");
+        openRequest(service ? { service: service, message: btn.getAttribute("data-note") || "" } : null);
+      });
     });
     var dlg = document.getElementById("request-dialog");
     if (dlg) {

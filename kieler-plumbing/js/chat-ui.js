@@ -32,7 +32,7 @@
   function addBubble(role, text, actions) {
     var div = document.createElement("div");
     div.className = "bubble " + role;
-    div.innerHTML = escapeHtml(text).replace(/\n/g, "<br>");
+    div.innerHTML = escapeHtml(text).replace(/\n/g, "<br>").replace(/\(608\) 330-2485/g, '<span style="white-space:nowrap">(608) 330-2485</span>');
     if (actions && actions.length) {
       var row = document.createElement("div");
       row.className = "chat-actions";
@@ -64,11 +64,10 @@
   }
 
   var suggestions = [
-    "What services do you offer?",
-    "What is your phone number?",
-    "Do you work on farms?",
-    "How much does it cost?",
-    "I smell gas"
+    "Heating or cooling repair",
+    "New HVAC system quote",
+    "New plumbing or leak repair",
+    "Focus on Energy info"
   ];
 
   function renderChips() {
@@ -86,15 +85,14 @@
 
   function greetIfNeeded() {
     if (history.length) return;
-    var g = {
+    history.push({
       role: "bot",
-      text: "Hello, I am June. Ask about plumbing, heating, cooling, or how to call the shop.",
+      text: "Hello. I can help with plumbing, heating, cooling, or a request for Platteville and Grant County. What do you need?",
       actions: [
         { type: "call", href: "tel:6083302485", label: "Call (608) 330-2485" },
         { type: "form", label: "Start a request" }
       ]
-    };
-    history.push(g);
+    });
     save();
   }
 
@@ -111,7 +109,7 @@
       var engine = window.KielerAnswerEngine;
       var result;
       if (!engine || typeof engine.reply !== "function") {
-        result = { text: "The helper could not load. Please use the contact page or call (608) 330-2485.", actions: [{ type: "link", href: basePath() + "contact/", label: "Contact page" }] };
+        result = { text: "The assistant could not load. Please call (608) 330-2485 or use the contact page.", actions: [{ type: "link", href: basePath() + "contact/", label: "Contact page" }] };
       } else {
         ctx.base = basePath();
         result = engine.reply(msg, ctx);
@@ -162,7 +160,7 @@
       send(input.value);
     });
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && panel.classList.contains("is-open")) closeChat();
+      if (ev.key === "Escape" && !panel.hidden) closeChat();
     });
   });
 })();

@@ -66,9 +66,9 @@
 
   var intents = [
     { id: "gas", keys: ["gas smell", "smell gas", "gas leak", "rotten egg", "propane smell", "i smell gas"], safety: true,
-      answer: "If you smell gas, leave the building, do not use switches or flames, and call 911 or your gas utility from outside. After you are safe, you can call Kieler at " + PHONE + " to ask about next steps. I cannot send anyone from this chat." },
+      answer: "If you smell gas, leave the building, do not use switches or flames, and call 911 or your gas utility from outside. After you are safe, you can call Kieler at " + PHONE + "." },
     { id: "co", keys: ["carbon monoxide", "co alarm", "co detector", "monoxide", "co2 alarm"], safety: true,
-      answer: "If a carbon monoxide alarm is sounding, get everyone outside and call 911. Do not go back in until responders say it is safe. Kieler can be reached at " + PHONE + " after that. This site cannot send help." },
+      answer: "If a carbon monoxide alarm is sounding, get everyone outside and call 911. Do not go back in until responders say it is safe. Kieler can be reached at " + PHONE + " after that." },
     { id: "emergency", keys: ["emergency", "urgent", "asap", "right now", "tonight", "after hours", "24 hour", "24/7", "middle of the night"],
       answer: "Call " + PHONE + " and ask what we can do today. If anyone is in danger, call 911 first." },
     { id: "services", keys: ["services", "what do you do", "what do you offer", "help with", "specialize"],
@@ -78,11 +78,11 @@
     { id: "plumbing_new", keys: ["new plumbing", "install plumbing", "rough in", "new pipes", "repipe", "remodel plumbing"],
       answer: "We do new plumbing. Call " + PHONE + " to talk through a new install or remodel. I can also start a request form." },
     { id: "plumbing_repair", keys: ["repair plumbing", "plumbing repair", "fix plumbing", "broken pipe", "pipe repair"],
-      answer: "We do plumbing repair. Describe the problem on a request, or call " + PHONE + ". I cannot quote a price or a time." },
+      answer: "Yes, we repair plumbing. Tell me what you are seeing, or call " + PHONE + " and we can talk it through." },
     { id: "leak", keys: ["leak", "leaking", "dripping", "drip", "water on the floor", "puddle"],
       answer: "A leak is a plumbing repair question. If water is spreading, shut off the fixture valve or the main if you can do that safely, then call " + PHONE + ". I can start a request with leak noted." },
     { id: "drain", keys: ["drain", "clog", "clogged", "backed up", "slow drain", "snake"],
-      answer: "Drain trouble falls under plumbing repair. I cannot quote a method or a price. Call " + PHONE + " or send a request that says the drain is slow or backed up." },
+      answer: "A slow or backed-up drain is a plumbing repair. Call " + PHONE + ", or send a request and say which drain is giving you trouble." },
     { id: "fixture", keys: ["faucet", "fixture", "sink", "shower", "tub", "p trap", "ptrap"],
       answer: "Fixtures, faucets, and sink drains sit with plumbing repair. Tell me which fixture, or open the request form." },
     { id: "toilet", keys: ["toilet", "commode", "running toilet", "clogged toilet"],
@@ -91,6 +91,8 @@
       answer: "A water heater is part of household hot water. Call " + PHONE + " to ask about repair or replacement, or send a request." },
     { id: "no_hot_water", keys: ["no hot water", "cold water only", "water not hot", "lukewarm"],
       answer: "No hot water is worth a call to " + PHONE + ". If you also smell gas, leave and call 911 or the gas utility first. I can start a request that says there is no hot water." },
+    { id: "hvac_repair", keys: ["heating or cooling repair", "heating and cooling repair"],
+      answer: "We repair heating systems and cooling systems. Tell me which one is acting up, or call " + PHONE + "." },
     { id: "heating", keys: ["heating", "heat", "hvac heat"],
       answer: "We install and repair heating systems. I can open the heating page or start a request." },
     { id: "heating_new", keys: ["new furnace", "new heating", "install furnace", "replace furnace", "heating system"],
@@ -104,17 +106,17 @@
     { id: "cooling", keys: ["cooling", "air conditioning", "a/c"],
       answer: "We install and repair cooling systems. I can open the cooling page or start a request." },
     { id: "cooling_new", keys: ["new ac", "install ac", "new cooling", "central air", "replace ac"],
-      answer: "We install new cooling systems. Call " + PHONE + " to talk about a new install. I cannot quote equipment or price." },
+      answer: "We install new cooling systems. Call " + PHONE + " to talk about a new install, or start a request and we will follow up from there." },
     { id: "cooling_repair", keys: ["ac repair", "cooling repair", "fix ac", "air conditioner repair"],
       answer: "We repair cooling systems. Call " + PHONE + " or send a request that says the AC needs repair." },
     { id: "ac", keys: [" ac", "air conditioner", "condenser", "a c unit"],
-      answer: "Air conditioning is part of our cooling work. I can open the cooling page or the seasonal comfort check." },
+      answer: "Air conditioning is part of our cooling work. I can open the cooling page or the 4-Season Comfort Planner." },
     { id: "ac_not", keys: ["ac not", "not cooling", "blowing warm", "ac warm", "no cold air"],
-      answer: "If the AC is not cooling, call " + PHONE + ". I can also start a request with that note. I cannot diagnose it from here." },
+      answer: "If the AC is not cooling, call " + PHONE + ". I can also start a request with that note so the shop has the details." },
     { id: "business", keys: ["business", "commercial", "shop", "office hvac", "business hvac"],
       answer: "We do business HVAC as well as home HVAC. Call " + PHONE + " for a shop, office, or farm building." },
     { id: "focus", keys: ["focus on energy", "trade ally", "focus energy", "rebate"],
-      answer: "We are a Focus on Energy Trade Ally for home and business HVAC. I cannot quote a rebate. Ask the shop, or check Focus on Energy." },
+      answer: "Yes. Kieler is a Focus on Energy Trade Ally for residential and business HVAC. Ask us about efficient system options when you plan a replacement, or call " + PHONE + "." },
     { id: "area", keys: ["area", "serve", "service area", "where do you work", "grant county", "platteville"],
       answer: "We work around Platteville and Grant County, southwest Wisconsin. Call " + PHONE + " to confirm a specific town or farm." },
     { id: "rural", keys: ["farm", "rural", "country", "acreage", "out of town"],
@@ -128,7 +130,7 @@
     { id: "request", keys: ["request", "appointment", "schedule", "book", "come out", "service call", "estimate visit"],
       answer: "I can start a request form. For a real request, call " + PHONE + " or email " + EMAIL + "." },
     { id: "cost", keys: ["cost", "price", "how much", "quote", "estimate", "charge", "fee"],
-      answer: "I do not have prices. Call " + PHONE + " for an estimate. This site will not invent a number." },
+      answer: "Call " + PHONE + " for an estimate. I can also start a request so the shop has your note." },
     { id: "furnace_when", keys: ["when furnace", "furnace check", "before winter", "heating season", "fall furnace"],
       answer: "A common homeowner habit is to have the furnace looked at before heating season, often in early fall. That is general advice, not a Kieler schedule. Call " + PHONE + " to ask." },
     { id: "ac_when", keys: ["when ac", "ac check", "before summer", "cooling season", "spring ac"],
@@ -136,7 +138,7 @@
     { id: "years", keys: ["how long", "years", "started", "since when", "established", "2016"],
       answer: "The shop started in 2016." },
     { id: "reviews", keys: ["review", "reviews", "rating", "recommend", "facebook review"],
-      answer: "Facebook shows 94 percent recommend from 12 reviews. I will not read quotes I do not have." },
+      answer: "Facebook shows 94 percent recommend from 12 reviews." },
     { id: "bbb", keys: ["bbb", "better business"],
       answer: "BBB rates the shop A+." },
     { id: "message", keys: ["send a message", "contact form", "website message", "write a note"],
@@ -154,9 +156,9 @@
     { id: "license", keys: ["license", "licensed", "master plumber", "insured"],
       answer: "Call " + PHONE + " if you need license details." },
     { id: "comfort", keys: ["comfort check", "checklist", "seasonal check", "home check"],
-      answer: "The Seasonal Home Comfort Check lets you pick a season and home type, tick what you want to look at, and carry that list into the request form. It is general homeowner education, not a diagnosis." },
+      answer: "The 4-Season Comfort Planner lets you pick a season, tick what you want to look at, and carry that list into the request form." },
     { id: "seasons", keys: ["seasons", "seasonal", "almanac", "spring", "summer", "fall", "autumn", "winter"],
-      answer: "The Seasons page walks through water, warmth, and cool air across the year, and it holds the comfort check. I can open it." },
+      answer: "The seasons follow the work: winter heating, spring plumbing, summer cooling, and year-round system planning. I can open the planner or the seasons page." },
     { id: "about", keys: ["about", "who are you", "company", "small company", "employees"],
       answer: "Kieler Plumbing, Heating and Cooling LLC is a Grant County company. We are a small Grant County shop. I can open the About page." },
     { id: "contact_page", keys: ["contact page", "contact you", "how do i contact"],
@@ -178,9 +180,9 @@
     { id: "bye", keys: ["bye", "goodbye", "that's all", "thats all"],
       answer: "Take care. The number to keep is " + PHONE + "." },
     { id: "hello", keys: ["hello", "hi ", "hey", "good morning", "good afternoon"],
-      answer: "Hello. I am June. Ask about plumbing, heating, cooling, the service area, or how to call." },
+      answer: "Hello. Ask about plumbing, heating, cooling, the service area, or how to call." },
     { id: "who", keys: ["who am i talking", "your name", "are you a person", "june"],
-      answer: "I am June. I can answer from what the shop shares here. I cannot book a visit." },
+      answer: "I am the Kieler Home Comfort Assistant. I can answer from what the shop shares here, and I can start a request or point you to the phone." },
     { id: "photo", keys: ["photo", "picture", "send a picture"],
       answer: "Describe the issue on a call, or use the request form. You can describe the issue, or call " + PHONE + "." },
     { id: "privacy", keys: ["privacy", "do you store", "what happens to my"],
@@ -272,6 +274,39 @@
       if (stepped) return stepped;
     }
 
+    if (n === "heating or cooling repair") {
+      ctx.last = "hvac_repair";
+      return {
+        text: "We repair heating systems and cooling systems. Tell me which one is acting up, or call " + PHONE + ".",
+        actions: defaultActions(base),
+        intent: "hvac_repair"
+      };
+    }
+    if (n === "new hvac system quote") {
+      ctx.last = "heating_new";
+      return {
+        text: "We install new heating and cooling systems. Call " + PHONE + " for an estimate, or start a request and tell us what you are replacing.",
+        actions: defaultActions(base).concat([{ type: "form", label: "Start a request" }]),
+        intent: "heating_new"
+      };
+    }
+    if (n === "new plumbing or leak repair") {
+      ctx.last = "plumbing";
+      return {
+        text: "We do new plumbing and plumbing repair, including leaks. Tell me what you are seeing, or call " + PHONE + ".",
+        actions: defaultActions(base).concat(pageActions("plumbing", base)),
+        intent: "plumbing"
+      };
+    }
+    if (n === "focus on energy info") {
+      ctx.last = "focus";
+      return {
+        text: "Yes. Kieler is a Focus on Energy Trade Ally for residential and business HVAC. Ask us about efficient system options when you plan a replacement.",
+        actions: defaultActions(base),
+        intent: "focus"
+      };
+    }
+
     if (/^(start|begin).*(request|intake|form)/.test(n) || n === "start a request" || n === "guided request") {
       ctx.intake = { step: "service" };
       return { text: "I can collect a few details for the request form. What kind of work is it: plumbing, heating, cooling, or business HVAC?", actions: [] };
@@ -307,7 +342,7 @@
     ctx.turns = (ctx.turns || 0) + 1;
     var actions = defaultActions(base).concat(pageActions(top.id, base));
     if (top.id === "comfort" || top.id === "seasons") {
-      actions.push({ type: "link", href: base + "seasons/#comfort-check", label: "Open the comfort check" });
+      actions.push({ type: "link", href: base + "seasons/", label: "Open the planner" });
     }
     if (top.id === "request" || top.id === "message") {
       actions.unshift({ type: "form", label: "Open the request form" });
