@@ -7,6 +7,13 @@
       var y = window.scrollY || 0;
       var homeHero = document.querySelector(".hero");
       if (header) header.classList.toggle("is-solid", !homeHero || y > 12);
+      var ribbon = document.querySelector(".ribbon");
+      var ribbonVisible = false;
+      if (ribbon && !window.matchMedia("(max-width: 760px)").matches) {
+        var ribbonBox = ribbon.getBoundingClientRect();
+        ribbonVisible = ribbonBox.bottom > 0 && ribbonBox.top < window.innerHeight - 8;
+      }
+      document.body.classList.toggle("ribbon-in-view", ribbonVisible);
       parallax(y);
       updateStory();
     }
