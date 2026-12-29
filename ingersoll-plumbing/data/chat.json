@@ -1,0 +1,13 @@
+{
+  "persona": "Broadway Street desk",
+  "greeting": "Broadway Street desk here. I can help with plumbing, heating, cooling, water, wells, or a 24 hour emergency. What is going on at the house or building?",
+  "chips": [
+    "24 hour emergency number",
+    "No heat",
+    "Water heater leaking",
+    "Free estimate",
+    "Where are you located?"
+  ],
+  "fallback": "I do not have a firm answer for that from the shop notes. Call 608-348-5555 and the desk can sort it. Office hours are not posted online, so calling is the sure path.",
+  "intents": []
+}
