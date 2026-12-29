@@ -51,9 +51,7 @@
     var hay = " " + hayTokens.join(" ") + " ";
     if (hay.indexOf(" " + n + " ") !== -1) return true;
     var parts = n.split(" ");
-    if (parts.length > 1) {
-      return parts.every(function (part) { return fuzzyHas(hayTokens, part); });
-    }
+    if (parts.length > 1) return false;
     if (n.length < 4) return hayTokens.indexOf(n) !== -1;
     return hayTokens.some(function (tok) {
       if (tok === n) return true;
@@ -66,7 +64,7 @@
     {
       id: "emergency",
       keys: ["emergency", "24 hour", "24hour", "after hours", "night", "urgent", "asap", "right now", "help now"],
-      answer: "Yes. We offer 24 hour emergency service for plumbing and heating. Call " + PHONE + ". I cannot promise an arrival time.",
+      answer: "Yes. We keep a 24-hour emergency line for plumbing and heating. Call " + PHONE + " and we will help from there.",
       actions: [{ type: "call", label: "Call " + PHONE }, { type: "page", href: "emergency/", label: "Emergency page" }]
     },
     {
@@ -95,13 +93,13 @@
     },
     {
       id: "furnace",
-      keys: ["furnace", "furnaces", "heater repair", "heating system", "no heat", "heat out", "furnace install"],
+      keys: ["furnace", "furnaces", "heater repair", "heating system", "furnace install"],
       answer: "We install and repair furnaces. We install Champion furnace equipment and can work on any heating system you may have.",
       actions: [{ type: "page", href: "heating/", label: "Heating page" }, { type: "form", label: "Request service" }]
     },
     {
       id: "champion",
-      keys: ["champion", "what brand", "furnace brand", "which furnace"],
+      keys: ["champion", "champion furnace", "what brand", "furnace brand", "which furnace"],
       answer: "We install Champion furnace equipment.",
       actions: [{ type: "page", href: "heating/", label: "Heating page" }]
     },
@@ -143,7 +141,7 @@
     },
     {
       id: "well",
-      keys: ["well pump", "well", "pressure tank", "no water", "well repair"],
+      keys: ["well pump", "well", "pressure tank", "well repair"],
       answer: "Yes. We repair and install well pumps.",
       actions: [{ type: "page", href: "wells-septic/", label: "Wells and septic" }]
     },
@@ -234,7 +232,7 @@
     {
       id: "cost",
       keys: ["cost", "price", "how much", "pricing", "expensive", "rate"],
-      answer: "I cannot quote prices. Call " + PHONE + " or ask for a free in home estimate.",
+      answer: "Pricing depends on the job. Call " + PHONE + " or ask for a free in-home estimate and we can talk it through.",
       actions: [{ type: "call", label: "Call " + PHONE }, { type: "form", label: "Request estimate" }]
     },
     {
@@ -253,11 +251,11 @@
       id: "leak",
       keys: ["leaking", "burst", "pipe burst", "water leak", "dripping"],
       answer: "For an active leak or burst pipe, call the 24 hour line at " + PHONE + ". Shut off water if you can do so safely.",
-      actions: [{ type: "call", label: "Call now" }, { type: "tool", label: "Emergency or Not?" }]
+      actions: [{ type: "call", label: "Call now" }, { type: "tool", label: "Open triage" }]
     },
     {
       id: "noheat",
-      keys: ["no heat", "heat is out", "furnace died", "cold house", "freezing"],
+      keys: ["no heat", "heat is out", "furnace died", "furnace issue", "no heat or furnace issue", "cold house", "freezing"],
       answer: "No heat is an emergency call. Use " + PHONE + ". If anyone is unsafe or you suspect carbon monoxide, leave and call 911.",
       actions: [{ type: "call", label: "Call " + PHONE }]
     },
@@ -277,7 +275,7 @@
       id: "nohot",
       keys: ["no hot water", "cold water only", "water heater out"],
       answer: "No hot water can wait for a service call unless water is leaking. If the tank is leaking, call " + PHONE + ".",
-      actions: [{ type: "tool", label: "Emergency or Not?" }, { type: "page", href: "water/", label: "Water heaters" }]
+      actions: [{ type: "tool", label: "Open triage" }, { type: "page", href: "water/", label: "Water heaters" }]
     },
     {
       id: "gassmell",
@@ -312,7 +310,7 @@
     {
       id: "triage",
       keys: ["emergency or not", "triage", "is this an emergency", "service finder"],
-      answer: "Use the Emergency or Not? tool. It asks what is happening, then points you to the 24 hour line or a free in home estimate. It never promises an arrival time.",
+      answer: "Use the home mechanical triage on the homepage. Point to the system that is giving you trouble, and it will show a quick check and when to call.",
       actions: [{ type: "tool", label: "Open the tool" }]
     },
     {
@@ -365,8 +363,8 @@
     },
     {
       id: "persona",
-      keys: ["who are you", "your name", "are you a person", "broadway street desk"],
-      answer: "I am the Broadway Street desk. I can answer service questions, but I cannot dispatch a truck. Call the shop for that.",
+      keys: ["who are you", "your name", "are you a person", "dispatch assistant", "broadway street desk"],
+      answer: "I'm the Ingersoll Dispatch Assistant. I can answer service questions and help you start a request. For a visit, call the shop at " + PHONE + ".",
       actions: [{ type: "call", label: "Call the shop" }]
     },
     {
@@ -379,15 +377,31 @@
       id: "hello",
       keys: ["hello", "hi", "hey", "good morning", "good evening"],
       answer: "Hello. Tell me what is going on, or ask for the 24 hour number.",
-      actions: [{ type: "tool", label: "Emergency or Not?" }]
+      actions: [{ type: "tool", label: "Open triage" }]
     }
   ];
 
   function scoreIntent(intent, text, toks) {
     var score = 0;
+    var hay = " " + normalize(text) + " ";
+    var exactTokens = {};
     intent.keys.forEach(function (key) {
-      if (fuzzyHas(toks, key) || normalize(text).indexOf(normalize(key)) !== -1) {
-        score += key.split(" ").length > 1 ? 3 : 2;
+      var n = normalize(key);
+      if (!n) return;
+      var words = n.split(" ");
+      var exact = words.length === 1 && n.length < 4
+        ? toks.indexOf(n) !== -1
+        : hay.indexOf(" " + n + " ") !== -1;
+      if (exact) {
+        score += words.length > 1 ? 3 + words.length : 2;
+        words.forEach(function (word) { exactTokens[word] = true; });
+        return;
+      }
+      if (words.length === 1 && n.length >= 4 && fuzzyHas(toks, key)) {
+        var pluralOfExact = toks.some(function (tok) {
+          return exactTokens[tok] && (tok === n + "s" || n === tok + "s" || tok === n + "es" || n === tok + "es");
+        });
+        if (!pluralOfExact) score += 2;
       }
     });
     return score;
@@ -504,18 +518,14 @@
     }
     if (!best) {
       return {
-        text: "I do not have a firm answer for that. Call " + PHONE + " and we can sort it.",
+        text: "I'm not sure about that one. Call " + PHONE + " and we can sort it out.",
         actions: [{ type: "call", label: "Call " + PHONE }, { type: "page", href: "contact/", label: "Contact" }],
         state: state
       };
     }
     state.lastIntent = best.id;
-    var extra = "";
-    if (ranked[1] && ranked[1].score >= 3 && ranked[1].intent.id !== best.id && !followed) {
-      extra = " I also heard a second topic. Ask that next if you want.";
-    }
     return {
-      text: best.answer + extra,
+      text: best.answer,
       actions: best.actions || [],
       state: state,
       intent: best.id

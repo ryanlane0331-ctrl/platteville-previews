@@ -14,4 +14,6 @@ Concept preview for a Platteville, Wisconsin plumbing and heating shop.
 - Estimates: free in home estimates by calling
 - Office hours: not published; call to confirm
 
+The homepage includes a home mechanical triage for furnace, water heater, well, kitchen, remodel, and cooling questions.
+
 Pages: home, plumbing, heating, cooling, water, wells and septic, remodels, commercial, emergency, story, FAQ, contact.

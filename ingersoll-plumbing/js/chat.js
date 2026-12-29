@@ -84,16 +84,15 @@
 
   function greetIfNeeded() {
     if (history.length) return;
-    add("bot", "Broadway Street desk here. I can help with plumbing, heating, cooling, water, wells, or an emergency. What is going on?");
+    add("bot", "Hi, I'm the Ingersoll Dispatch Assistant. I can help with plumbing, heating, cooling, water, wells, or an emergency. What is going on?");
   }
 
   function renderChips() {
     var list = [
-      "24 hour emergency number",
-      "No heat",
+      "No heat or furnace issue",
       "Water heater leaking",
-      "Free estimate",
-      "Where are you located?"
+      "Well pump or pressure drop",
+      "Free in-home estimate"
     ];
     chips.innerHTML = "";
     list.forEach(function (label) {
@@ -181,31 +180,38 @@
     ask(text);
   });
 
+  function syncLaunch() {
+    var y = window.scrollY;
+    var nearEnd = window.innerHeight + y > document.body.offsetHeight - 280;
+    var phone = window.matchMedia("(max-width: 720px)").matches;
+    var triage = document.querySelector("#triage");
+    var overTriage = false;
+    if (triage) {
+      var box = triage.getBoundingClientRect();
+      overTriage = box.top < window.innerHeight - 40 && box.bottom > 120;
+    }
+    if (phone && (overTriage || nearEnd)) launch.classList.add("is-tucked");
+    else if (nearEnd) launch.classList.add("is-tucked");
+    else launch.classList.remove("is-tucked");
+    scrollY = y;
+  }
+
   load();
   panel.hidden = true;
   if (window.matchMedia("(max-width: 720px)").matches) {
-    launch.classList.add("is-tucked");
+    launch.textContent = "";
+    launch.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 3V5z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> Chat');
   }
+  syncLaunch();
 
   var ticking = false;
   window.addEventListener("scroll", function () {
     if (ticking) return;
     ticking = true;
     window.requestAnimationFrame(function () {
-      var y = window.scrollY;
-      var down = y > scrollY + 8;
-      var nearEnd = window.innerHeight + y > document.body.offsetHeight - 280;
-      var phone = window.matchMedia("(max-width: 720px)").matches;
-      if (phone && y < 90) {
-        launch.classList.add("is-tucked");
-      } else if (phone && down && y > 120) {
-        launch.classList.add("is-tucked");
-      } else {
-        launch.classList.remove("is-tucked");
-      }
-      if (nearEnd) launch.classList.add("is-tucked");
-      scrollY = y;
+      syncLaunch();
       ticking = false;
     });
   }, { passive: true });
+  window.addEventListener("hashchange", syncLaunch);
 })();
