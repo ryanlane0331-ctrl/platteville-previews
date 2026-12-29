@@ -1,0 +1,21 @@
+# Platteville Veterinary Clinic LLP
+
+> Concept preview website. Not the clinic's official site. Facts below are limited to publicly listed details.
+
+Platteville Veterinary Clinic LLP is a large and small animal veterinary clinic at 945 East Mineral Street, Platteville, WI 53818. Phone: (608) 349-6726. Email: Plattevillevet@gmail.com. Listed hours: Monday to Friday, 8 AM to 5 PM. Saturday and Sunday closed. Free parking lot.
+
+This preview does not confirm current specialty services, prices, staff names, or after-hours emergency coverage. Call the clinic to confirm.
+
+## Pages
+- Home: https://platteville-previews.onrender.com/platteville-vet/
+- Pets and companions: https://platteville-previews.onrender.com/platteville-vet/pets/
+- Farm and large animals: https://platteville-previews.onrender.com/platteville-vet/farm/
+- Visiting the clinic: https://platteville-previews.onrender.com/platteville-vet/visit/
+- Visit planner: https://platteville-previews.onrender.com/platteville-vet/planner/
+- New patients: https://platteville-previews.onrender.com/platteville-vet/new-patients/
+- About: https://platteville-previews.onrender.com/platteville-vet/about/
+- Reviews: https://platteville-previews.onrender.com/platteville-vet/reviews/
+- Contact: https://platteville-previews.onrender.com/platteville-vet/contact/
+
+## Chat
+The on-site assistant is a front desk helper. It does not diagnose, recommend medication, or quote prices.
