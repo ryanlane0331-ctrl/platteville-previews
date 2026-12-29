@@ -75,29 +75,13 @@
 
   var finder = document.getElementById("rolling-finder");
   if (finder) {
-    var vehicle = "";
-    var need = "";
+    var vehicle = "pickup";
+    var need = "flat";
     var cards = {
-      pickup: {
-        label: "Pickups & Heavy Duty",
-        form: "Pickups & Heavy Duty",
-        copy: "Truck and SUV tires, heavy-duty pickups, computer spin balancing, TPMS service and adjustments, tire rotations, and flat repairs."
-      },
-      passenger: {
-        label: "Cars, SUVs, Campers & Trailers",
-        form: "Cars, SUVs, Campers & Trailers",
-        copy: "Passenger car, SUV, trailer, camper, motor home, ATV, and lawnmower tires with fast flat repairs and spin balancing."
-      },
-      farm: {
-        label: "Farm, Ag & OTR Equipment",
-        form: "Farm, Ag & OTR Equipment",
-        copy: "Farm tires, farm implements, skidsteers, industrial and OTR tires, backed by dedicated Farm Tire Service."
-      },
-      commercial: {
-        label: "Commercial & Dump Trucks",
-        form: "Commercial & Dump Trucks",
-        copy: "Commercial tires for semi tractor trailers and dump trucks built to keep working fleets on schedule."
-      }
+      pickup: { label: "Pickups", form: "Pickups" },
+      passenger: { label: "Cars, SUVs, Campers & Trailers", form: "Cars, SUVs, Campers & Trailers" },
+      farm: { label: "Farm, Ag & OTR Equipment", form: "Farm, Ag & OTR Equipment" },
+      commercial: { label: "Commercial & Dump Trucks", form: "Commercial & Dump Trucks" }
     };
     var needs = {
       new: "New Tires",
@@ -105,31 +89,41 @@
       care: "Spin Balance / TPMS / Rotation",
       road: "Mobile / Roadside Call"
     };
+    var sentences = {
+      "pickup|new": "We sell and mount pickup tires. Call us with the size if you can read it on the sidewall.",
+      "pickup|flat": "Yep, we fix pickup flats. Call us and tell us what you are driving.",
+      "pickup|care": "We spin balance, service TPMS, and rotate pickup tires. Call us to set that up.",
+      "pickup|road": "If the pickup cannot make it in, call the shop during posted hours.",
+      "passenger|new": "We sell and mount tires for cars, SUVs, campers, and trailers. Call us with the size if you have it.",
+      "passenger|flat": "Yep, we fix flats on cars, SUVs, campers, and trailers. Call us and tell us what you are driving.",
+      "passenger|care": "We spin balance, service TPMS, and rotate these tires. Call us and we will tell you what we can do today.",
+      "passenger|road": "If you cannot get the vehicle to the shop, call us during posted hours.",
+      "farm|new": "We sell and mount farm, implement, skidsteer, industrial, and OTR tires. Call us with the machine.",
+      "farm|flat": "Call us about a farm or equipment tire problem and tell us what you are running.",
+      "farm|care": "Call us and tell us the machine. We will say what tire care we can do on it.",
+      "farm|road": "If the equipment is stuck in the field, call the shop during posted hours.",
+      "commercial|new": "We sell and mount commercial tires for semi tractor trailers and dump trucks. Call us with the truck.",
+      "commercial|flat": "Call us about a semi or dump truck tire problem and tell us what you are driving.",
+      "commercial|care": "Call us with the truck details and we will say what tire care we can do.",
+      "commercial|road": "If the truck cannot make it in, call the shop during posted hours."
+    };
     var result = finder.querySelector(".finder-result");
 
     function render() {
-      if (!vehicle) {
-        result.innerHTML = '<p class="finder-hint">Choose a vehicle category, then what you need.</p>';
-        return;
-      }
       var card = cards[vehicle];
-      if (!need) {
-        result.innerHTML = "<p>" + card.copy + "</p><p class=\"finder-hint\">Pick what you need to see the right number to call.</p>";
-        return;
-      }
       var road = need === "road";
-      var html = "<p>" + card.copy + "</p>";
-      html += "<p>For " + needs[need].toLowerCase() + ", call the shop at <a href=\"tel:6083485456\">(608) 348-5456</a> during posted hours.</p>";
+      var html = "<h3>" + card.label + " · " + needs[need] + "</h3>";
+      html += "<p>" + sentences[vehicle + "|" + need] + "</p>";
       if (road) {
-        html += "<p><strong>After-Hours Mobile/Roadside: Call Duane <a href=\"tel:6087780625\">(608) 778-0625</a></strong></p>";
+        html += "<p>After hours, call Duane at <a href=\"tel:6087780625\">(608) 778-0625</a>.</p>";
       }
-      html += '<div class="actions">';
-      html += '<a class="btn btn-call" href="' + (road ? "tel:6087780625" : "tel:6083485456") + '">' + (road ? "Call Duane (608) 778-0625" : "Call (608) 348-5456") + "</a>";
       var base = finder.getAttribute("data-visit") || "#request";
-      var href = base + (base.indexOf("?") === -1 ? "?" : "&") + "vehicle=" + encodeURIComponent(card.form) + "&problem=" + encodeURIComponent(needs[need]);
-      if (base.charAt(0) === "#") href = "?" + "vehicle=" + encodeURIComponent(card.form) + "&problem=" + encodeURIComponent(needs[need]) + "#request";
+      var href;
+      if (base.charAt(0) === "#") href = "?vehicle=" + encodeURIComponent(card.form) + "&problem=" + encodeURIComponent(needs[need]) + "#request";
       else href = base + "?vehicle=" + encodeURIComponent(card.form) + "&problem=" + encodeURIComponent(needs[need]) + "#request";
-      html += '<a class="btn btn-dark" href="' + href + '">Send Tire Inquiry</a>';
+      html += '<div class="actions">';
+      html += '<a class="btn btn-call" href="tel:6083485456">Call (608) 348-5456</a>';
+      html += '<a class="btn btn-ghost" href="' + href + '">Ask about tires</a>';
       html += "</div>";
       result.innerHTML = html;
     }

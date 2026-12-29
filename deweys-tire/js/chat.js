@@ -16,7 +16,7 @@
   var state = { lastIntent: null, intake: { active: false } };
   var lastFocus = null;
   var prefix = document.body.getAttribute("data-root") || "";
-  var greeting = "Hey, this is Dewey's Tire Counter. Tell me what you are driving, or ask about a flat, farm tires, hours, or after-hours help.";
+  var greeting = "Hey, this is Dewey's Tire Counter. What are you driving, or what do you need?";
 
   var CHIP_LIST = [
     "Flat tire right now",
@@ -47,8 +47,6 @@
   function actionHtml(actions, prefill) {
     var html = "";
     (actions || []).forEach(function (a) {
-      if (a === "call") html += '<a href="tel:6083485456">Call (608) 348-5456</a>';
-      if (a === "after") html += '<a href="tel:6087780625">Call Duane (608) 778-0625</a>';
       if (a === "visit") html += '<a href="' + prefix + 'visit/">Hours and map</a>';
       if (a === "directions") html += '<a href="https://maps.google.com/?q=6934+Highway+81+West+Platteville+WI+53818" target="_blank" rel="noopener">Directions</a>';
       if (a === "tires") html += '<a href="' + prefix + 'tires/">Tires</a>';
@@ -57,7 +55,7 @@
       if (a === "roadside") html += '<a href="' + prefix + 'roadside/">Roadside</a>';
       if (a === "reviews") html += '<a href="' + prefix + 'reviews/">Reviews</a>';
       if (a === "finder") html += '<a href="' + prefix + 'finder/">Open the finder</a>';
-      if (a === "form") html += '<a href="' + formHref() + '">Tire inquiry</a>';
+      if (a === "form") html += '<a href="' + formHref() + '">Ask about tires</a>';
       if (a === "prefill" && prefill) html += '<a href="' + formHref(prefill) + '">Open filled form</a>';
     });
     return html ? '<div class="acts">' + html + "</div>" : "";
@@ -75,8 +73,8 @@
     log.innerHTML = "";
     var items = load();
     if (!items.length) {
-      addBubble(greeting, "bot", ["call", "finder"]);
-      items = [{ who: "bot", text: greeting, actions: ["call", "finder"] }];
+      addBubble(greeting, "bot", ["finder", "form"]);
+      items = [{ who: "bot", text: greeting, actions: ["finder", "form"] }];
       save(items);
     } else {
       items.forEach(function (m) { addBubble(m.text, m.who, m.actions, m.prefill); });

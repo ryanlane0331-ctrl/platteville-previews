@@ -25,7 +25,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=8">
+<link rel="stylesheet" href="../css/site.css?v=9">
 
 <script type="application/ld+json">
 {
@@ -53,11 +53,14 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="utility">
-    <span class="utility-full">MON-FRI 8:00 AM - 5:00 PM · SAT 8:00 AM - 12:00 PM · SUN CLOSED</span>
-    <a class="utility-full" href="tel:6087780625">AFTER-HOURS ROADSIDE: DUANE (608) 778-0625</a>
-    <span class="utility-short">OPEN 6 DAYS · HWY 81 WEST</span>
+    <div class="wrap utility-inner">
+      <span class="utility-full">MON-FRI 8:00 AM - 5:00 PM · SAT 8:00 AM - 12:00 PM · SUN CLOSED</span>
+      <a class="utility-full" href="tel:6087780625">AFTER-HOURS ROADSIDE: DUANE (608) 778-0625</a>
+      <span class="utility-short">OPEN 6 DAYS · HWY 81 WEST</span>
+    </div>
   </div>
   <div class="nav-row">
+    <div class="wrap nav-inner">
     <a class="brand" href="../">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
   <circle cx="32" cy="32" r="31" fill="#1B56B3"/>
@@ -73,14 +76,15 @@
         <span class="brand-sub">6934 HWY 81 WEST · PLATTEVILLE</span>
       </span>
     </a>
-    <nav class="route" aria-label="Primary"><a href="../finder/">Vehicle Finder</a><a href="../#bays">Shop Bays</a><a href="../roadside/">Roadside</a><a href="../tires/">Tire Brands</a><a href="../visit/">Hours & Map</a></nav>
+    <nav class="route" aria-label="Primary"><a href="../finder/">Vehicle Finder</a><a href="../#bays">Services</a><a href="../roadside/">Roadside</a><a href="../tires/">Tire Brands</a><a href="../visit/">Hours & Map</a></nav>
     <a class="btn btn-call header-call" href="tel:6083485456"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L17 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 4 7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Call (608) 348-5456</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Open menu"><span></span></button>
+    </div>
   </div>
 </header>
 <div class="mobile-panel" id="mobile-panel" aria-hidden="true" role="dialog" aria-label="Site menu">
   <button type="button" id="menu-close" class="btn btn-ghost">Close menu</button>
-  <a href="../">Home</a><a href="../finder/">Vehicle Finder</a><a href="../flat-repair/">Shop Bays</a><a href="../roadside/">Roadside</a><a href="../tires/">Tire Brands</a><a href="../farm-heavy/">Farm &amp; Commercial</a><a href="../visit/">Hours &amp; Map</a><a href="../reviews/">Reviews</a><a href="../tire-care/">Tire Care</a>
+  <a href="../">Home</a><a href="../finder/">Vehicle Finder</a><a href="../flat-repair/">Services</a><a href="../roadside/">Roadside</a><a href="../tires/">Tire Brands</a><a href="../farm-heavy/">Farm &amp; Commercial</a><a href="../visit/">Hours &amp; Map</a><a href="../reviews/">Reviews</a><a href="../tire-care/">Tire Care</a>
   <a class="btn btn-call" href="tel:6083485456">Call (608) 348-5456</a>
   <a class="btn btn-dark" href="tel:6087780625">Duane (608) 778-0625</a>
 </div>
@@ -139,8 +143,9 @@
     Photos are for illustration. Concept preview by <a href="https://passinglanedigital.com">Passing-Lane Digital</a>. Designer contact: <a href="tel:8155958420">(815) 595-8420</a>.
   </div>
 </footer>
-<button class="chat-launch" id="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H9l-4 3v-3H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Ask the Tire Counter
+<button class="chat-launch" id="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Ask the Tire Counter">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H9l-4 3v-3H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <span>Ask the Tire Counter</span>
 </button>
 <div class="chat-panel" id="chat-panel" hidden role="dialog" aria-label="Dewey's Tire Counter">
   <div class="chat-head">
@@ -148,7 +153,7 @@
       <strong>Dewey's Tire Counter</strong>
       <div class="chat-kicker">Hours, flats, farm tires, roadside</div>
     </div>
-    <button class="chat-close" type="button">Close</button>
+    <button class="chat-close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <div class="chat-calls">
     <a href="tel:6083485456">Shop (608) 348-5456</a>
@@ -164,8 +169,8 @@
   </form>
 </div>
 <div id="chat-live" class="hp" aria-live="polite"></div>
-<script src="../js/chat-engine.js?v=8"></script>
-<script src="../js/site.js?v=8"></script>
-<script src="../js/chat.js?v=8"></script>
+<script src="../js/chat-engine.js?v=9"></script>
+<script src="../js/site.js?v=9"></script>
+<script src="../js/chat.js?v=9"></script>
 </body>
 </html>

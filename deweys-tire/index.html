@@ -25,7 +25,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=9">
 <link rel="preload" as="image" href="assets/hero-desktop.webp" fetchpriority="high" media="(min-width: 761px)">
 <link rel="preload" as="image" href="assets/hero-mobile.webp" fetchpriority="high" media="(max-width: 760px)">
 <script type="application/ld+json">
@@ -54,11 +54,14 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="utility">
-    <span class="utility-full">MON-FRI 8:00 AM - 5:00 PM · SAT 8:00 AM - 12:00 PM · SUN CLOSED</span>
-    <a class="utility-full" href="tel:6087780625">AFTER-HOURS ROADSIDE: DUANE (608) 778-0625</a>
-    <span class="utility-short">OPEN 6 DAYS · HWY 81 WEST</span>
+    <div class="wrap utility-inner">
+      <span class="utility-full">MON-FRI 8:00 AM - 5:00 PM · SAT 8:00 AM - 12:00 PM · SUN CLOSED</span>
+      <a class="utility-full" href="tel:6087780625">AFTER-HOURS ROADSIDE: DUANE (608) 778-0625</a>
+      <span class="utility-short">OPEN 6 DAYS · HWY 81 WEST</span>
+    </div>
   </div>
   <div class="nav-row">
+    <div class="wrap nav-inner">
     <a class="brand" href="./">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
   <circle cx="32" cy="32" r="31" fill="#1B56B3"/>
@@ -74,14 +77,15 @@
         <span class="brand-sub">6934 HWY 81 WEST · PLATTEVILLE</span>
       </span>
     </a>
-    <nav class="route" aria-label="Primary"><a href="finder/">Vehicle Finder</a><a href="#bays">Shop Bays</a><a href="roadside/">Roadside</a><a href="tires/">Tire Brands</a><a href="visit/">Hours & Map</a></nav>
+    <nav class="route" aria-label="Primary"><a href="finder/">Vehicle Finder</a><a href="#bays">Services</a><a href="roadside/">Roadside</a><a href="tires/">Tire Brands</a><a href="visit/">Hours & Map</a></nav>
     <a class="btn btn-call header-call" href="tel:6083485456"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L17 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 4 7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Call (608) 348-5456</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Open menu"><span></span></button>
+    </div>
   </div>
 </header>
 <div class="mobile-panel" id="mobile-panel" aria-hidden="true" role="dialog" aria-label="Site menu">
   <button type="button" id="menu-close" class="btn btn-ghost">Close menu</button>
-  <a href="./">Home</a><a href="finder/">Vehicle Finder</a><a href="flat-repair/">Shop Bays</a><a href="roadside/">Roadside</a><a href="tires/">Tire Brands</a><a href="farm-heavy/">Farm &amp; Commercial</a><a href="visit/">Hours &amp; Map</a><a href="reviews/">Reviews</a><a href="tire-care/">Tire Care</a>
+  <a href="./">Home</a><a href="finder/">Vehicle Finder</a><a href="flat-repair/">Services</a><a href="roadside/">Roadside</a><a href="tires/">Tire Brands</a><a href="farm-heavy/">Farm &amp; Commercial</a><a href="visit/">Hours &amp; Map</a><a href="reviews/">Reviews</a><a href="tire-care/">Tire Care</a>
   <a class="btn btn-call" href="tel:6083485456">Call (608) 348-5456</a>
   <a class="btn btn-dark" href="tel:6087780625">Duane (608) 778-0625</a>
 </div>
@@ -96,7 +100,7 @@
         </h1>
         <div class="hero-side">
           <p class="eyebrow">6934 HIGHWAY 81 WEST · SERVING THE AREA SINCE 2010</p>
-          <p class="lede">Cars, trucks, trailers, farm implements, skidsteers, ATVs, semi tractor trailers, dump trucks, campers, motor homes, and lawnmowers. Give us a call and we will find it for you.</p>
+          <p class="lede">Cars, trucks, farm equipment, and commercial trucks. Call us and we will find the tire.</p>
           <div class="actions">
             <a class="btn btn-call" href="tel:6083485456"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L17 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 4 7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Call (608) 348-5456</a>
             <a class="btn btn-dark" href="#finder">Find Your Tires →</a>
@@ -117,16 +121,15 @@
   <section class="section" id="finder">
   <div class="wrap" id="rolling-finder" data-visit="#request">
     <div class="section-head">
-      <p class="eyebrow">VEHICLE &amp; TIRE SELECTOR</p>
       <h2>WHAT ARE YOU ROLLING ON?</h2>
-      <p class="lede">Choose your vehicle category to see our matching tire types, bay services, and the fastest number to call.</p>
+      <p class="lede">Choose your vehicle, then what you need. We will show the number to call.</p>
     </div>
-    <div class="finder-grid"><button class="vehicle-card" type="button" data-vehicle="pickup" aria-pressed="false"><img src="assets/vehicle-pickup.webp" width="1400" height="1050" alt="Pickups &amp; Heavy Duty studio vehicle"><strong>Pickups &amp; Heavy Duty</strong><span>Truck and SUV tires, heavy-duty pickups, computer spin balancing, TPMS service and adjustments, tire rotations, and flat repairs.</span></button><button class="vehicle-card" type="button" data-vehicle="passenger" aria-pressed="false"><img src="assets/vehicle-suv.webp" width="1400" height="1050" alt="Cars, SUVs, Campers &amp; Trailers studio vehicle"><strong>Cars, SUVs, Campers &amp; Trailers</strong><span>Passenger car, SUV, trailer, camper, motor home, ATV, and lawnmower tires with fast flat repairs and spin balancing.</span></button><button class="vehicle-card" type="button" data-vehicle="farm" aria-pressed="false"><img src="assets/vehicle-tractor.webp" width="1400" height="1050" alt="Farm, Ag &amp; OTR Equipment studio vehicle"><strong>Farm, Ag &amp; OTR Equipment</strong><span>Farm tires, farm implements, skidsteers, industrial and OTR tires, backed by dedicated Farm Tire Service.</span></button><button class="vehicle-card" type="button" data-vehicle="commercial" aria-pressed="false"><img src="assets/vehicle-commercial.webp" width="1400" height="1050" alt="Commercial &amp; Dump Trucks studio vehicle"><strong>Commercial &amp; Dump Trucks</strong><span>Commercial tires for semi tractor trailers and dump trucks built to keep working fleets on schedule.</span></button></div>
+    <div class="finder-grid"><button class="vehicle-card" type="button" data-vehicle="pickup" aria-pressed="true"><img src="assets/vehicle-pickup.webp" width="1400" height="1050" alt="White pickup"><strong>Pickups</strong><span>Truck and SUV tires, pickups, spin balancing, TPMS, rotations, and flat repairs.</span></button><button class="vehicle-card" type="button" data-vehicle="passenger" aria-pressed="false"><img src="assets/vehicle-suv.webp" width="1400" height="1050" alt="Blue SUV"><strong>Cars, SUVs, Campers &amp; Trailers</strong><span>Car, SUV, trailer, camper, motor home, ATV, and lawnmower tires, plus flat repairs and spin balancing.</span></button><button class="vehicle-card" type="button" data-vehicle="farm" aria-pressed="false"><img src="assets/vehicle-tractor.webp" width="1400" height="1050" alt="Red farm tractor"><strong>Farm, Ag &amp; OTR Equipment</strong><span>Farm tires, implements, skidsteers, industrial tires, and OTR tires.</span></button><button class="vehicle-card" type="button" data-vehicle="commercial" aria-pressed="false"><img src="assets/vehicle-commercial.webp" width="1400" height="1050" alt="White dump truck"><strong>Commercial &amp; Dump Trucks</strong><span>Commercial tires for semi tractor trailers and dump trucks.</span></button></div>
     <div class="finder-out">
       <h3>What You Need</h3>
       <div class="need-row">
         <button type="button" data-need="new" aria-pressed="false">New Tires</button>
-        <button type="button" data-need="flat" aria-pressed="false">Flat Tire Repair</button>
+        <button type="button" data-need="flat" aria-pressed="true">Flat Tire Repair</button>
         <button type="button" data-need="care" aria-pressed="false">Spin Balance / TPMS / Rotation</button>
         <button type="button" data-need="road" aria-pressed="false">Mobile / Roadside Call</button>
       </div>
@@ -151,8 +154,7 @@
   <section class="bays" id="bays">
     <div class="wrap bays-top">
       <div>
-        <p class="eyebrow">HIGHWAY 81 BAY STRIP</p>
-        <h2>SHOP BAYS</h2>
+        <h2>SERVICES</h2>
       </div>
       <div class="bay-controls">
         <button type="button" id="bay-prev" aria-label="Previous bay">‹</button>
@@ -164,33 +166,33 @@
       <article class="bay-card">
         <img src="assets/service-bay-mount.webp" width="1400" height="1050" alt="Tire mounted on a shop balancing machine" loading="lazy">
         <div class="bay-copy">
-          <p class="bay-stop">STOP 01</p>
           <h3>Spin Balancing, Mounting &amp; TPMS</h3>
           <p>Computer spin balancing, TPMS service and adjustments, flat tire repairs, and tire rotations.</p>
+          <p><a href="flat-repair/">Flat repair and tire care</a></p>
         </div>
       </article>
       <article class="bay-card">
         <img src="assets/service-farm-tire.webp" width="1400" height="1050" alt="Large farm tire being serviced in a shop bay" loading="lazy">
         <div class="bay-copy">
-          <p class="bay-stop">STOP 02</p>
-          <h3>Farm Tire Service &amp; OTR</h3>
-          <p>Heavy farm tractor, implement, skidsteer, industrial, and OTR tire service for farms around Platteville, Cuba City, and Lancaster.</p>
+          <h3>Farm Tires &amp; OTR</h3>
+          <p>Farm tractor, implement, skidsteer, industrial, and OTR tire service around Platteville, Cuba City, and Lancaster.</p>
+          <p><a href="farm-heavy/">Farm and commercial tires</a></p>
         </div>
       </article>
       <article class="bay-card">
         <img src="assets/service-roadside.webp" width="1400" height="1050" alt="Service truck parked on a rural highway shoulder" loading="lazy">
         <div class="bay-copy">
-          <p class="bay-stop">STOP 03</p>
           <h3>Mobile &amp; Roadside Assistance</h3>
           <p>Need help on the road or in the field? Call the shop at (608) 348-5456, or after hours call Duane at (608) 778-0625.</p>
+          <p><a href="roadside/">Roadside help</a></p>
         </div>
       </article>
       <article class="bay-card">
         <img src="assets/service-tires-wall.webp" width="1400" height="1050" alt="Rows of tires stored on tall shop racks" loading="lazy">
         <div class="bay-copy">
-          <p class="bay-stop">STOP 04</p>
-          <h3>Wheels &amp; Full Tire Sourcing</h3>
-          <p>Wide selection of wheels and passenger, truck, commercial, farm, and industrial tires sourced fast.</p>
+          <h3>Wheels &amp; Tire Sourcing</h3>
+          <p>Wheels and passenger, truck, commercial, farm, and industrial tires. Call with the size if you have it.</p>
+          <p><a href="tires/">Tires and wheels</a></p>
         </div>
       </article>
     </div>
@@ -205,15 +207,15 @@
       <div class="proof-cols">
         <article class="proof-col">
           <h3>Fast Turnaround</h3>
-          <p>Travelers and local drivers regularly get flats repaired or new tires mounted in around 20 minutes, often without an appointment.</p>
+          <p>Customers tell us we got them back on the road fast, often in around 20 minutes.</p>
         </article>
         <article class="proof-col">
-          <h3>Heavy Iron &amp; Saturday Morning Help</h3>
-          <p>From oversized pickup tires needing Saturday TPMS service to four new tires on a dump truck, we handle big rigs quickly.</p>
+          <h3>Saturday Help &amp; Bigger Vehicles</h3>
+          <p>Customers tell us we helped with Saturday TPMS work on a big pickup and new tires on a dump truck.</p>
         </article>
         <article class="proof-col">
           <h3>Friendly Shop &amp; Waiting Area</h3>
-          <p>Friendly crew, fair prices, free Wi-Fi and TV in the waiting area, free lot parking, curbside pickup, and wheelchair access.</p>
+          <p>Customers tell us the crew is friendly, with free Wi-Fi and TV in the waiting area.</p>
         </article>
       </div>
     </div>
@@ -221,7 +223,7 @@
 
   <section class="location" id="request">
     <div class="wrap location-grid">
-      <div>
+      <div class="location-card">
         <p class="eyebrow">HIGHWAY 81 WEST</p>
         <h2>COME BY THE SHOP</h2>
         <ul class="fact-list">
@@ -230,12 +232,12 @@
           <li><strong>After-Hours Roadside</strong>Duane <a href="tel:6087780625">(608) 778-0625</a></li>
           <li><strong>Hours</strong>Mon to Fri 8:00 AM to 5:00 PM<br>Sat 8:00 AM to 12:00 PM<br>Sun Closed</li>
           <li><strong>Serving</strong>Platteville, Cuba City, Lancaster, and surrounding area</li>
+          <li><strong>While you wait</strong>Free Wi-Fi and a television. Free parking, curbside pickup, and wheelchair access.</li>
         </ul>
         <p><a class="btn btn-ghost" href="https://maps.google.com/?q=6934+Highway+81+West+Platteville+WI+53818" target="_blank" rel="noopener">Open directions</a></p>
       </div>
       <form class="form" id="request-form" novalidate>
-  <h2>Tire inquiry</h2>
-  <p class="hint">Leave a name and number. This preview does not send the form.</p>
+  <h2>Ask about tires</h2>
   <div class="hp" aria-hidden="true">
     <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
   </div>
@@ -255,7 +257,7 @@
   <label>Vehicle category
     <select name="vehicle" required>
       <option value="">Choose one</option>
-      <option>Pickups &amp; Heavy Duty</option>
+      <option>Pickups</option>
       <option>Cars, SUVs, Campers &amp; Trailers</option>
       <option>Farm, Ag &amp; OTR Equipment</option>
       <option>Commercial &amp; Dump Trucks</option>
@@ -279,7 +281,7 @@
   <label>Notes
     <textarea name="message" rows="4" maxlength="600"></textarea>
   </label>
-  <button class="btn btn-call" type="submit">Send Tire Inquiry</button>
+  <button class="btn btn-call" type="submit">Ask about tires</button>
   <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
 </form>
     </div>
@@ -323,8 +325,9 @@
     Photos are for illustration. Concept preview by <a href="https://passinglanedigital.com">Passing-Lane Digital</a>. Designer contact: <a href="tel:8155958420">(815) 595-8420</a>.
   </div>
 </footer>
-<button class="chat-launch" id="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H9l-4 3v-3H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Ask the Tire Counter
+<button class="chat-launch" id="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Ask the Tire Counter">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H9l-4 3v-3H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <span>Ask the Tire Counter</span>
 </button>
 <div class="chat-panel" id="chat-panel" hidden role="dialog" aria-label="Dewey's Tire Counter">
   <div class="chat-head">
@@ -332,7 +335,7 @@
       <strong>Dewey's Tire Counter</strong>
       <div class="chat-kicker">Hours, flats, farm tires, roadside</div>
     </div>
-    <button class="chat-close" type="button">Close</button>
+    <button class="chat-close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <div class="chat-calls">
     <a href="tel:6083485456">Shop (608) 348-5456</a>
@@ -348,8 +351,8 @@
   </form>
 </div>
 <div id="chat-live" class="hp" aria-live="polite"></div>
-<script src="js/chat-engine.js?v=8"></script>
-<script src="js/site.js?v=8"></script>
-<script src="js/chat.js?v=8"></script>
+<script src="js/chat-engine.js?v=9"></script>
+<script src="js/site.js?v=9"></script>
+<script src="js/chat.js?v=9"></script>
 </body>
 </html>
