@@ -130,7 +130,7 @@
       }
       try { sessionStorage.removeItem(KEY); } catch (e) {}
       if (status) {
-        status.textContent = "This is a preview for Kieler Plumbing, Heating and Cooling. Nothing was sent. To reach the shop, call (608) 732-7772 or email kielerhvac@outlook.com.";
+        status.textContent = "This is a preview. Nothing was sent. To reach the shop, call (608) 330-2485 or email kielerhvac@outlook.com.";
       }
       form.reset();
     });

@@ -40,18 +40,17 @@
     var progress = document.querySelector(".progress");
     var toTop = document.querySelector(".to-top");
     var chatLaunch = document.getElementById("chat-launch");
-    var lastY = 0;
+    var mobileBar = document.getElementById("mobile-bar");
     function onScroll() {
       var y = window.scrollY || 0;
       var max = document.documentElement.scrollHeight - window.innerHeight;
       if (header) header.classList.toggle("is-solid", y > 8);
       if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
       if (toTop) toTop.classList.toggle("is-show", y > 500);
-      var down = y > lastY + 6;
       var phone = window.matchMedia("(max-width: 859px)").matches;
-      if (phone && chatLaunch) chatLaunch.classList.toggle("is-tucked", down && y > 80);
-      if (phone && toTop) toTop.classList.toggle("is-tucked", down && y > 80);
-      lastY = y;
+      var showBar = phone && y > window.innerHeight * 0.72;
+      if (mobileBar) mobileBar.classList.toggle("is-show", showBar);
+      if (chatLaunch) chatLaunch.classList.toggle("is-raised", showBar);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();

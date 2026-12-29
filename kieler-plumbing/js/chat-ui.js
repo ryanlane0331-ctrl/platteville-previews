@@ -88,9 +88,9 @@
     if (history.length) return;
     var g = {
       role: "bot",
-      text: "Hello, I am June, the almanac helper. Ask about plumbing, heating, cooling, or how to call Kieler. I only use facts gathered for this preview.",
+      text: "Hello, I am June. Ask about plumbing, heating, cooling, or how to call the shop.",
       actions: [
-        { type: "call", href: "tel:6087327772", label: "Call (608) 732-7772" },
+        { type: "call", href: "tel:6083302485", label: "Call (608) 330-2485" },
         { type: "form", label: "Start a request" }
       ]
     };
@@ -111,7 +111,7 @@
       var engine = window.KielerAnswerEngine;
       var result;
       if (!engine || typeof engine.reply !== "function") {
-        result = { text: "The helper could not load. Please use the contact page or call (608) 732-7772.", actions: [{ type: "link", href: basePath() + "contact/", label: "Contact page" }] };
+        result = { text: "The helper could not load. Please use the contact page or call (608) 330-2485.", actions: [{ type: "link", href: basePath() + "contact/", label: "Contact page" }] };
       } else {
         ctx.base = basePath();
         result = engine.reply(msg, ctx);

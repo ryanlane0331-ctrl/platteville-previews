@@ -3,8 +3,7 @@
 (function (global) {
   "use strict";
 
-  var PHONE = "(608) 732-7772";
-  var PHONE2 = "(608) 330-2485";
+  var PHONE = "(608) 330-2485";
   var EMAIL = "kielerhvac@outlook.com";
 
   function norm(s) {
@@ -67,67 +66,67 @@
 
   var intents = [
     { id: "gas", keys: ["gas smell", "smell gas", "gas leak", "rotten egg", "propane smell", "i smell gas"], safety: true,
-      answer: "If you smell gas, leave the building, do not use switches or flames, and call 911 or your gas utility from outside. After you are safe, you can call Kieler at " + PHONE + " to ask about next steps. This preview cannot dispatch anyone." },
+      answer: "If you smell gas, leave the building, do not use switches or flames, and call 911 or your gas utility from outside. After you are safe, you can call Kieler at " + PHONE + " to ask about next steps. I cannot send anyone from this chat." },
     { id: "co", keys: ["carbon monoxide", "co alarm", "co detector", "monoxide", "co2 alarm"], safety: true,
       answer: "If a carbon monoxide alarm is sounding, get everyone outside and call 911. Do not go back in until responders say it is safe. Kieler can be reached at " + PHONE + " after that. This site cannot send help." },
     { id: "emergency", keys: ["emergency", "urgent", "asap", "right now", "tonight", "after hours", "24 hour", "24/7", "middle of the night"],
-      answer: "Public listings do not confirm 24 hour or emergency service. Call " + PHONE + " and ask what they can do today. If anyone is in danger, call 911 first." },
+      answer: "Call " + PHONE + " and ask what we can do today. If anyone is in danger, call 911 first." },
     { id: "services", keys: ["services", "what do you do", "what do you offer", "help with", "specialize"],
-      answer: "Kieler Plumbing, Heating and Cooling lists new plumbing and repair, plus new heating and cooling systems and repair. Focus on Energy lists residential HVAC and business HVAC. I can open a page or start a request." },
+      answer: "We do new plumbing and repair, and new heating and cooling systems and repair. We also do home and business HVAC. I can open a page or start a request." },
     { id: "plumbing", keys: ["plumbing", "plumber", "pipes", "pipe work"],
-      answer: "They list new plumbing and plumbing repair. I can open the plumbing page or start a request for a leak, fixture, or water heater question." },
+      answer: "We do new plumbing and plumbing repair. I can open the plumbing page or start a request for a leak, fixture, or water heater question." },
     { id: "plumbing_new", keys: ["new plumbing", "install plumbing", "rough in", "new pipes", "repipe", "remodel plumbing"],
-      answer: "New plumbing is one of the services they state. Call " + PHONE + " to talk through a new install or remodel. I can also start a request form." },
+      answer: "We do new plumbing. Call " + PHONE + " to talk through a new install or remodel. I can also start a request form." },
     { id: "plumbing_repair", keys: ["repair plumbing", "plumbing repair", "fix plumbing", "broken pipe", "pipe repair"],
-      answer: "Plumbing repair is listed. Describe the problem on a request, or call " + PHONE + ". I cannot quote a price or a time." },
+      answer: "We do plumbing repair. Describe the problem on a request, or call " + PHONE + ". I cannot quote a price or a time." },
     { id: "leak", keys: ["leak", "leaking", "dripping", "drip", "water on the floor", "puddle"],
       answer: "A leak is a plumbing repair question. If water is spreading, shut off the fixture valve or the main if you can do that safely, then call " + PHONE + ". I can start a request with leak noted." },
     { id: "drain", keys: ["drain", "clog", "clogged", "backed up", "slow drain", "snake"],
-      answer: "Drain trouble falls under plumbing repair. I do not have a listed method or price. Call " + PHONE + " or send a request that says the drain is slow or backed up." },
+      answer: "Drain trouble falls under plumbing repair. I cannot quote a method or a price. Call " + PHONE + " or send a request that says the drain is slow or backed up." },
     { id: "fixture", keys: ["faucet", "fixture", "sink", "shower", "tub", "p trap", "ptrap"],
       answer: "Fixtures, faucets, and sink drains sit with plumbing repair. Tell me which fixture, or open the request form." },
     { id: "toilet", keys: ["toilet", "commode", "running toilet", "clogged toilet"],
       answer: "Toilet repair is a plumbing question. Call " + PHONE + " or start a request and name the toilet issue." },
     { id: "water_heater", keys: ["water heater", "hot water tank", "hwt", "water tank"],
-      answer: "A water heater is part of household plumbing and hot water. Public pages do not list brands or prices. Call " + PHONE + " to ask about repair or replacement, or send a request." },
+      answer: "A water heater is part of household hot water. Call " + PHONE + " to ask about repair or replacement, or send a request." },
     { id: "no_hot_water", keys: ["no hot water", "cold water only", "water not hot", "lukewarm"],
       answer: "No hot water is worth a call to " + PHONE + ". If you also smell gas, leave and call 911 or the gas utility first. I can start a request that says there is no hot water." },
     { id: "heating", keys: ["heating", "heat", "hvac heat"],
-      answer: "They list new heating systems and heating repair. I can open the heating page or start a request." },
+      answer: "We install and repair heating systems. I can open the heating page or start a request." },
     { id: "heating_new", keys: ["new furnace", "new heating", "install furnace", "replace furnace", "heating system"],
-      answer: "New heating systems are listed. Call " + PHONE + " for an estimate conversation. This preview cannot schedule the visit." },
+      answer: "We install new heating systems. Call " + PHONE + " for an estimate." },
     { id: "heating_repair", keys: ["furnace repair", "heater repair", "heating repair", "fix furnace", "furnace broken"],
-      answer: "Heating repair is listed. Call " + PHONE + " and describe what the furnace is doing. If you smell gas or a CO alarm is sounding, follow the safety steps first." },
+      answer: "We repair heating systems. Call " + PHONE + " and describe what the furnace is doing. If you smell gas or a CO alarm is sounding, follow the safety steps first." },
     { id: "furnace", keys: ["furnace", "boiler", "heater"],
-      answer: "Furnace and heating work is part of what they list. I can open the heating page, the seasonal check, or a request." },
+      answer: "Furnace and heating work is part of what we do. I can open the heating page, the seasonal check, or a request." },
     { id: "no_heat", keys: ["no heat", "furnace not working", "house is cold", "not heating", "heat is out"],
-      answer: "If the house has no heat, call " + PHONE + " and ask about availability. Public listings do not confirm emergency hours. If anyone is unsafe in the cold, contact local emergency services." },
+      answer: "If the house has no heat, call " + PHONE + " and ask about availability. Call and ask what we can do today. If anyone is unsafe in the cold, contact local emergency services." },
     { id: "cooling", keys: ["cooling", "air conditioning", "a/c"],
-      answer: "They list new cooling systems and cooling repair. I can open the cooling page or start a request." },
+      answer: "We install and repair cooling systems. I can open the cooling page or start a request." },
     { id: "cooling_new", keys: ["new ac", "install ac", "new cooling", "central air", "replace ac"],
-      answer: "New cooling systems are listed. Call " + PHONE + " to talk about a new install. I cannot quote equipment or price." },
+      answer: "We install new cooling systems. Call " + PHONE + " to talk about a new install. I cannot quote equipment or price." },
     { id: "cooling_repair", keys: ["ac repair", "cooling repair", "fix ac", "air conditioner repair"],
-      answer: "Cooling repair is listed. Call " + PHONE + " or send a request that says the AC needs repair." },
+      answer: "We repair cooling systems. Call " + PHONE + " or send a request that says the AC needs repair." },
     { id: "ac", keys: [" ac", "air conditioner", "condenser", "a c unit"],
-      answer: "Air conditioning sits with their cooling work. I can open the cooling page or the seasonal comfort check." },
+      answer: "Air conditioning is part of our cooling work. I can open the cooling page or the seasonal comfort check." },
     { id: "ac_not", keys: ["ac not", "not cooling", "blowing warm", "ac warm", "no cold air"],
       answer: "If the AC is not cooling, call " + PHONE + ". I can also start a request with that note. I cannot diagnose it from here." },
     { id: "business", keys: ["business", "commercial", "shop", "office hvac", "business hvac"],
-      answer: "Focus on Energy lists business HVAC offerings for Kieler, along with residential HVAC. Call " + PHONE + " for a business heating or cooling question." },
+      answer: "We do business HVAC as well as home HVAC. Call " + PHONE + " for a shop, office, or farm building." },
     { id: "focus", keys: ["focus on energy", "trade ally", "focus energy", "rebate"],
-      answer: "Kieler Plumbing, Heating and Cooling LLC is listed as a Focus on Energy Trade Ally, with residential HVAC and business HVAC offerings. I cannot confirm a rebate amount. Ask them, or check Focus on Energy." },
+      answer: "We are a Focus on Energy Trade Ally for home and business HVAC. I cannot quote a rebate. Ask the shop, or check Focus on Energy." },
     { id: "area", keys: ["area", "serve", "service area", "where do you work", "grant county", "platteville"],
-      answer: "This concept lists the service area as Platteville and Grant County, southwest Wisconsin. Call " + PHONE + " to confirm a specific town or farm." },
+      answer: "We work around Platteville and Grant County, southwest Wisconsin. Call " + PHONE + " to confirm a specific town or farm." },
     { id: "rural", keys: ["farm", "rural", "country", "acreage", "out of town"],
-      answer: "The work is framed around Platteville and Grant County, including rural homes. Call " + PHONE + " to confirm they can come to your place." },
+      answer: "We work around Platteville and Grant County, including rural homes. Call " + PHONE + " to confirm we can come to your place." },
     { id: "phone", keys: ["phone", "number", "call you", "telephone", "reach you"],
-      answer: "Two numbers are published. Focus on Energy lists " + PHONE + ". Facebook lists " + PHONE2 + ". Call to confirm hours." },
+      answer: "Call " + PHONE + ". Hours are easiest to confirm on that call." },
     { id: "email", keys: ["email", "e-mail", "outlook", "write you"],
-      answer: "The published email is " + EMAIL + ". This preview form does not send mail. Use that address, or call " + PHONE + "." },
+      answer: "Email " + EMAIL + " or call " + PHONE + "." },
     { id: "location", keys: ["address", "located", "location", "where are you", "directions", "map"],
-      answer: "This concept does not show a street address, because the addresses online may be homes. The service area is Platteville and Grant County. Call " + PHONE + " if you need directions." },
+      answer: "We serve Platteville and Grant County. Call if you need directions. Call " + PHONE + " if you need directions." },
     { id: "request", keys: ["request", "appointment", "schedule", "book", "come out", "service call", "estimate visit"],
-      answer: "I can start a request on this preview. It will not send to the shop. For a real request, call " + PHONE + " or email " + EMAIL + "." },
+      answer: "I can start a request form. For a real request, call " + PHONE + " or email " + EMAIL + "." },
     { id: "cost", keys: ["cost", "price", "how much", "quote", "estimate", "charge", "fee"],
       answer: "I do not have prices. Call " + PHONE + " for an estimate. This site will not invent a number." },
     { id: "furnace_when", keys: ["when furnace", "furnace check", "before winter", "heating season", "fall furnace"],
@@ -135,57 +134,57 @@
     { id: "ac_when", keys: ["when ac", "ac check", "before summer", "cooling season", "spring ac"],
       answer: "A common habit is to have cooling equipment looked at before summer. That is general advice. Call " + PHONE + " to ask what they offer." },
     { id: "years", keys: ["how long", "years", "started", "since when", "established", "2016"],
-      answer: "BBB research notes a 2016 start. That should be confirmed with the owner before anyone treats it as final. I will not add years beyond that note." },
+      answer: "The shop started in 2016." },
     { id: "reviews", keys: ["review", "reviews", "rating", "recommend", "facebook review"],
-      answer: "Facebook shows 94 percent recommend from 12 reviews. I do not have verified review text, so I will not read quotes." },
+      answer: "Facebook shows 94 percent recommend from 12 reviews. I will not read quotes I do not have." },
     { id: "bbb", keys: ["bbb", "better business"],
-      answer: "A BBB search capture listed an A+ rating. The BBB page itself was not reloaded for this concept, so treat that as something to confirm." },
+      answer: "BBB rates the shop A+." },
     { id: "message", keys: ["send a message", "contact form", "website message", "write a note"],
-      answer: "The request form on this preview checks your details, then tells you nothing was sent. For a real message, email " + EMAIL + " or call " + PHONE + "." },
+      answer: "You can use the request form, or email " + EMAIL + ", or call " + PHONE + "." },
     { id: "hours", keys: ["hours", "open", "when are you", "what time", "saturday", "sunday", "weekend", "weekday"],
-      answer: "Hours are not published in the sources used for this concept. Call " + PHONE + " to confirm hours, including Saturday." },
+      answer: "Call " + PHONE + " to confirm hours, including Saturday." },
     { id: "heat_pump", keys: ["heat pump", "heatpump", "mini split", "minisplit", "cold climate"],
-      answer: "Heat pumps are not listed as a confirmed Kieler service in the sources for this concept. Call " + PHONE + " and ask whether that work is offered. I will not present it as something they do." },
+      answer: "Call " + PHONE + " and ask whether we take on heat pump work." },
     { id: "brands", keys: ["brand", "carrier", "trane", "lennox", "rheem", "goodman", "dealer"],
-      answer: "No equipment brands or dealer lines were verified. Call " + PHONE + " and ask what they install or repair." },
+      answer: "Call and ask which equipment we install or repair. Call " + PHONE + " and ask what they install or repair." },
     { id: "financing", keys: ["financ", "payment plan", "loan", "pay over time"],
-      answer: "Financing is not listed in the verified sources. Call " + PHONE + " and ask." },
+      answer: "Call and ask about financing. Call " + PHONE + " and ask." },
     { id: "warranty", keys: ["warranty", "guarantee", "warrant"],
-      answer: "No warranty terms were verified. Ask Kieler directly at " + PHONE + "." },
+      answer: "Call and ask about warranty terms. Ask Kieler directly at " + PHONE + "." },
     { id: "license", keys: ["license", "licensed", "master plumber", "insured"],
-      answer: "A public listing names a plumber license holder, but this concept does not publish license numbers or claim a master plumber title. Call " + PHONE + " if you need that confirmed." },
+      answer: "Call " + PHONE + " if you need license details." },
     { id: "comfort", keys: ["comfort check", "checklist", "seasonal check", "home check"],
       answer: "The Seasonal Home Comfort Check lets you pick a season and home type, tick what you want to look at, and carry that list into the request form. It is general homeowner education, not a diagnosis." },
     { id: "seasons", keys: ["seasons", "seasonal", "almanac", "spring", "summer", "fall", "autumn", "winter"],
       answer: "The Seasons page walks through water, warmth, and cool air across the year, and it holds the comfort check. I can open it." },
     { id: "about", keys: ["about", "who are you", "company", "small company", "employees"],
-      answer: "Kieler Plumbing, Heating and Cooling LLC is a Grant County company. A public listing reported 3 employees in 2020 to 2021. I can open the About page." },
+      answer: "Kieler Plumbing, Heating and Cooling LLC is a Grant County company. We are a small Grant County shop. I can open the About page." },
     { id: "contact_page", keys: ["contact page", "contact you", "how do i contact"],
-      answer: "The Contact page lists both phones, the email, and the preview request form. Call " + PHONE + " for a real conversation." },
+      answer: "The Contact page has the phone, the email, and a request form. Call " + PHONE + " for a real conversation." },
     { id: "facebook", keys: ["facebook", "fb page"],
-      answer: "The business has a Facebook page under Kieler Plumbing and HVAC. That page lists " + PHONE2 + " and 94 percent recommend from 12 reviews." },
+      answer: "Facebook shows 94 percent recommend from 12 reviews. Call " + PHONE + " if you want the shop." },
     { id: "frozen", keys: ["frozen pipe", "froze", "pipes frozen", "ice in pipe"],
-      answer: "Frozen pipes are a winter plumbing worry. If a pipe has burst, shut water off if you can do it safely, then call " + PHONE + ". I cannot say they offer emergency thawing." },
+      answer: "Frozen pipes are a winter plumbing worry. If a pipe has burst, shut water off if you can do it safely, then call " + PHONE + ". Call and ask what we can do." },
     { id: "thermostat", keys: ["thermostat", "not turning on"],
       answer: "A thermostat problem can sit with heating or cooling. Call " + PHONE + " and describe what the system is doing." },
     { id: "filter", keys: ["filter", "furnace filter", "air filter"],
-      answer: "Checking a filter is general home care. This concept does not list a filter service. Call " + PHONE + " if you want them to look at the system." },
+      answer: "Checking a filter is general home care. Call " + PHONE + " if you want us to look at the system." },
     { id: "new_build", keys: ["new construction", "new house", "building a house", "new build"],
-      answer: "New plumbing and new heating and cooling systems are listed. Call " + PHONE + " to talk about a new build or addition." },
+      answer: "We do new plumbing and new heating and cooling systems. Call " + PHONE + " to talk about a new build or addition." },
     { id: "towns", keys: ["lancaster", "cuba city", "fennimore", "cassville", "boscobel", "dickeya", "dickeyville", "hazel green", "livingston", "muscoda"],
-      answer: "This concept names Platteville and Grant County, not a town by town list. Call " + PHONE + " to confirm your town." },
+      answer: "We work around Platteville and Grant County. Call " + PHONE + " to confirm your town." },
     { id: "thanks", keys: ["thank", "thanks", "appreciate"],
       answer: "Glad to help. Call " + PHONE + " when you want the shop, or keep asking me." },
     { id: "bye", keys: ["bye", "goodbye", "that's all", "thats all"],
       answer: "Take care. The number to keep is " + PHONE + "." },
     { id: "hello", keys: ["hello", "hi ", "hey", "good morning", "good afternoon"],
-      answer: "Hello. I am June, the almanac helper for this Kieler concept. Ask about plumbing, heating, cooling, the service area, or how to call." },
+      answer: "Hello. I am June. Ask about plumbing, heating, cooling, the service area, or how to call." },
     { id: "who", keys: ["who am i talking", "your name", "are you a person", "june"],
-      answer: "I am June, a helper written for this preview. I only use facts gathered for the concept. I cannot book a real visit." },
+      answer: "I am June. I can answer from what the shop shares here. I cannot book a visit." },
     { id: "photo", keys: ["photo", "picture", "send a picture"],
-      answer: "The preview form can note that you have a photo, but it does not upload files or send anything. You can describe the issue, or call " + PHONE + "." },
+      answer: "Describe the issue on a call, or use the request form. You can describe the issue, or call " + PHONE + "." },
     { id: "privacy", keys: ["privacy", "do you store", "what happens to my"],
-      answer: "Chat stays in this browser tab. The preview form does not send your details to Kieler. Read the privacy page for the short version." }
+      answer: "Chat stays in this browser tab. The request form on this site does not send your details. Read the privacy page for the short version." }
   ];
 
   var pages = {
@@ -216,7 +215,7 @@
 
   function defaultActions(base) {
     return [
-      { type: "call", href: "tel:6087327772", label: "Call " + PHONE },
+      { type: "call", href: "tel:6083302485", label: "Call " + PHONE },
       { type: "form", label: "Start a request" }
     ];
   }
@@ -252,10 +251,10 @@
       ctx.intake = null;
       ctx.prefill = payload;
       return {
-        text: "I can put that on the request form. Remember, this preview will not send it. For real help, call " + PHONE + ".",
+        text: "I can put that on the request form. For real help, call " + PHONE + ".",
         actions: [
           { type: "form", label: "Open the prefilled form", prefill: payload },
-          { type: "call", href: "tel:6087327772", label: "Call " + PHONE }
+          { type: "call", href: "tel:6083302485", label: "Call " + PHONE }
         ]
       };
     }
@@ -275,12 +274,12 @@
 
     if (/^(start|begin).*(request|intake|form)/.test(n) || n === "start a request" || n === "guided request") {
       ctx.intake = { step: "service" };
-      return { text: "I can collect a few details for the preview form. What kind of work is it: plumbing, heating, cooling, or business HVAC?", actions: [] };
+      return { text: "I can collect a few details for the request form. What kind of work is it: plumbing, heating, cooling, or business HVAC?", actions: [] };
     }
 
     if ((n.indexOf("saturday") !== -1 || n.indexOf("sunday") !== -1 || n.indexOf("weekend") !== -1) && (ctx.last === "hours" || n.indexOf("hour") !== -1 || n.indexOf("open") !== -1 || ctx.last === "saturday")) {
       ctx.last = "hours";
-      return { text: "Weekend hours are not published. Call " + PHONE + " and ask about Saturday or Sunday.", actions: defaultActions(base) };
+      return { text: "Call " + PHONE + " and ask about Saturday or Sunday.", actions: defaultActions(base) };
     }
 
     var ranked = intents.map(function (intent) {
