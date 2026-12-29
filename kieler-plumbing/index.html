@@ -26,7 +26,7 @@
 <link rel="preload" href="fonts/jakarta-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/hero-desktop.webp" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-mobile.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="stylesheet" href="css/pine.css?v=3">
+<link rel="stylesheet" href="css/pine.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":["Plumber","HVACBusiness"],"name":"Kieler Plumbing, Heating and Cooling LLC","telephone":"+16083302485","email":"kielerhvac@outlook.com","foundingDate":"2016","areaServed":["Platteville, WI","Grant County, WI"],"url":"https://platteville-previews.onrender.com/kieler-plumbing/"},
@@ -47,15 +47,16 @@
       <span>PLUMBING, HEATING &amp; COOLING</span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#planner">4-Season Planner</a>
-      <a href="#story">Seasonal Story</a>
-      <a href="#focus">Focus on Energy</a>
-      <a href="service-area/">Service Area</a>
+      <a href="plumbing/">Plumbing</a>
+      <a href="heating/">Heating</a>
+      <a href="cooling/">Cooling</a>
+      <a href="#planner">Planner</a>
+      <a href="#story">Seasons</a>
       <a href="contact/">Contact</a>
     </nav>
     <div class="header-tools">
       <a class="btn btn-copper" href="tel:6083302485">Call (608) 330-2485</a>
-      <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-panel"><span></span></button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
   </div>
 </header>
@@ -66,11 +67,11 @@
   </div>
   <nav aria-label="Mobile menu">
     <a href="./">Home</a>
-    <a href="#planner">4-Season Planner</a>
-    <a href="#story">Seasonal Story</a>
     <a href="plumbing/">Plumbing</a>
     <a href="heating/">Heating</a>
     <a href="cooling/">Cooling</a>
+    <a href="#planner">Planner</a>
+    <a href="#story">Seasons</a>
     <a href="business/">Business HVAC</a>
     <a href="#focus">Focus on Energy</a>
     <a href="service-area/">Service Area</a>
@@ -91,9 +92,9 @@
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">GRANT COUNTY, WI · STARTED 2016 · BBB A+ RATED</p>
+      <p class="eyebrow">GRANT COUNTY, WI · SERVING SINCE 2016 · BBB A+ RATED</p>
       <h1>Quiet Comfort for Every Wisconsin Season.</h1>
-      <p class="lede">Specializing in new plumbing and repair, plus new heating and cooling (HVAC) systems and repair across Platteville and Grant County.</p>
+      <p class="lede">Plumbing, heating, and cooling for homes and businesses around Platteville and Grant County.</p>
       <div class="hero-actions">
         <a class="btn btn-copper" href="tel:6083302485">Call (608) 330-2485</a>
         <a class="text-link" href="#planner">Open 4-Season Comfort Planner</a>
@@ -102,9 +103,9 @@
   </div>
   <div class="ribbon">
     <div class="ribbon-row">
-      <span><i></i>Started 2016</span>
+      <span><i></i>Serving since 2016</span>
       <span><i></i>BBB A+ Rating</span>
-      <span><i></i>94% Recommend (12 Facebook Reviews)</span>
+      <span><i></i>94% Recommend</span>
       <span><i></i>Focus on Energy Trade Ally</span>
     </div>
   </div>
@@ -130,7 +131,6 @@
             <button class="btn btn-copper" type="button" data-send-check>Send Checklist to Kieler</button>
             <a class="text-link" href="tel:6083302485">Call (608) 330-2485</a>
           </div>
-          <p class="planner-note" data-check-summary>No items checked yet.</p>
         </div>
       </div>
       <figure class="station">
@@ -144,67 +144,44 @@
 
 <section class="story" id="story">
   <div class="wrap">
-    <p class="eyebrow">4-SEASON GRANT COUNTY STORY</p>
+    <p class="eyebrow">THROUGH THE YEAR</p>
     <h2 class="story-head">The work follows the weather.</h2>
-    <div class="story-layout">
-      <div class="story-chapters">
-        <div class="rail" aria-hidden="true"><span data-rail></span></div>
-        <article class="chapter is-active" data-chapter="0">
+    <div class="story-rows">
+      <article class="story-row">
+        <div>
           <p class="num">01 / HEATING INSTALLATION &amp; REPAIR</p>
           <h3>Winter heating</h3>
           <p>When Grant County temperatures drop below zero, dependable heat matters. We install new heating systems and repair existing equipment cleanly so your home or business stays steady all winter.</p>
           <p><a href="heating/">Heating</a></p>
-        </article>
-        <article class="chapter" data-chapter="1">
+        </div>
+        <img src="assets/service-heating.webp" width="1400" height="1050" alt="Furnace and ductwork in a utility room">
+      </article>
+      <article class="story-row">
+        <img src="assets/service-plumbing.webp" width="1400" height="1050" alt="Kitchen sink and faucet under a wood-framed window">
+        <div>
           <p class="num">02 / NEW PLUMBING &amp; REPAIR</p>
           <h3>Spring plumbing</h3>
           <p>From new construction plumbing and fixture installs to leak repairs and everyday pipe fixes, we keep water moving cleanly through your home.</p>
           <p><a href="plumbing/">Plumbing</a></p>
-        </article>
-        <article class="chapter" data-chapter="2">
+        </div>
+      </article>
+      <article class="story-row">
+        <div>
           <p class="num">03 / COOLING INSTALLATION &amp; REPAIR</p>
           <h3>Summer cooling</h3>
           <p>Humid southwest Wisconsin summers put central air conditioning to the test. We install new cooling systems and diagnose repairs without upselling what you do not need.</p>
           <p><a href="cooling/">Cooling</a></p>
-        </article>
-        <article class="chapter" data-chapter="3">
+        </div>
+        <img src="assets/service-cooling.webp" width="1400" height="1050" alt="Outdoor cooling unit beside a brick and wood-sided home">
+      </article>
+      <article class="story-row">
+        <img src="assets/service-outdoor-hvac.webp" width="1400" height="1050" alt="Outdoor heating and cooling unit on a stand beside a wood-sided home in snow">
+        <div>
           <p class="num">04 / YEAR-ROUND HEATING &amp; COOLING SYSTEMS</p>
           <h3>Year-round systems</h3>
           <p>Replacing aging heating and cooling equipment? We size and install modern residential and business HVAC systems built for four true Wisconsin seasons.</p>
           <p><a href="business/">Business HVAC</a></p>
-        </article>
-      </div>
-      <div class="story-frame" aria-hidden="true">
-        <img class="is-on" data-story-photo src="assets/service-heating.webp" alt="">
-        <img data-story-photo src="assets/service-plumbing.webp" alt="">
-        <img data-story-photo src="assets/service-cooling.webp" alt="">
-        <img data-story-photo src="assets/service-outdoor-hvac.webp" alt="">
-      </div>
-    </div>
-    <div class="story-mobile">
-      <article class="story-block">
-        <img src="assets/service-heating.webp" width="1400" height="1050" alt="Furnace and ductwork in a utility room">
-        <p class="num">01 / HEATING INSTALLATION &amp; REPAIR</p>
-        <h3>Winter heating</h3>
-        <p>When Grant County temperatures drop below zero, dependable heat matters. We install new heating systems and repair existing equipment cleanly so your home or business stays steady all winter.</p>
-      </article>
-      <article class="story-block">
-        <img src="assets/service-plumbing.webp" width="1400" height="1050" alt="Kitchen sink and faucet under a wood-framed window">
-        <p class="num">02 / NEW PLUMBING &amp; REPAIR</p>
-        <h3>Spring plumbing</h3>
-        <p>From new construction plumbing and fixture installs to leak repairs and everyday pipe fixes, we keep water moving cleanly through your home.</p>
-      </article>
-      <article class="story-block">
-        <img src="assets/service-cooling.webp" width="1400" height="1050" alt="Outdoor cooling unit beside a brick and wood-sided home">
-        <p class="num">03 / COOLING INSTALLATION &amp; REPAIR</p>
-        <h3>Summer cooling</h3>
-        <p>Humid southwest Wisconsin summers put central air conditioning to the test. We install new cooling systems and diagnose repairs without upselling what you do not need.</p>
-      </article>
-      <article class="story-block">
-        <img src="assets/service-outdoor-hvac.webp" width="1400" height="1050" alt="Outdoor heating and cooling unit on a stand beside a wood-sided home in snow">
-        <p class="num">04 / YEAR-ROUND HEATING &amp; COOLING SYSTEMS</p>
-        <h3>Year-round systems</h3>
-        <p>Replacing aging heating and cooling equipment? We size and install modern residential and business HVAC systems built for four true Wisconsin seasons.</p>
+        </div>
       </article>
     </div>
   </div>
@@ -226,7 +203,7 @@
     <h2>Straightforward local work since 2016.</h2>
     <div class="pillars">
       <article class="pillar">
-        <h3>Started 2016</h3>
+        <h3>Serving since 2016</h3>
         <p>Serving Platteville and Grant County homes and businesses.</p>
       </article>
       <article class="pillar">
@@ -235,7 +212,7 @@
       </article>
       <article class="pillar">
         <h3>94% Recommend</h3>
-        <p>94% recommendation rate across 12 Facebook reviews.</p>
+        <p>Recommended by 94% of Facebook reviewers.</p>
       </article>
     </div>
   </div>
@@ -247,9 +224,9 @@
       <h2>Serving Platteville and Grant County.</h2>
       <div class="contact-list">
         <p><a href="tel:6083302485">(608) 330-2485</a><small>Primary phone</small></p>
-        <p><a href="tel:6087327772">(608) 732-7772</a><small>Alternate line, Focus on Energy listing</small></p>
+        <p><a href="tel:6087327772">(608) 732-7772</a><small>Alternate line</small></p>
         <p><a href="mailto:kielerhvac@outlook.com">kielerhvac@outlook.com</a></p>
-        <p>Platteville and surrounding Grant County communities in southwest Wisconsin.</p>
+        <p>We serve homes and businesses in Platteville and across Grant County.</p>
       </div>
     </div>
     <div class="request-card" id="request">
@@ -311,9 +288,9 @@
   <div class="wrap credit">Photos are for illustration. Concept preview by <a href="https://passinglanedigital.com">Passing-Lane Digital</a>. Designer contact: <a href="tel:8155958420">(815) 595-8420</a>.</div>
 </footer>
 
-<button class="chat-launch" id="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel">
+<button class="chat-launch" id="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with Kieler">
   <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H9l-4 3V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-  Chat with Kieler
+  <span class="chat-label">Chat with Kieler</span>
 </button>
 <div class="chat-panel" id="chat-panel" hidden role="dialog" aria-label="Kieler Home Comfort Assistant">
   <div class="chat-head">
@@ -366,6 +343,6 @@
 <script src="js/form.js?v=3"></script>
 <script src="js/chat-ui.js?v=3"></script>
 <script src="js/site.js?v=3"></script>
-<script src="js/planner.js?v=3"></script>
+<script src="js/planner.js?v=4"></script>
 </body>
 </html>

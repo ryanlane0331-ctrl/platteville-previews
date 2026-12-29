@@ -120,8 +120,9 @@
     }
 
     function updateSummary() {
+      if (!summary) return;
       var items = selectedItems();
-      summary.textContent = items.length ? items.length + " noted. " + seasons[active].note : seasons[active].note;
+      summary.textContent = items.length ? items.length + " checked" : "";
     }
 
     tabs.forEach(function (tab) {
