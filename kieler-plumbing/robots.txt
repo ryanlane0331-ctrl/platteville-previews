@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+Sitemap: https://platteville-previews.onrender.com/kieler-plumbing/sitemap.xml
