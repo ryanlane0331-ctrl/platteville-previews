@@ -4,7 +4,7 @@
   const TEL = "tel:6087787926";
 
   const intents = [
-    { id: "hours", keys: ["hours", "open", "opening", "close", "closing", "when are you", "what time", "horario"], answer: "We are open Monday to Friday and closed Saturday and Sunday. Call to confirm the opening time. We close at 5 PM." },
+    { id: "hours", keys: ["hours", "open", "opening", "close", "closing", "when are you", "what time", "horario"], answer: "We are open Monday to Friday and closed Saturday and Sunday. Call to confirm the opening time." },
     { id: "saturday", keys: ["saturday", "sat", "weekend"], follow: "hours", answer: "We are closed Saturday. Call " + PHONE + " on a weekday and we will confirm a time." },
     { id: "sunday", keys: ["sunday", "sun"], follow: "hours", answer: "We are closed Sunday. Call on a weekday, or send an estimate request and we will follow up." },
     { id: "weekday", keys: ["monday", "tuesday", "wednesday", "thursday", "friday", "weekday"], follow: "hours", answer: "Weekdays are our open days. Call to confirm the opening time before you drive over." },
@@ -16,22 +16,22 @@
     { id: "facebook", keys: ["facebook", "fb", "social"], answer: "Find us on Facebook at facebook.com/KaseAutoBody." },
     { id: "hail", keys: ["hail", "hailstorm", "hail storm", "dents from hail", "storm damage"], answer: "Yes. We repair hail damage, including the kind of dents left after a storm like the one in 2025. Start with a free estimate. You can mark the panels on the hail map." },
     { id: "after-hail", keys: ["after a hail", "what should i do after", "just hailed", "storm hit"], answer: "If it is safe, take photos of the dents in good light, note the date, and call for a free estimate. We need to see the vehicle before we talk about the repair." },
-    { id: "collision", keys: ["collision", "crash", "accident", "wreck", "fender bender", "hit", "rear ended", "front end"], answer: "Yes. We do collision and body repair. Bring the vehicle in, or call, for a free estimate. We cannot quote a repair from a chat." },
+    { id: "collision", keys: ["collision", "crash", "accident", "wreck", "fender bender", "hit", "rear ended", "front end"], answer: "Yes. We do collision and body repair. Bring the vehicle in, or call, and we will set up a free estimate." },
     { id: "pdr", keys: ["paintless", "pdr", "dent repair", "door ding", "ding"], answer: "We do paintless dent repair. It is often used when the paint is still intact. We have to see the panel to say whether it fits." },
     { id: "pdr-vs", keys: ["paintless vs", "pdr or paint", "when is paintless"], answer: "Paintless work keeps the factory paint when the metal can be moved back and the finish is not cracked. If paint is broken, conventional body and paint may be needed. The estimate is the place to sort that out." },
     { id: "estimate", keys: ["free estimate", "estimate", "quote", "look at it", "inspect"], answer: "Estimates are free. Call " + PHONE + " or start an estimate request." },
     { id: "online-estimate", keys: ["request an estimate online", "online estimate", "form", "submit"], answer: "You can fill the estimate request on this site. Call " + PHONE + " if you want to talk with us directly." },
-    { id: "insurance", keys: ["insurance", "claim", "adjuster", "geico", "state farm", "progressive", "allstate"], answer: "We can help with insurance company paperwork and talk through the repair. We cannot promise a claim result, a rental, or a payment." },
+    { id: "insurance", keys: ["insurance", "claim", "adjuster", "geico", "state farm", "progressive", "allstate"], answer: "We can help with the insurance paperwork and talk through the repair. Your insurer decides the claim." },
     { id: "choose-shop", keys: ["choose my shop", "shop my insurance", "suggested shop", "have to use", "preferred shop"], answer: "In general, you can ask to use the shop you choose. Keep that conversation with your insurer, and let the estimate describe the damage. We can explain how we usually handle the paperwork." },
     { id: "deductible", keys: ["deductible", "out of pocket"], answer: "Deductibles depend on your policy. Ask your insurer, then talk with us about the repair plan." },
     { id: "warranty", keys: ["warranty", "guarantee", "lifetime"], answer: "Ask us about the warranty when you call so you know what it covers on your repair." },
     { id: "glass", keys: ["glass", "windshield", "window", "chip", "cracked glass"], answer: "We replace automotive glass. Call about your windshield or other glass and we will set up a look at the vehicle." },
     { id: "motorcycle", keys: ["motorcycle", "bike", "harley", "motorbike"], answer: "We work on motorcycles. Call with the year and model and we will tell you if we can take it in." },
     { id: "towing", keys: ["towing", "tow", "wrecker", "can't drive", "cannot drive"], answer: "We offer towing. If the vehicle is not safe to drive, call " + PHONE + " and ask about a tow. If anyone is hurt or you are in traffic, call emergency services first." },
-    { id: "cost", keys: ["how much", "cost", "price", "pricing", "expensive", "dollar"], answer: "We cannot quote a repair price here. The damage has to be seen. Estimates are free. Call " + PHONE + "." },
-    { id: "duration", keys: ["how long", "when will it be done", "turnaround", "days", "ready"], answer: "Repair time depends on the damage, parts, and the schedule. We cannot promise a date in chat. Ask when you call for the estimate." },
-    { id: "owner", keys: ["owner", "who owns", "ryan", "who is the owner"], answer: "Ryan owns the shop and does the painting. Call if you want to talk with him about the vehicle." },
-    { id: "paint", keys: ["paint", "refinish", "booth", "respray", "color match"], answer: "Paint and refinishing are part of the body work. Ryan does the painting. Color match and blend decisions belong in the estimate." },
+    { id: "cost", keys: ["how much", "cost", "price", "pricing", "expensive", "dollar"], answer: "The repair depends on what we see on the vehicle. Estimates are free. Call " + PHONE + " or send the panel map and we will take a look." },
+    { id: "duration", keys: ["how long", "when will it be done", "turnaround", "days", "ready"], answer: "Repair time depends on the damage, parts, and the schedule. Ask when you call for the estimate." },
+    { id: "owner", keys: ["owner", "who owns", "ryan", "who is the owner"], answer: "The shop handles the estimate and the paint work. Call " + PHONE + " if you want to talk it through." },
+    { id: "paint", keys: ["paint", "refinish", "booth", "respray", "color match"], answer: "Paint and refinishing are part of the body work, and the shop does the painting. Color match and blend decisions belong in the estimate." },
     { id: "reviews", keys: ["reviews", "customers say", "rating", "stars", "reputation"], answer: "People come to us for hail work, careful estimates, and help with insurance paperwork. Every repair still starts with looking at the vehicle." },
     { id: "name", keys: ["kase", "autobody", "auto body", "who are you"], answer: "This is Kase Auto Body in Platteville, also written Kase Autobody." },
     { id: "services", keys: ["services", "what do you do", "what can you", "offer"], answer: "We do hail repair, collision repair, paintless dent repair, paint, glass replacement, motorcycle repair, and towing. Estimates are free." },
@@ -41,7 +41,7 @@
     { id: "deer", keys: ["deer", "animal", "hit a deer"], answer: "Deer hits are collision damage. If the vehicle is unsafe, do not drive it. Call the shop about a tow and a free estimate. If anyone is hurt, call emergency services." },
     { id: "bumper", keys: ["bumper", "grille", "headlight"], answer: "Bumper and front-end damage is collision work. The shop needs to see it. Hidden damage is common after a hit, which is why the estimate matters." },
     { id: "cracked-paint", keys: ["cracked paint", "paint cracked", "paint broken"], answer: "If the paint is cracked, paintless repair may not be the right path. Note it on the hail map and ask for a free estimate." },
-    { id: "hail-map", keys: ["hail map", "damage map", "mark panels", "tool"], answer: "Open the hail damage map, tap the panels, set how they look, and send that summary into the estimate request." },
+    { id: "hail-map", keys: ["hail map", "damage map", "mark panels", "tool"], answer: "Open the panel map, tap the panels that took the hit, and send that note into the estimate request." },
     { id: "platteville", keys: ["platteville", "wisconsin", "53818"], answer: "Yes. We are in Platteville, Wisconsin, at 162 College Farm Road." },
     { id: "safety-gas", keys: ["gas smell", "smell gas", "fuel leak", "gasoline"], answer: "If you smell gas, get away from the vehicle, avoid sparks, and call emergency services. Do not start the engine. After you are safe, the shop can talk about body damage." },
     { id: "safety-co", keys: ["carbon monoxide", "co alarm", "co detector"], answer: "If a CO alarm is sounding, get fresh air and call emergency services. That is not a body shop question until everyone is safe." },
@@ -109,8 +109,8 @@
 
   function greet() {
     return {
-      text: "Estimate desk. Ask about hail, collision, hours, or a free estimate. I will not quote a price.",
-      chips: ["What are your hours?", "Do you repair hail damage?", "Do you offer free estimates?", "Where are you located?"],
+      text: "Hi, this is the Kase Estimate Desk. Ask about hail, collision, hours, or a free estimate.",
+      chips: ["Hail damage estimate", "Collision & insurance help", "Paintless dent repair", "Glass or motorcycle"],
       actions: [{ label: "Call " + PHONE, href: TEL }]
     };
   }

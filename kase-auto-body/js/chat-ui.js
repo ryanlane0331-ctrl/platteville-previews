@@ -32,7 +32,7 @@
   function addBubble(log, role, text, actions) {
     const div = document.createElement("div");
     div.className = "bubble " + role;
-    div.innerHTML = escapeHtml(text) + (role === "bot" ? renderActions(actions) : "");
+    div.innerHTML = escapeHtml(text).replace(/\(608\) 778-7926/g, "(608)&nbsp;778&#8209;7926") + (role === "bot" ? renderActions(actions) : "");
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
   }
