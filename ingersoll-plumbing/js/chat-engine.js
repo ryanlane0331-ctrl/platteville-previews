@@ -48,15 +48,17 @@
   function fuzzyHas(hayTokens, needle) {
     var n = normalize(needle);
     if (!n) return false;
-    if (hayTokens.join(" ").indexOf(n) !== -1) return true;
+    var hay = " " + hayTokens.join(" ") + " ";
+    if (hay.indexOf(" " + n + " ") !== -1) return true;
     var parts = n.split(" ");
-    return parts.every(function (part) {
-      if (part.length < 4) return hayTokens.indexOf(part) !== -1;
-      return hayTokens.some(function (tok) {
-        if (tok === part) return true;
-        var max = part.length > 7 ? 2 : 1;
-        return Math.abs(tok.length - part.length) <= max && levenshtein(tok, part) <= max;
-      });
+    if (parts.length > 1) {
+      return parts.every(function (part) { return fuzzyHas(hayTokens, part); });
+    }
+    if (n.length < 4) return hayTokens.indexOf(n) !== -1;
+    return hayTokens.some(function (tok) {
+      if (tok === n) return true;
+      var max = n.length > 7 ? 2 : 1;
+      return Math.abs(tok.length - n.length) <= max && levenshtein(tok, n) <= max;
     });
   }
 
@@ -64,7 +66,7 @@
     {
       id: "emergency",
       keys: ["emergency", "24 hour", "24hour", "after hours", "night", "urgent", "asap", "right now", "help now"],
-      answer: "Yes. Ingersoll lists 24 hour emergency service for plumbing and heating. Call " + PHONE + ". I cannot promise an arrival time.",
+      answer: "Yes. We offer 24 hour emergency service for plumbing and heating. Call " + PHONE + ". I cannot promise an arrival time.",
       actions: [{ type: "call", label: "Call " + PHONE }, { type: "page", href: "emergency/", label: "Emergency page" }]
     },
     {
@@ -76,7 +78,7 @@
     {
       id: "hours",
       keys: ["hours", "open", "office hours", "when are you", "what time", "saturday", "sunday", "weekend", "closed"],
-      answer: "Office hours are not published on the current site. Call " + PHONE + " to confirm when the office is open. The 24 hour emergency line is the same number.",
+      answer: "Call " + PHONE + " to confirm office hours. The 24 hour emergency line is the same number.",
       actions: [{ type: "call", label: "Call to confirm hours" }]
     },
     {
@@ -88,127 +90,127 @@
     {
       id: "email",
       keys: ["email", "e-mail", "gmail", "write you"],
-      answer: "The listed email is ingerplumb@gmail.com. For urgent problems, call " + PHONE + ".",
+      answer: "Our email is ingerplumb@gmail.com. For urgent problems, call " + PHONE + ".",
       actions: [{ type: "page", href: "contact/", label: "Request form" }]
     },
     {
       id: "furnace",
       keys: ["furnace", "furnaces", "heater repair", "heating system", "no heat", "heat out", "furnace install"],
-      answer: "They install and repair furnaces. The shop says they install Champion furnace equipment and can work on any heating system you may have.",
+      answer: "We install and repair furnaces. We install Champion furnace equipment and can work on any heating system you may have.",
       actions: [{ type: "page", href: "heating/", label: "Heating page" }, { type: "form", label: "Request service" }]
     },
     {
       id: "champion",
       keys: ["champion", "what brand", "furnace brand", "which furnace"],
-      answer: "Their services page says they install the best quality Champion furnace equipment.",
+      answer: "We install Champion furnace equipment.",
       actions: [{ type: "page", href: "heating/", label: "Heating page" }]
     },
     {
       id: "boiler",
       keys: ["boiler", "boilers", "hydronic", "radiant", "baseboard heat"],
-      answer: "Yes. Their FAQ lists water heaters, boilers and furnaces among the systems they work on. They also say they can work on any heating system you may have.",
+      answer: "Yes. We work on water heaters, boilers and furnaces, and we can work on any heating system you may have.",
       actions: [{ type: "page", href: "heating/", label: "Heating page" }]
     },
     {
       id: "anyheat",
       keys: ["any heating", "other brand", "not champion", "old furnace", "whatever system"],
-      answer: "The services page says: We can work on any heating system you may have.",
+      answer: "We can work on any heating system you may have.",
       actions: [{ type: "page", href: "heating/", label: "Heating page" }]
     },
     {
       id: "ac",
       keys: ["air conditioning", "a/c", " ac", "ac ", "cooling", "no cool", "not cooling", "central air"],
-      answer: "Yes. They list A/C installation and repair for residential and commercial work.",
+      answer: "Yes. We install and repair air conditioning for homes and businesses.",
       actions: [{ type: "page", href: "cooling/", label: "Cooling page" }]
     },
     {
       id: "waterheater",
       keys: ["water heater", "hot water tank", "ao smith", "a o smith", "hwt"],
-      answer: "They install AO Smith water heaters and service or repair any unit.",
+      answer: "We install AO Smith water heaters and service or repair any unit.",
       actions: [{ type: "page", href: "water/", label: "Water heaters page" }]
     },
     {
       id: "softener",
       keys: ["softener", "water softener", "hard water", "capital softener", "brine"],
-      answer: "They install Capital water softeners and service or repair any unit.",
+      answer: "We install Capital water softeners and service or repair any unit.",
       actions: [{ type: "page", href: "water/", label: "Softeners page" }]
     },
     {
       id: "whsigns",
       keys: ["need a new water heater", "water heater signs", "rusty tank", "runs out of hot", "noises from tank"],
-      answer: "Their FAQ says signs a water heater may need replacement include rust or corrosion, leaks around the base, unusual noises, and inconsistent hot water or running out quickly.",
+      answer: "Signs a water heater may need replacement include rust or corrosion, leaks around the base, unusual noises, and inconsistent hot water or running out quickly.",
       actions: [{ type: "page", href: "water/", label: "Water page" }, { type: "form", label: "Request an estimate" }]
     },
     {
       id: "well",
       keys: ["well pump", "well", "pressure tank", "no water", "well repair"],
-      answer: "Yes. They list well pump repair and installation.",
+      answer: "Yes. We repair and install well pumps.",
       actions: [{ type: "page", href: "wells-septic/", label: "Wells and septic" }]
     },
     {
       id: "septic",
       keys: ["septic", "septic system", "drain field", "septic install"],
-      answer: "Yes. They list septic system repair and installation.",
+      answer: "Yes. We repair and install septic systems.",
       actions: [{ type: "page", href: "wells-septic/", label: "Wells and septic" }]
     },
     {
       id: "remodel",
       keys: ["remodel", "bathroom", "kitchen", "tub", "shower", "vanity"],
-      answer: "They do bathroom and kitchen remodels. Call to schedule a free in home estimate.",
+      answer: "We do bathroom and kitchen remodels. Call to schedule a free in home estimate.",
       actions: [{ type: "page", href: "remodels/", label: "Remodels page" }, { type: "form", label: "Request estimate" }]
     },
     {
       id: "sump",
       keys: ["sump", "sump pump", "basement water", "wet basement"],
-      answer: "Their FAQ lists sump pump installation and replacement, plus waterproofing.",
+      answer: "We install and replace sump pumps, and we do waterproofing.",
       actions: [{ type: "page", href: "plumbing/", label: "Plumbing page" }]
     },
     {
       id: "waterproof",
       keys: ["waterproof", "waterproofing", "foundation leak"],
-      answer: "Their FAQ lists waterproofing among the services they provide.",
+      answer: "Yes. We do waterproofing.",
       actions: [{ type: "page", href: "plumbing/", label: "Plumbing page" }]
     },
     {
       id: "gasline",
       keys: ["gas line", "gasline", "gas pipe", "gas piping"],
-      answer: "Their FAQ lists gas line installation, repair and maintenance. If you smell gas, leave the building and call 911 or your gas utility from outside.",
+      answer: "We install, repair and maintain gas lines. If you smell gas, leave the building and call 911 or your gas utility from outside.",
       actions: [{ type: "page", href: "plumbing/", label: "Plumbing page" }]
     },
     {
       id: "radon",
       keys: ["radon", "radon test", "radon mitigation"],
-      answer: "Their FAQ lists radon testing and installation.",
+      answer: "We do radon testing and installation.",
       actions: [{ type: "page", href: "commercial/", label: "Specialty services" }]
     },
     {
       id: "generator",
       keys: ["generator", "standby generator", "backup power"],
-      answer: "Their FAQ lists generator installation and maintenance.",
+      answer: "We install and maintain generators.",
       actions: [{ type: "page", href: "commercial/", label: "Specialty services" }]
     },
     {
       id: "backflow",
       keys: ["backflow", "back flow", "backflow test"],
-      answer: "Their FAQ lists backflow prevention testing and installation.",
+      answer: "We test and install backflow prevention.",
       actions: [{ type: "page", href: "plumbing/", label: "Plumbing page" }]
     },
     {
       id: "commercial",
       keys: ["commercial", "business", "rental", "property owner", "office building"],
-      answer: "They do residential and commercial plumbing, heating and cooling.",
+      answer: "We do residential and commercial plumbing, heating and cooling.",
       actions: [{ type: "page", href: "commercial/", label: "Commercial page" }]
     },
     {
       id: "estimate",
       keys: ["estimate", "free estimate", "quote", "bid", "in home"],
-      answer: "The home page says to call to schedule a free in home estimate. This preview form does not send a request to the shop.",
+      answer: "Call to schedule a free in home estimate. You can also open the request form.",
       actions: [{ type: "form", label: "Open estimate form" }, { type: "call", label: "Call " + PHONE }]
     },
     {
       id: "tuneup",
       keys: ["service heating", "tune up", "tuneup", "once a year", "maintenance", "before heating season"],
-      answer: "Their FAQ says a heating system should be serviced at least once a year, preferably before heating season.",
+      answer: "A heating system should be serviced at least once a year, preferably before heating season.",
       actions: [{ type: "page", href: "heating/", label: "Heating page" }, { type: "form", label: "Request service" }]
     },
     {
@@ -226,7 +228,7 @@
     {
       id: "licensed",
       keys: ["licensed", "insured", "license", "insurance"],
-      answer: "Their site describes a licensed and insured team.",
+      answer: "Our team is licensed and insured.",
       actions: [{ type: "page", href: "story/", label: "Our story" }]
     },
     {
@@ -238,13 +240,13 @@
     {
       id: "plumbing",
       keys: ["plumber", "plumbing", "pipe", "pipes", "fixture", "faucet", "toilet", "drain", "clog", "leak"],
-      answer: "They handle residential and commercial plumbing, including leaks, drains and fixtures.",
+      answer: "We handle residential and commercial plumbing, including leaks, drains and fixtures.",
       actions: [{ type: "page", href: "plumbing/", label: "Plumbing page" }]
     },
     {
       id: "drains",
       keys: ["clogged drain", "slow drain", "backed up drain", "snake"],
-      answer: "Drain problems fall under their plumbing work. If sewage is backing up, call " + PHONE + ".",
+      answer: "We handle drain problems. If sewage is backing up, call " + PHONE + ".",
       actions: [{ type: "call", label: "Call " + PHONE }, { type: "page", href: "plumbing/", label: "Plumbing page" }]
     },
     {
@@ -292,19 +294,19 @@
     {
       id: "focus",
       keys: ["focus on energy", "trade ally", "rebate"],
-      answer: "Focus on Energy lists Ingersoll Plumbing and Heating Inc as a Trade Ally for residential HVAC, and for business geothermal, industrial piping insulation, and mechanical and pump systems.",
+      answer: "We are a Focus on Energy Trade Ally for residential HVAC, and for business geothermal, industrial piping insulation, and mechanical and pump systems.",
       actions: [{ type: "page", href: "commercial/", label: "Commercial and specialty" }]
     },
     {
       id: "geo",
       keys: ["geothermal", "geo thermal", "ground source"],
-      answer: "Focus on Energy lists geothermal renewable energy among Ingersoll's business Trade Ally work. Call to ask whether it fits your building.",
+      answer: "We do business geothermal work as a Focus on Energy Trade Ally. Call to ask whether it fits your building.",
       actions: [{ type: "page", href: "commercial/", label: "Commercial page" }]
     },
     {
       id: "residential",
       keys: ["residential", "home", "house", "farmhouse"],
-      answer: "Yes. They do residential and commercial plumbing, heating and cooling.",
+      answer: "Yes. We do residential and commercial plumbing, heating and cooling.",
       actions: [{ type: "form", label: "Request service" }]
     },
     {
@@ -316,31 +318,31 @@
     {
       id: "form",
       keys: ["request form", "contact form", "schedule", "book", "appointment"],
-      answer: "You can open the request form. This concept preview will not send anything to the shop. For real work, call " + PHONE + ".",
+      answer: "You can open the request form. For real work, call " + PHONE + ".",
       actions: [{ type: "form", label: "Open request form" }]
     },
     {
       id: "story",
       keys: ["history", "story", "about", "family", "garage"],
-      answer: "The shop started in 1986 from a garage, moved to the Mineral Street side in 2001, and to today's office at 50 Broadway Street in 2010. Steve Wetter took over in 2016.",
+      answer: "We started in 1986 from a garage, moved to the Mineral Street side in 2001, and to today's office at 50 Broadway Street in 2010. Steve Wetter took over in 2016.",
       actions: [{ type: "page", href: "story/", label: "Our story" }]
     },
     {
       id: "faq",
       keys: ["faq", "questions", "common questions"],
-      answer: "The FAQ page uses answers from Ingersoll's own site, including heating service timing and water heater warning signs.",
+      answer: "The FAQ covers heating service timing, water heater warning signs, and other common questions.",
       actions: [{ type: "page", href: "faq/", label: "Open FAQ" }]
     },
     {
       id: "coolingrepair",
       keys: ["ac repair", "ac install", "air conditioner broken"],
-      answer: "They list A/C installation and repair. If the building is unsafe from heat, call " + PHONE + ".",
+      answer: "We install and repair air conditioning. If the building is unsafe from heat, call " + PHONE + ".",
       actions: [{ type: "page", href: "cooling/", label: "Cooling page" }]
     },
     {
       id: "furnaceinstall",
       keys: ["new furnace", "replace furnace", "furnace replacement"],
-      answer: "They install furnaces, including Champion equipment, and offer free in home estimates. Call to schedule.",
+      answer: "We install furnaces, including Champion equipment, and offer free in home estimates. Call to schedule.",
       actions: [{ type: "form", label: "Request estimate" }]
     },
     {
@@ -352,7 +354,7 @@
     {
       id: "area",
       keys: ["platteville", "service area", "nearby", "do you come to"],
-      answer: "The office is in Platteville at 50 Broadway Street. Call " + PHONE + " to confirm they can come to your town.",
+      answer: "The office is in Platteville at 50 Broadway Street. Call " + PHONE + " to confirm we can come to your town.",
       actions: [{ type: "call", label: "Call " + PHONE }]
     },
     {
@@ -364,13 +366,13 @@
     {
       id: "persona",
       keys: ["who are you", "your name", "are you a person", "broadway street desk"],
-      answer: "I am the Broadway Street desk, a guide on this concept site. I only use facts from Ingersoll's public pages. I cannot dispatch a truck.",
+      answer: "I am the Broadway Street desk. I can answer service questions, but I cannot dispatch a truck. Call the shop for that.",
       actions: [{ type: "call", label: "Call the shop" }]
     },
     {
       id: "preview",
       keys: ["preview", "concept", "passing lane", "who built"],
-      answer: "This is a concept preview by Passing-Lane Digital. It is not the live shop website. Forms here do not send.",
+      answer: "This site was designed by Passing-Lane Digital. For service, call the shop.",
       actions: [{ type: "page", href: "contact/", label: "Contact page" }]
     },
     {
@@ -403,6 +405,21 @@
       }
       if (state.lastIntent === "waterheater" && /(sign|replace|new)/.test(n)) {
         return INTENTS.filter(function (i) { return i.id === "whsigns"; })[0];
+      }
+      if (/(replace|replacement|new one|new unit)/.test(n)) {
+        if (state.lastIntent === "boiler") {
+          return {
+            id: "boiler",
+            answer: "We work on boilers. For a replacement, call to schedule a free in home estimate.",
+            actions: [{ type: "page", href: "heating/", label: "Heating page" }, { type: "form", label: "Request estimate" }]
+          };
+        }
+        if (state.lastIntent === "furnace" || state.lastIntent === "anyheat" || state.lastIntent === "champion") {
+          return INTENTS.filter(function (i) { return i.id === "furnaceinstall"; })[0];
+        }
+        if (state.lastIntent === "ac" || state.lastIntent === "coolingrepair") {
+          return INTENTS.filter(function (i) { return i.id === "coolingrepair"; })[0];
+        }
       }
     }
     return null;
@@ -447,8 +464,8 @@
       state.intake = null;
       state.prefill = prefill;
       var line = urgent
-        ? "This sounds urgent. Call " + PHONE + " now. I also filled the preview form if you want a written note."
-        : "I filled the preview form with those details. It will not send from this concept site. Call " + PHONE + " to reach the shop.";
+        ? "This sounds urgent. Call " + PHONE + " now. I also filled the request form if you want a written note."
+        : "I filled the request form with those details. Call " + PHONE + " to reach the shop.";
       return {
         text: line,
         actions: [
@@ -487,7 +504,7 @@
     }
     if (!best) {
       return {
-        text: "I do not have a firm answer for that from the shop notes. Call " + PHONE + " and the desk can sort it. Office hours are not posted online, so calling is the sure path.",
+        text: "I do not have a firm answer for that. Call " + PHONE + " and we can sort it.",
         actions: [{ type: "call", label: "Call " + PHONE }, { type: "page", href: "contact/", label: "Contact" }],
         state: state
       };

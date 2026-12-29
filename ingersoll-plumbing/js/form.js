@@ -163,7 +163,7 @@
       }
       if (status) {
         status.hidden = false;
-        status.textContent = "This is a concept preview. Nothing was sent to Ingersoll Plumbing and Heating. Call 608-348-5555 for real service.";
+        status.textContent = "This demo form does not send. Call 608-348-5555 for real service.";
       }
       try {
         sessionStorage.removeItem(STORE);

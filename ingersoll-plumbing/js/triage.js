@@ -10,33 +10,48 @@
   var prefix = root.getAttribute("data-prefix") || "";
 
   var issues = [
-    { id: "heat", title: "No heat", detail: "Furnace, boiler, or cold rooms", urgent: true, page: "heating/", system: "Heating" },
-    { id: "leak", title: "Burst or leaking pipe", detail: "Active water where it should not be", urgent: true, page: "plumbing/", system: "Plumbing" },
-    { id: "nowater", title: "No water", detail: "House or building has lost water", urgent: true, page: "wells-septic/", system: "Wells and septic" },
-    { id: "whleak", title: "Water heater leaking", detail: "Water at the tank or nearby", urgent: true, page: "water/", system: "Water heaters" },
-    { id: "sewage", title: "Sewage backup", detail: "Drains or fixtures backing up", urgent: true, page: "plumbing/", system: "Plumbing" },
-    { id: "nohot", title: "No hot water", detail: "Tank or heater not making hot water", urgent: false, page: "water/", system: "Water heaters" },
-    { id: "ac", title: "AC not cooling", detail: "Air conditioning not keeping up", urgent: false, page: "cooling/", system: "Cooling" },
-    { id: "plan", title: "Replacement or remodel", detail: "Planning work, not an active failure", urgent: false, page: "contact/", system: "Not sure yet" },
-    { id: "other", title: "Something else", detail: "Wells, softeners, gas, or unsure", urgent: false, page: "contact/", system: "Not sure yet" }
+    { id: "heat", title: "No heat", detail: "Furnace, boiler, or cold rooms", urgent: true, page: "heating/", system: "Heating", zone: "heat" },
+    { id: "leak", title: "Burst or leaking pipe", detail: "Active water where it should not be", urgent: true, page: "plumbing/", system: "Plumbing", zone: "drain" },
+    { id: "nowater", title: "No water", detail: "House or building has lost water", urgent: true, page: "wells-septic/", system: "Wells and septic", zone: "well" },
+    { id: "whleak", title: "Water heater leaking", detail: "Water at the tank or nearby", urgent: true, page: "water/", system: "Water heaters", zone: "water" },
+    { id: "sewage", title: "Sewage backup", detail: "Drains or fixtures backing up", urgent: true, page: "plumbing/", system: "Plumbing", zone: "drain" },
+    { id: "nohot", title: "No hot water", detail: "Tank not making hot water", urgent: false, page: "water/", system: "Water heaters", zone: "water" },
+    { id: "ac", title: "AC not cooling", detail: "Air conditioning not keeping up", urgent: false, page: "cooling/", system: "Cooling", zone: "cool" },
+    { id: "plan", title: "Replacement or remodel", detail: "Planning work, not an active failure", urgent: false, page: "contact/", system: "Not sure yet", zone: "water" },
+    { id: "other", title: "Something else", detail: "Wells, softeners, gas, or unsure", urgent: false, page: "contact/", system: "Not sure yet", zone: "well" }
   ];
 
   var picked = null;
 
+  function icon() {
+    return '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16V9M16 16h5" stroke="currentColor" stroke-width="1.6"/></svg>';
+  }
+
+  function light(zone) {
+    root.querySelectorAll(".house-zone").forEach(function (el) {
+      el.classList.toggle("is-hot", el.getAttribute("data-zone") === zone);
+    });
+  }
+
   function renderChoices() {
     stepLabel.textContent = "Step 1 of 2";
     result.hidden = true;
-    body.innerHTML = "<p>What is happening?</p><div class='choice-grid'></div>";
-    var grid = body.querySelector(".choice-grid");
+    light("");
+    body.hidden = false;
+    body.innerHTML = "<div class='choice-list'></div>";
+    var grid = body.querySelector(".choice-list");
     issues.forEach(function (issue) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice";
-      btn.innerHTML = "<strong></strong><span></span>";
+      btn.innerHTML = icon() + "<span><strong></strong><span></span></span>";
       btn.querySelector("strong").textContent = issue.title;
-      btn.querySelector("span").textContent = issue.detail;
+      btn.querySelector("span span").textContent = issue.detail;
+      btn.addEventListener("mouseenter", function () { light(issue.zone); });
+      btn.addEventListener("focus", function () { light(issue.zone); });
       btn.addEventListener("click", function () {
         picked = issue;
+        light(issue.zone);
         renderSafety();
       });
       grid.appendChild(btn);
@@ -46,15 +61,12 @@
   function renderSafety() {
     stepLabel.textContent = "Step 2 of 2";
     body.innerHTML = "";
-    var p = document.createElement("p");
-    p.textContent = "Any of these safety signs right now?";
-    body.appendChild(p);
     var note = document.createElement("div");
     note.className = "safety-note";
-    note.innerHTML = "<strong>Gas smell or CO alarm:</strong> leave the building. Call 911 or the gas utility from outside. Do not use switches or flames inside.";
+    note.innerHTML = "<strong>Gas smell or CO alarm:</strong> leave the building. Call 911 or the gas utility from outside.";
     body.appendChild(note);
     var grid = document.createElement("div");
-    grid.className = "choice-grid";
+    grid.className = "choice-list";
     [
       { id: "gas", title: "I smell gas", danger: true },
       { id: "co", title: "CO alarm is sounding", danger: true },
@@ -63,11 +75,9 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice";
-      btn.innerHTML = "<strong></strong>";
+      btn.innerHTML = icon() + "<span><strong></strong></span>";
       btn.querySelector("strong").textContent = opt.title;
-      btn.addEventListener("click", function () {
-        showResult(opt);
-      });
+      btn.addEventListener("click", function () { showResult(opt); });
       grid.appendChild(btn);
     });
     body.appendChild(grid);
@@ -81,26 +91,27 @@
 
   function showResult(safety) {
     stepLabel.textContent = "Result";
+    body.hidden = true;
+    body.innerHTML = "";
     result.hidden = false;
     var html = "";
     if (safety.danger) {
-      html = "<h3>Leave and call for help</h3><p>Get outside. Call 911 or the gas utility from a safe place. After everyone is safe, Ingersoll can be reached at 608-348-5555.</p>";
+      html = "<h3>Leave and call for help</h3><p>Get outside. Call 911 or the gas utility from a safe place. After everyone is safe, call us.</p>";
     } else if (picked.urgent) {
-      html = "<h3>Call now</h3><p>This is the kind of problem to put on the 24 hour line. Call 608-348-5555. This tool does not promise an arrival time.</p>";
+      html = "<h3>Call now</h3><p>This is the kind of problem for the 24 hour line. We do not promise an arrival time on this page.</p>";
     } else if (picked.id === "nohot" || picked.id === "ac") {
-      html = "<h3>Call or request service</h3><p>If anyone is unsafe, call 608-348-5555. Otherwise you can request a visit. Arrival times are not promised here.</p>";
+      html = "<h3>Call or request service</h3><p>If anyone is unsafe, call now. Otherwise you can request a visit.</p>";
     } else {
-      html = "<h3>Request a free in home estimate</h3><p>Planned work can start with a call or the request form. The shop offers free in home estimates. This preview form does not send.</p>";
+      html = "<h3>Request a free in home estimate</h3><p>Planned work can start with a call or the request form.</p>";
     }
     html += "<div class='stack-actions'>";
-    html += "<a class='btn btn-amber' href='tel:6083485555'>Call 608-348-5555</a>";
-    html += "<a class='btn' href='" + prefix + picked.page + "'>Open matching page</a>";
-    html += "<button type='button' class='btn btn-cobalt' data-open-form data-prefill='{\"system\":\"" + picked.system + "\",\"urgency\":\"" + (picked.urgent || safety.danger ? "urgent" : "planned") + "\",\"message\":\"" + picked.title + "\"}'>Start request form</button>";
+    html += "<a class='btn btn-blue' href='tel:6083485555'>Call now</a>";
+    html += "<a class='btn' href='" + prefix + picked.page + "'>Matching service</a>";
+    html += "<button type='button' class='btn' data-open-form data-prefill='{\"system\":\"" + picked.system + "\",\"urgency\":\"" + (picked.urgent || safety.danger ? "urgent" : "planned") + "\",\"message\":\"" + picked.title + "\"}'>Start request</button>";
     html += "<button type='button' class='btn' data-triage-reset>Start over</button>";
     html += "</div>";
     result.innerHTML = html;
     result.querySelector("[data-triage-reset]").addEventListener("click", renderChoices);
-    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   renderChoices();

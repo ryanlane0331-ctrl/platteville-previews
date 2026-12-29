@@ -84,7 +84,7 @@
 
   function greetIfNeeded() {
     if (history.length) return;
-    add("bot", "Broadway Street desk here. I can help with plumbing, heating, cooling, water, wells, or a 24 hour emergency. What is going on at the house or building?");
+    add("bot", "Broadway Street desk here. I can help with plumbing, heating, cooling, water, wells, or an emergency. What is going on?");
   }
 
   function renderChips() {
@@ -115,7 +115,7 @@
     add("user", text);
     var typing = document.createElement("div");
     typing.className = "typing";
-    typing.textContent = "Desk is checking the ledger...";
+    typing.textContent = "One moment...";
     log.appendChild(typing);
     window.setTimeout(function () {
       typing.remove();
@@ -124,7 +124,7 @@
         result = engine.reply(text, state);
       } catch (err) {
         result = {
-          text: "The desk notes did not load. Call 608-348-5555 or use the contact page.",
+          text: "I could not answer that. Call 608-348-5555 or use the contact page.",
           actions: [{ type: "call", label: "Call 608-348-5555" }],
           state: state
         };

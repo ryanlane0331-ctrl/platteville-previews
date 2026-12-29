@@ -35,6 +35,14 @@
   if (!reduce) window.setInterval(tickClocks, 1000);
   else window.setInterval(tickClocks, 30000);
 
+  var heroImg = document.querySelector(".hero-media img");
+  if (heroImg && !reduce) {
+    window.addEventListener("scroll", function () {
+      var y = Math.min(window.scrollY, 280);
+      heroImg.style.transform = "scale(1.04) translateY(" + (y * 0.08) + "px)";
+    }, { passive: true });
+  }
+
   /* Short skippable intro */
   var intro = document.querySelector("[data-intro]");
   function endIntro() {
