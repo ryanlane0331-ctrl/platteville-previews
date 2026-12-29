@@ -82,7 +82,7 @@
     {
       id: "location",
       keys: ["where", "located", "address", "broadway", "directions", "office", "find you"],
-      answer: "Ingersoll Plumbing and Heating Inc is at 50 Broadway St., Platteville, WI 53818.",
+      answer: "We are at 50 Broadway St., Platteville, WI 53818.",
       actions: [{ type: "page", href: "contact/", label: "Contact page" }]
     },
     {
@@ -214,13 +214,13 @@
     {
       id: "founded",
       keys: ["how long", "since when", "1986", "founded", "started", "years in business"],
-      answer: "Kelly and Jill Ingersoll founded the business in 1986. Kelly started in his father's small detached garage.",
+      answer: "Kelly and Jill founded us in 1986. Kelly started in his father's small detached garage.",
       actions: [{ type: "page", href: "story/", label: "Our story" }]
     },
     {
       id: "owner",
       keys: ["owner", "who owns", "steve wetter", "wetter", "handed down"],
-      answer: "In 2016 the business was handed down to long time employee Steve Wetter, who began working for Kelly and Jill in 1992.",
+      answer: "In 2016, Kelly and Jill handed the business to longtime employee Steve Wetter, who began working with them in 1992.",
       actions: [{ type: "page", href: "story/", label: "Our story" }]
     },
     {
@@ -251,7 +251,7 @@
       id: "leak",
       keys: ["leaking", "burst", "pipe burst", "water leak", "dripping"],
       answer: "For an active leak or burst pipe, call the 24 hour line at " + PHONE + ". Shut off water if you can do so safely.",
-      actions: [{ type: "call", label: "Call now" }, { type: "tool", label: "Open triage" }]
+      actions: [{ type: "call", label: "Call now" }, { type: "tool", label: "Find your issue" }]
     },
     {
       id: "noheat",
@@ -275,18 +275,18 @@
       id: "nohot",
       keys: ["no hot water", "cold water only", "water heater out"],
       answer: "No hot water can wait for a service call unless water is leaking. If the tank is leaking, call " + PHONE + ".",
-      actions: [{ type: "tool", label: "Open triage" }, { type: "page", href: "water/", label: "Water heaters" }]
+      actions: [{ type: "tool", label: "Find your issue" }, { type: "page", href: "water/", label: "Water heaters" }]
     },
     {
       id: "gassmell",
       keys: ["gas smell", "smell gas", "rotten egg", "gas leak", "natural gas"],
-      answer: "If you smell gas, leave the building now. Do not use switches, flames or phones inside. From outside, call 911 or your gas utility. After you are safe, you can call Ingersoll at " + PHONE + ".",
+      answer: "If you smell gas, leave the building now. Do not use switches, flames or phones inside. From outside, call 911 or your gas utility. After you are safe, you can call us at " + PHONE + ".",
       actions: [{ type: "call", label: "Call Ingersoll after you are safe" }]
     },
     {
       id: "co",
       keys: ["carbon monoxide", "co alarm", "co detector", "monoxide"],
-      answer: "If a carbon monoxide alarm sounds, get everyone outside and call 911. Do not go back in until responders say it is safe. After that, Ingersoll can look at heating equipment at " + PHONE + ".",
+      answer: "If a carbon monoxide alarm sounds, get everyone outside and call 911. Do not go back in until responders say it is safe. After that, we can look at the heating equipment. Call " + PHONE + ".",
       actions: [{ type: "call", label: "Call after you are safe" }]
     },
     {
@@ -310,8 +310,8 @@
     {
       id: "triage",
       keys: ["emergency or not", "triage", "is this an emergency", "service finder"],
-      answer: "Use the home mechanical triage on the homepage. Point to the system that is giving you trouble, and it will show a quick check and when to call.",
-      actions: [{ type: "tool", label: "Open the tool" }]
+      answer: "Use Find your issue on our homepage. Point to the system that is giving you trouble, and we will show a quick check and when to call.",
+      actions: [{ type: "tool", label: "Find your issue" }]
     },
     {
       id: "form",
@@ -328,7 +328,7 @@
     {
       id: "faq",
       keys: ["faq", "questions", "common questions"],
-      answer: "The FAQ covers heating service timing, water heater warning signs, and other common questions.",
+      answer: "Our questions page covers heating service timing, water heater warning signs, and other common questions.",
       actions: [{ type: "page", href: "faq/", label: "Open FAQ" }]
     },
     {
@@ -352,32 +352,32 @@
     {
       id: "area",
       keys: ["platteville", "service area", "nearby", "do you come to"],
-      answer: "The office is in Platteville at 50 Broadway Street. Call " + PHONE + " to confirm we can come to your town.",
+      answer: "Our office is in Platteville at 50 Broadway Street. Call " + PHONE + " to confirm we can come to your town.",
       actions: [{ type: "call", label: "Call " + PHONE }]
     },
     {
       id: "thanks",
       keys: ["thanks", "thank you", "appreciate"],
-      answer: "Glad to help. Call " + PHONE + " if you need the shop, day or night.",
+      answer: "Glad to help. Call " + PHONE + " if you need us, day or night.",
       actions: [{ type: "call", label: "Call " + PHONE }]
     },
     {
       id: "persona",
       keys: ["who are you", "your name", "are you a person", "dispatch assistant", "broadway street desk"],
-      answer: "I'm the Ingersoll Dispatch Assistant. I can answer service questions and help you start a request. For a visit, call the shop at " + PHONE + ".",
-      actions: [{ type: "call", label: "Call the shop" }]
+      answer: "I'm the Ingersoll Dispatch Assistant. I can answer service questions and help you start a request. For a visit, call us at " + PHONE + ".",
+      actions: [{ type: "call", label: "Call us" }]
     },
     {
       id: "preview",
       keys: ["preview", "concept", "passing lane", "who built"],
-      answer: "This site was designed by Passing-Lane Digital. For service, call the shop.",
+      answer: "This site was designed by Passing-Lane Digital. For service, call us.",
       actions: [{ type: "page", href: "contact/", label: "Contact page" }]
     },
     {
       id: "hello",
       keys: ["hello", "hi", "hey", "good morning", "good evening"],
       answer: "Hello. Tell me what is going on, or ask for the 24 hour number.",
-      actions: [{ type: "tool", label: "Open triage" }]
+      actions: [{ type: "tool", label: "Find your issue" }]
     }
   ];
 
@@ -479,7 +479,7 @@
       state.prefill = prefill;
       var line = urgent
         ? "This sounds urgent. Call " + PHONE + " now. I also filled the request form if you want a written note."
-        : "I filled the request form with those details. Call " + PHONE + " to reach the shop.";
+        : "I filled the request form with those details. Call " + PHONE + " to reach us.";
       return {
         text: line,
         actions: [
