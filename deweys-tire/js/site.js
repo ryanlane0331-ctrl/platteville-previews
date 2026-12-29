@@ -2,28 +2,7 @@
   "use strict";
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.documentElement.classList.add("js");
 
-  /* Intro */
-  var intro = document.getElementById("intro");
-  if (intro) {
-    var seen = sessionStorage.getItem("deweys-intro") === "1";
-    if (seen || reduce) {
-      intro.hidden = true;
-    } else {
-      var endIntro = function () {
-        intro.hidden = true;
-        sessionStorage.setItem("deweys-intro", "1");
-      };
-      intro.querySelector("button").addEventListener("click", endIntro);
-      window.addEventListener("keydown", endIntro, { once: true });
-      window.addEventListener("pointerdown", endIntro, { once: true });
-      window.addEventListener("scroll", endIntro, { once: true, passive: true });
-      setTimeout(endIntro, 2200);
-    }
-  }
-
-  /* Mobile menu */
   var menuBtn = document.getElementById("menu-btn");
   var panel = document.getElementById("mobile-panel");
   var lastFocus = null;
@@ -63,58 +42,6 @@
     });
   }
 
-  /* Road pip + header */
-  var pip = document.querySelector(".road-pip");
-  var header = document.querySelector(".site-header");
-  var toTop = document.querySelector(".to-top");
-  function onScroll() {
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var p = max > 0 ? window.scrollY / max : 0;
-    if (pip) pip.style.left = (p * 100) + "%";
-    if (header) header.classList.toggle("is-solid", window.scrollY > 8);
-    if (toTop) toTop.classList.toggle("is-on", window.scrollY > 500);
-    var launch = document.querySelector(".chat-launch");
-    if (launch && window.innerWidth < 860) {
-      launch.classList.toggle("is-tucked", window.scrollY > lastY + 8 && window.scrollY > 120);
-    }
-    lastY = window.scrollY;
-  }
-  var lastY = 0;
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
-
-  /* Mile rail */
-  var rail = document.querySelector(".mile-rail");
-  if (rail && "IntersectionObserver" in window) {
-    var mileIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var mile = entry.target.getAttribute("data-mile");
-        rail.querySelectorAll("span").forEach(function (s) {
-          s.classList.toggle("is-on", s.getAttribute("data-mile") === mile);
-        });
-      });
-    }, { threshold: 0.35 });
-    document.querySelectorAll("[data-mile]").forEach(function (el) { mileIo.observe(el); });
-  }
-
-  /* Reveals */
-  if (!reduce && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
-  }
-
-  /* FAQ: one open at a time */
   document.querySelectorAll(".faq").forEach(function (group) {
     group.addEventListener("toggle", function (e) {
       if (e.target.tagName !== "DETAILS" || !e.target.open) return;
@@ -124,127 +51,114 @@
     }, true);
   });
 
-  /* Finder */
+  var track = document.getElementById("bay-track");
+  var stripe = document.querySelector(".stripe span");
+  function updateStripe() {
+    if (!track || !stripe) return;
+    var max = track.scrollWidth - track.clientWidth;
+    var p = max > 0 ? track.scrollLeft / max : 0;
+    stripe.style.width = (25 + p * 75) + "%";
+  }
+  if (track) {
+    track.addEventListener("scroll", updateStripe, { passive: true });
+    updateStripe();
+    var prev = document.getElementById("bay-prev");
+    var next = document.getElementById("bay-next");
+    function scrollBay(dir) {
+      var card = track.querySelector(".bay-card");
+      var amount = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+      track.scrollBy({ left: dir * amount, behavior: reduce ? "auto" : "smooth" });
+    }
+    if (prev) prev.addEventListener("click", function () { scrollBay(-1); });
+    if (next) next.addEventListener("click", function () { scrollBay(1); });
+  }
+
   var finder = document.getElementById("rolling-finder");
   if (finder) {
     var vehicle = "";
-    var problem = "";
-    var stepEls = finder.querySelectorAll("[data-step]");
-    var result = finder.querySelector(".finder-result");
-    var summaries = {
-      "car|new": "Dewey's sells and mounts car tires. Call with the size on the sidewall if you can read it.",
-      "car|flat": "Flat tire repair is a regular shop service. Call and tell them you have a flat.",
-      "car|tpms": "We handle TPMS service and adjustments. Call the shop.",
-      "car|balance": "We do computer spin balancing and tire rotations.",
-      "car|road": "During shop hours call the shop. After hours mobile or roadside, call Duane.",
-      "car|unsure": "Call the shop and describe what the car is doing. They can tell you the next step.",
-      "truck|new": "Truck and SUV tires are part of the regular work. Call with the size if you have it.",
-      "truck|flat": "They repair flats. Call the shop line, or Duane after hours if you need roadside help.",
-      "truck|tpms": "We handle TPMS, including on larger trucks. Call to confirm we can see yours.",
-      "truck|balance": "We balance and rotate tires.",
-      "truck|road": "We offer roadside help. Shop hours: (608) 348-5456. After hours: Duane at (608) 778-0625.",
-      "truck|unsure": "Call with the truck or SUV details and they can point you.",
-      "trailer|new": "Trailer tires are on the list of things they will try to find. Call the shop.",
-      "trailer|flat": "If a trailer tire is flat, call the shop. After hours roadside goes to Duane.",
-      "trailer|tpms": "Ask the shop whether TPMS applies to that trailer. They can tell you on the phone.",
-      "trailer|balance": "Ask the shop what tire care they can do on that trailer.",
-      "trailer|road": "Call the shop during hours, or Duane after hours for roadside help.",
-      "trailer|unsure": "Call and describe the trailer. They have said they will try to find the tire.",
-      "farm|new": "Farm tires are a named service. Call with the tractor or implement.",
-      "farm|flat": "Call the shop for a farm tire problem. After hours, Duane handles mobile or roadside calls.",
-      "farm|tpms": "Ask the shop what they can check on that machine.",
-      "farm|balance": "Ask the shop what tire care fits that farm equipment.",
-      "farm|road": "We offer mobile and roadside help. Call the shop, or Duane after hours.",
-      "farm|unsure": "Call with the tractor or implement details.",
-      "skid|new": "Skid steer tires are on the list. Call the shop.",
-      "skid|flat": "Call the shop for a skid steer tire problem.",
-      "skid|tpms": "Ask the shop what applies to that machine.",
-      "skid|balance": "Ask the shop what they can do for that skid steer.",
-      "skid|road": "Call the shop or Duane after hours.",
-      "skid|unsure": "Call and describe the skid steer.",
-      "atv|new": "ATV tires are on the list. Call the shop.",
-      "atv|flat": "Call the shop if an ATV tire is flat.",
-      "atv|tpms": "Ask the shop what applies to that ATV.",
-      "atv|balance": "Ask the shop what they can do.",
-      "atv|road": "Call the shop or Duane after hours.",
-      "atv|unsure": "Call and describe the ATV.",
-      "semi|new": "Semi and dump truck tires are on the list. Call with the vehicle.",
-      "semi|flat": "Call the shop for a semi or dump truck tire problem.",
-      "semi|tpms": "Ask the shop what they can check.",
-      "semi|balance": "Ask the shop what tire care they can do on that truck.",
-      "semi|road": "We offer roadside help. Shop line during hours, Duane after hours.",
-      "semi|unsure": "Call with the truck details.",
-      "camper|new": "Campers and motor homes are on the list. Call the shop.",
-      "camper|flat": "Call the shop for a camper or motor home flat.",
-      "camper|tpms": "Ask the shop about TPMS on that vehicle.",
-      "camper|balance": "Ask the shop about balancing or rotation.",
-      "camper|road": "Call the shop during hours, or Duane after hours.",
-      "camper|unsure": "Call and describe the camper or motor home.",
-      "mower|new": "Lawn mower tires are on the list. Call the shop.",
-      "mower|flat": "Call the shop if a mower tire is flat.",
-      "mower|tpms": "Ask the shop what applies.",
-      "mower|balance": "Ask the shop what they can do.",
-      "mower|road": "Call the shop.",
-      "mower|unsure": "Call and describe the mower."
+    var need = "";
+    var cards = {
+      pickup: {
+        label: "Pickups & Heavy Duty",
+        form: "Pickups & Heavy Duty",
+        copy: "Truck and SUV tires, heavy-duty pickups, computer spin balancing, TPMS service and adjustments, tire rotations, and flat repairs."
+      },
+      passenger: {
+        label: "Cars, SUVs, Campers & Trailers",
+        form: "Cars, SUVs, Campers & Trailers",
+        copy: "Passenger car, SUV, trailer, camper, motor home, ATV, and lawnmower tires with fast flat repairs and spin balancing."
+      },
+      farm: {
+        label: "Farm, Ag & OTR Equipment",
+        form: "Farm, Ag & OTR Equipment",
+        copy: "Farm tires, farm implements, skidsteers, industrial and OTR tires, backed by dedicated Farm Tire Service."
+      },
+      commercial: {
+        label: "Commercial & Dump Trucks",
+        form: "Commercial & Dump Trucks",
+        copy: "Commercial tires for semi tractor trailers and dump trucks built to keep working fleets on schedule."
+      }
     };
+    var needs = {
+      new: "New Tires",
+      flat: "Flat Tire Repair",
+      care: "Spin Balance / TPMS / Rotation",
+      road: "Mobile / Roadside Call"
+    };
+    var result = finder.querySelector(".finder-result");
 
-    function showStep(name) {
-      stepEls.forEach(function (el) { el.hidden = el.getAttribute("data-step") !== name; });
-      finder.querySelectorAll(".finder-steps span").forEach(function (s) {
-        s.classList.toggle("is-on", s.getAttribute("data-label") === name);
-      });
+    function render() {
+      if (!vehicle) {
+        result.innerHTML = '<p class="finder-hint">Choose a vehicle category, then what you need.</p>';
+        return;
+      }
+      var card = cards[vehicle];
+      if (!need) {
+        result.innerHTML = "<p>" + card.copy + "</p><p class=\"finder-hint\">Pick what you need to see the right number to call.</p>";
+        return;
+      }
+      var road = need === "road";
+      var html = "<p>" + card.copy + "</p>";
+      html += "<p>For " + needs[need].toLowerCase() + ", call the shop at <a href=\"tel:6083485456\">(608) 348-5456</a> during posted hours.</p>";
+      if (road) {
+        html += "<p><strong>After-Hours Mobile/Roadside: Call Duane <a href=\"tel:6087780625\">(608) 778-0625</a></strong></p>";
+      }
+      html += '<div class="actions">';
+      html += '<a class="btn btn-call" href="' + (road ? "tel:6087780625" : "tel:6083485456") + '">' + (road ? "Call Duane (608) 778-0625" : "Call (608) 348-5456") + "</a>";
+      var base = finder.getAttribute("data-visit") || "#request";
+      var href = base + (base.indexOf("?") === -1 ? "?" : "&") + "vehicle=" + encodeURIComponent(card.form) + "&problem=" + encodeURIComponent(needs[need]);
+      if (base.charAt(0) === "#") href = "?" + "vehicle=" + encodeURIComponent(card.form) + "&problem=" + encodeURIComponent(needs[need]) + "#request";
+      else href = base + "?vehicle=" + encodeURIComponent(card.form) + "&problem=" + encodeURIComponent(needs[need]) + "#request";
+      html += '<a class="btn btn-dark" href="' + href + '">Send Tire Inquiry</a>';
+      html += "</div>";
+      result.innerHTML = html;
     }
 
     finder.querySelectorAll("[data-vehicle]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         vehicle = btn.getAttribute("data-vehicle");
-        finder.querySelectorAll("[data-vehicle]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-        showStep("problem");
+        finder.querySelectorAll("[data-vehicle]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        render();
       });
     });
-    finder.querySelectorAll("[data-problem]").forEach(function (btn) {
+    finder.querySelectorAll("[data-need]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        problem = btn.getAttribute("data-problem");
-        var key = vehicle + "|" + problem;
-        var text = summaries[key] || "Call the shop and describe the vehicle and the problem.";
-        var after = problem === "road";
-        result.innerHTML = "<h3>Here is the next step</h3><p>" + text + "</p><p>Call for a quote. No prices online.</p>";
-        var actions = document.createElement("div");
-        actions.className = "actions";
-        var call = document.createElement("a");
-        call.className = "btn btn-call";
-        call.href = after ? "tel:6087780625" : "tel:6083485456";
-        call.textContent = after ? "Call Duane (608) 778-0625" : "Call (608) 348-5456";
-        var form = document.createElement("a");
-        form.className = "btn btn-blue";
-        var base = finder.getAttribute("data-visit") || "visit/";
-        form.href = base + "?vehicle=" + encodeURIComponent(vehicle) + "&problem=" + encodeURIComponent(problem) + "#request";
-        form.textContent = "Prefill a request";
-        actions.appendChild(call);
-        actions.appendChild(form);
-        result.appendChild(actions);
-        showStep("result");
+        need = btn.getAttribute("data-need");
+        finder.querySelectorAll("[data-need]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        render();
       });
     });
-    finder.querySelector("[data-back]").addEventListener("click", function () {
-      showStep(problem ? "problem" : "vehicle");
-      if (finder.querySelector("[data-step='result']").hidden === false) showStep("problem");
-    });
-    finder.querySelector("[data-reset]").addEventListener("click", function () {
-      vehicle = "";
-      problem = "";
-      showStep("vehicle");
-    });
-    showStep("vehicle");
+    render();
   }
 
-  /* Request form */
   var form = document.getElementById("request-form");
   if (form) {
     var draftKey = "deweys-request-draft";
     var params = new URLSearchParams(location.search);
-    var vehicleMap = { car: "Car", truck: "Truck or SUV", trailer: "Trailer", farm: "Farm tractor or implement", skid: "Skid steer", atv: "ATV", semi: "Semi or dump truck", camper: "Camper or motor home", mower: "Lawn mower" };
-    var problemMap = { new: "New tires", flat: "Flat or leak", tpms: "TPMS light", balance: "Balance or rotation", road: "Roadside or after hours", unsure: "Not sure" };
     try {
       var saved = JSON.parse(sessionStorage.getItem(draftKey) || "null");
       if (saved) {
@@ -253,14 +167,19 @@
         });
       }
     } catch (e) {}
-    if (params.get("vehicle") && form.elements.vehicle) form.elements.vehicle.value = vehicleMap[params.get("vehicle")] || params.get("vehicle");
-    if (params.get("problem") && form.elements.problem) form.elements.problem.value = problemMap[params.get("problem")] || params.get("problem");
+    if (params.get("vehicle") && form.elements.vehicle) form.elements.vehicle.value = params.get("vehicle");
+    if (params.get("problem") && form.elements.problem) form.elements.problem.value = params.get("problem");
     if (params.get("name") && form.elements.name) form.elements.name.value = params.get("name");
     if (params.get("phone") && form.elements.phone) form.elements.phone.value = params.get("phone");
+    if (params.get("size") && form.elements.size) form.elements.size.value = params.get("size");
+    if (location.hash === "#request") {
+      var target = document.getElementById("request");
+      if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
 
     form.addEventListener("input", function () {
       var data = {};
-      ["name", "phone", "email", "vehicle", "size", "problem", "day", "message"].forEach(function (k) {
+      ["name", "phone", "email", "vehicle", "size", "problem", "message"].forEach(function (k) {
         if (form.elements[k]) data[k] = form.elements[k].value;
       });
       sessionStorage.setItem(draftKey, JSON.stringify(data));
@@ -299,9 +218,9 @@
       if (!form.elements.name.value.trim()) { setError("err-name", "Enter your name."); ok = false; }
       var phone = form.elements.phone.value.replace(/\D/g, "");
       if (phone.length < 10) { setError("err-phone", "Enter a 10 digit phone number."); ok = false; }
-      if (!form.elements.vehicle.value) { setError("err-vehicle", "Choose the vehicle or equipment."); ok = false; }
-      if (!form.elements.problem.value) { setError("err-problem", "Choose what you need."); ok = false; }
-      if (form.elements.email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value)) {
+      if (!form.elements.vehicle.value) { setError("err-vehicle", "Choose the vehicle category."); ok = false; }
+      if (!form.elements.problem.value) { setError("err-problem", "Choose the service you need."); ok = false; }
+      if (form.elements.email && form.elements.email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.email.value)) {
         setError("err-email", "Enter a valid email, or leave it blank.");
         ok = false;
       }

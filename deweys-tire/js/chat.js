@@ -15,15 +15,14 @@
   var storeKey = "deweys-chat";
   var state = { lastIntent: null, intake: { active: false } };
   var lastFocus = null;
-
   var prefix = document.body.getAttribute("data-root") || "";
+  var greeting = "Hey, this is Dewey's Tire Counter. Tell me what you are driving, or ask about a flat, farm tires, hours, or after-hours help.";
 
   var CHIP_LIST = [
-    "What are your hours?",
-    "Do you fix flats?",
-    "Farm tractor tires?",
-    "After hours help?",
-    "Where are you?"
+    "Flat tire right now",
+    "Truck or SUV tires",
+    "Farm or commercial tire",
+    "Hours & Saturday service"
   ];
 
   function load() {
@@ -31,27 +30,35 @@
   }
   function save(items) { sessionStorage.setItem(storeKey, JSON.stringify(items)); }
 
+  function formHref(prefill) {
+    var q = "";
+    if (prefill) {
+      q = "?name=" + encodeURIComponent(prefill.name || "") +
+        "&phone=" + encodeURIComponent(prefill.phone || "") +
+        "&vehicle=" + encodeURIComponent(prefill.vehicle || "") +
+        "&problem=" + encodeURIComponent(prefill.problem || "");
+    }
+    var homeForm = document.getElementById("request-form");
+    if (homeForm && !prefill) return "#request";
+    if (homeForm && prefill) return q + "#request";
+    return prefix + "visit/" + q + "#request";
+  }
+
   function actionHtml(actions, prefill) {
     var html = "";
     (actions || []).forEach(function (a) {
       if (a === "call") html += '<a href="tel:6083485456">Call (608) 348-5456</a>';
       if (a === "after") html += '<a href="tel:6087780625">Call Duane (608) 778-0625</a>';
-      if (a === "visit") html += '<a href="' + prefix + 'visit/">Visit page</a>';
+      if (a === "visit") html += '<a href="' + prefix + 'visit/">Hours and map</a>';
       if (a === "directions") html += '<a href="https://maps.google.com/?q=6934+Highway+81+West+Platteville+WI+53818" target="_blank" rel="noopener">Directions</a>';
-      if (a === "tires") html += '<a href="' + prefix + 'tires/">Tires page</a>';
+      if (a === "tires") html += '<a href="' + prefix + 'tires/">Tires</a>';
       if (a === "flat") html += '<a href="' + prefix + 'flat-repair/">Flat repair</a>';
       if (a === "farm") html += '<a href="' + prefix + 'farm-heavy/">Farm and heavy</a>';
       if (a === "roadside") html += '<a href="' + prefix + 'roadside/">Roadside</a>';
       if (a === "reviews") html += '<a href="' + prefix + 'reviews/">Reviews</a>';
       if (a === "finder") html += '<a href="' + prefix + 'finder/">Open the finder</a>';
-      if (a === "form") html += '<a href="' + prefix + 'visit/#request">Request form</a>';
-      if (a === "prefill" && prefill) {
-        var q = "?name=" + encodeURIComponent(prefill.name || "") +
-          "&phone=" + encodeURIComponent(prefill.phone || "") +
-          "&vehicle=" + encodeURIComponent(prefill.vehicle || "") +
-          "&problem=" + encodeURIComponent(prefill.problem || "");
-        html += '<a href="' + prefix + "visit/" + q + '#request">Open filled form</a>';
-      }
+      if (a === "form") html += '<a href="' + formHref() + '">Tire inquiry</a>';
+      if (a === "prefill" && prefill) html += '<a href="' + formHref(prefill) + '">Open filled form</a>';
     });
     return html ? '<div class="acts">' + html + "</div>" : "";
   }
@@ -68,8 +75,8 @@
     log.innerHTML = "";
     var items = load();
     if (!items.length) {
-      addBubble("Hey, this is the Dewey's counter. Ask about hours, a flat, farm tires, or after hours help.", "bot", ["call", "finder"]);
-      items = [{ who: "bot", text: "Hey, this is the Dewey's counter. Ask about hours, a flat, farm tires, or after hours help.", actions: ["call", "finder"] }];
+      addBubble(greeting, "bot", ["call", "finder"]);
+      items = [{ who: "bot", text: greeting, actions: ["call", "finder"] }];
       save(items);
     } else {
       items.forEach(function (m) { addBubble(m.text, m.who, m.actions, m.prefill); });
@@ -96,7 +103,7 @@
     addBubble(text, "me");
     renderChips();
     typing.hidden = false;
-    typing.textContent = "Counter is typing";
+    typing.textContent = "One moment";
     setTimeout(function () {
       var res = engine.reply(text, state);
       state = res.state || state;
@@ -106,7 +113,7 @@
       items.push({ who: "bot", text: res.text, actions: res.actions, prefill: res.prefill });
       save(items);
       if (live) live.textContent = res.text;
-    }, 420);
+    }, 380);
   }
 
   function openChat() {
@@ -146,14 +153,4 @@
   document.querySelectorAll("[data-open-chat]").forEach(function (btn) {
     btn.addEventListener("click", openChat);
   });
-
-  var footer = document.querySelector(".site-footer");
-  if (footer && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (window.innerWidth >= 860) launch.classList.toggle("is-tucked", entry.isIntersecting);
-      });
-    }, { threshold: 0.2 });
-    io.observe(footer);
-  }
 })();
